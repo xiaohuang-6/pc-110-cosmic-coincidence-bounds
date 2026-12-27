@@ -1,0 +1,205 @@
+{
+  "einasto_gauss_percolation": {
+    "R_percolation_over_R200": "10.3633960088571",
+    "eq_B20_alpha_0p15_diverges_at_origin": true,
+    "eq_B20_alpha_0p15_exponent": -1.4,
+    "eq_B20_integrability_critical_alpha": "1/4",
+    "eq_B20_integrand_exponent_at_0": "4*alpha - 2",
+    "eq_B20_note": "For Einasto alpha=0.15 (CP26 Fig. 4), u^2 * u^(4*(alpha-1)) = u^(-1.4), so F_chi(x) diverges at r=0 unless regulated by a core/cutoff (e.g. Compton wavelength lambda_chi or r_min).",
+    "f_V0_source": "theorem_2_lpde_bg.json (p_chi=0.5, M_min=1e8 M_sun/h)",
+    "f_V0_used": "0.000898449597488864",
+    "gauss_law_cases": [
+      {
+        "G_R200_B15_literal": "0.00186292712170304",
+        "G_R200_B16_scaling": "0.00125",
+        "G_R200_consistent_R200_norm": "10.0",
+        "G_R200_extended_uniform_20R200": "0.00125",
+        "G_rs_consistent_broad_amp": "19.7649587788789",
+        "G_rs_samescale_amp": "46.2085315463758",
+        "R_200_kpc": 100,
+        "R_chi_if_20xR200_kpc": 2000,
+        "c200": 5,
+        "c_chi": 0.25,
+        "r_chi_kpc": 400,
+        "r_s_kpc": 20
+      },
+      {
+        "G_R200_B15_literal": "0.00135450529212409",
+        "G_R200_B16_scaling": "0.00125",
+        "G_R200_consistent_R200_norm": "10.0",
+        "G_R200_extended_uniform_20R200": "0.00125",
+        "G_rs_consistent_broad_amp": "33.2358680968831",
+        "G_rs_samescale_amp": "106.86818668811",
+        "R_200_kpc": 80,
+        "R_chi_if_20xR200_kpc": 1600,
+        "c200": 20,
+        "c_chi": 1.0,
+        "r_chi_kpc": 80,
+        "r_s_kpc": 4
+      }
+    ],
+    "overlap_table": [
+      {
+        "G_R200_isolated_uniform": "10.0",
+        "R_chi_over_R200": 1,
+        "f_V_chi_unclipped": "0.000898449597488864",
+        "isolated_non_overlapping": true,
+        "poisson_covered_fraction": "0.000898046112495274"
+      },
+      {
+        "G_R200_isolated_uniform": "1.25",
+        "R_chi_over_R200": 2,
+        "f_V_chi_unclipped": "0.00718759677991092",
+        "isolated_non_overlapping": true,
+        "poisson_covered_fraction": "0.00716182778219252"
+      },
+      {
+        "G_R200_isolated_uniform": "0.08",
+        "R_chi_over_R200": 5,
+        "f_V_chi_unclipped": "0.112306199686108",
+        "isolated_non_overlapping": true,
+        "poisson_covered_fraction": "0.106229456662922"
+      },
+      {
+        "G_R200_isolated_uniform": "0.01953125",
+        "R_chi_over_R200": 8,
+        "f_V_chi_unclipped": "0.460006193914299",
+        "isolated_non_overlapping": true,
+        "poisson_covered_fraction": "0.368720264597763"
+      },
+      {
+        "G_R200_isolated_uniform": "0.01",
+        "R_chi_over_R200": 10,
+        "f_V_chi_unclipped": "0.898449597488864",
+        "isolated_non_overlapping": true,
+        "poisson_covered_fraction": "0.592799504739865"
+      },
+      {
+        "G_R200_isolated_uniform": "0.00125",
+        "R_chi_over_R200": 20,
+        "f_V_chi_unclipped": "7.18759677991092",
+        "isolated_non_overlapping": false,
+        "poisson_covered_fraction": "0.999244096458029"
+      }
+    ]
+  },
+  "source": "arXiv:2603.23473v1 Appendices A & B (PRD 114, 063546, 2026)",
+  "theorem": "Theorem 3: Exact Yukawa step-halo solution, gradient-energy scaling, Gauss-law & percolation bounds, and Eq. (B19)/(B20) audit",
+  "yukawa_exact": {
+    "E_grad_asym_coeff": "3/4",
+    "E_grad_ratio_closed_form": "3*(2*X**3 + X**2*sinh(2*X) + X**2*cosh(2*X) + 5*X**2 + 6*X - 3*sinh(2*X) - 3*cosh(2*X) + 3)*exp(-2*X)/(4*X**3)",
+    "E_pot_asym_coeff": "3/4",
+    "E_pot_ratio_closed_form": "-(6*X**3 + 3*X**2*sinh(2*X) + 3*X**2*cosh(2*X) + 15*X**2 + 18*X - 12*(X + 1)*(X*cosh(X) - sinh(X))*exp(X) - 9*sinh(2*X) - 9*cosh(2*X) + 9)*exp(-2*X)/(4*X**3)",
+    "E_tot_asym_coeff": "3/2",
+    "E_tot_ratio_closed_form": "3*(X + 1)*(X*cosh(X) - sinh(X))*exp(-X)/X**3",
+    "boundary_der_residual": "0",
+    "boundary_val_residual": "0",
+    "chi_0_exact": "chih*(-R*m + exp(R*m) - 1)*exp(-R*m)",
+    "eq_B19_einasto_check": "16*rhos**2*x**(4*alpha - 4)*exp(4*(1 - x**alpha)/alpha)",
+    "eq_B19_printed_typo": "CP26 Eq. (B19) prints [nabla rho]^2 / rho^2 instead of [nabla rho]^4 / rho^2, while Eq. (B20) uses the correct exponent 4.",
+    "eq_B19_true_expression": "(nabla rho)^4 / (16 * rho^2)",
+    "pde_in_residual": "0",
+    "pde_out_residual": "0",
+    "table_by_X": [
+      {
+        "E_grad_over_E_ref": "0.003532680592310896953358108",
+        "E_grad_over_E_vac_actual": "0.95914303773635703942",
+        "E_pot_over_E_ref": "0.99278415594476258897959",
+        "E_tot_over_E_ref": "0.9963168365370734859329481",
+        "X_mR": 0.1,
+        "X_times_E_grad_ratio": "0.00035326805923108969534",
+        "X_times_E_tot_ratio": "0.099631683653707348593",
+        "chi_0_over_chih": "0.004678840160444469519326035",
+        "chi_R_over_chih": "0.003019141928900222684645297"
+      },
+      {
+        "E_grad_over_E_ref": "0.05457485271490447179856966",
+        "E_grad_over_E_vac_actual": "0.81146057550034114692",
+        "E_pot_over_E_ref": "0.8781700589140382112805721",
+        "E_tot_over_E_ref": "0.9327449116289426830791418",
+        "X_mR": 0.5,
+        "X_times_E_grad_ratio": "0.027287426357452235899",
+        "X_times_E_tot_ratio": "0.46637245581447134154",
+        "chi_0_over_chih": "0.0902040104310498645943007",
+        "chi_R_over_chih": "0.05181916175716348239328566"
+      },
+      {
+        "E_grad_over_E_ref": "0.1240233988393523027279939",
+        "E_grad_over_E_vac_actual": "0.65973998624642839374",
+        "E_pot_over_E_ref": "0.687988300580323848636003",
+        "E_tot_over_E_ref": "0.812011699419676151363997",
+        "X_mR": 1.0,
+        "X_times_E_grad_ratio": "0.12402339883935230273",
+        "X_times_E_tot_ratio": "0.81201169941967615136",
+        "chi_0_over_chih": "0.2642411176571153568089525",
+        "chi_R_over_chih": "0.1353352832366126918939995"
+      },
+      {
+        "E_grad_over_E_ref": "0.1813216484367602995293393",
+        "E_grad_over_E_vac_actual": "0.44595439204850127757",
+        "E_pot_over_E_ref": "0.4120859921879786297163099",
+        "E_tot_over_E_ref": "0.5934076406247389292456492",
+        "X_mR": 2.0,
+        "X_times_E_grad_ratio": "0.36264329687352059906",
+        "X_times_E_tot_ratio": "1.1868152812494778585",
+        "chi_0_over_chih": "0.5939941502901619243180015",
+        "chi_R_over_chih": "0.2637367291665506352202885"
+      },
+      {
+        "E_grad_over_E_ref": "0.1321111390280585629165591",
+        "E_grad_over_E_vac_actual": "0.18555446385536103828",
+        "E_pot_over_E_ref": "0.1559084737415988305393042",
+        "E_tot_over_E_ref": "0.2880196127696573934558634",
+        "X_mR": 5.0,
+        "X_times_E_grad_ratio": "0.66055569514029281458",
+        "X_times_E_tot_ratio": "1.4400980638482869673",
+        "chi_0_over_chih": "0.9595723180054871974201837",
+        "chi_R_over_chih": "0.4000272399578574909109214"
+      },
+      {
+        "E_grad_over_E_ref": "0.07275000396205255073251778",
+        "E_grad_over_E_vac_actual": "0.085437467990622025541",
+        "E_pot_over_E_ref": "0.07574999641204683174008046",
+        "E_tot_over_E_ref": "0.1485000003740993824725982",
+        "X_mR": 10.0,
+        "X_times_E_grad_ratio": "0.72750003962052550733",
+        "X_times_E_tot_ratio": "1.4850000037409938247",
+        "chi_0_over_chih": "0.9995006007726126666331085",
+        "chi_R_over_chih": "0.4500000011336344923412068"
+      },
+      {
+        "E_grad_over_E_ref": "0.03721875000000000721808664",
+        "E_grad_over_E_vac_actual": "0.040228332094845647214",
+        "E_pot_over_E_ref": "0.03759374999999999313319915",
+        "E_tot_over_E_ref": "0.07481250000000000035128579",
+        "X_mR": 20.0,
+        "X_times_E_grad_ratio": "0.74437500000000014436",
+        "X_times_E_tot_ratio": "1.496250000000000007",
+        "chi_0_over_chih": "0.9999999567157739287902856",
+        "chi_R_over_chih": "0.475000000000000002230386"
+      },
+      {
+        "E_grad_over_E_ref": "0.01871484375",
+        "E_grad_over_E_vac_actual": "0.019443520044154768959",
+        "E_pot_over_E_ref": "0.01876171875",
+        "E_tot_over_E_ref": "0.0374765625",
+        "X_mR": 40.0,
+        "X_times_E_grad_ratio": "0.74859375",
+        "X_times_E_tot_ratio": "1.4990625",
+        "chi_0_over_chih": "0.9999999999999998258174755",
+        "chi_R_over_chih": "0.4875"
+      },
+      {
+        "E_grad_over_E_ref": "0.00749775",
+        "E_grad_over_E_vac_actual": "0.0076119173422578544297",
+        "E_pot_over_E_ref": "0.00750075",
+        "E_tot_over_E_ref": "0.0149985",
+        "X_mR": 100.0,
+        "X_times_E_grad_ratio": "0.749775",
+        "X_times_E_tot_ratio": "1.49985",
+        "chi_0_over_chih": "1.0",
+        "chi_R_over_chih": "0.495"
+      }
+    ]
+  }
+}

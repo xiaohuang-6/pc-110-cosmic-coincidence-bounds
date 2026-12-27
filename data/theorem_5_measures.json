@@ -1,0 +1,529 @@
+{
+  "lcdm_dN_num_vs_exact_err": 1.4088581474780426e-05,
+  "lcdm_exact_80dps": {
+    "H0_t0_no_rad_arb": "[0.95074951106951077449160010834459019 +/- 3.40e-36]",
+    "delta_ln_a_0p1_10_arb": "[1.5350567286626971226786609697895761 +/- 3.85e-35]",
+    "delta_ln_a_0p5_2_arb": "[0.46209812037329687294482141430545105 +/- 4.62e-36]",
+    "delta_t_over_t0_0p1_10_arb": "[1.3198160741346784965160414311625797 +/- 3.28e-35]",
+    "delta_t_over_t0_0p5_2_arb": "[0.41333982069681014690362358771352209 +/- 4.94e-36]",
+    "z_enter_0p1_arb": "[1.78979740743885837556831041628 +/- 1.62e-30]",
+    "z_eq_arb": "[0.294909249441008513168527579066 +/- 3.06e-31]",
+    "z_exit_10_arb": "[-0.398956368725271033737500446611 +/- 1.28e-31]"
+  },
+  "measure_caveat": "P_SFR uses the empirical Madau-Dickinson (2014) SFRD on z in [0, 10] as an illustrative observer-weighted proxy, not a first-principles multiverse measure.",
+  "model_windows": [
+    {
+      "H0_t0": 0.9503572608529371,
+      "model": "LCDM (Planck-like)",
+      "r_z0": 2.17147511276129,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.21472360377953273,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.4620932919265564,
+        "delta_t_over_t0": 0.41345306426072687,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.5578770828150164,
+        "t_exit_over_t0": 0.9713301470757432,
+        "z_enter": 0.6315367470628845,
+        "z_exit": 0.02780870835839444
+      },
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.6919742042414818,
+        "bounded_in_grid": true,
+        "delta_ln_a": 1.5350708172441718,
+        "delta_t_over_t0": 1.3202181414049823,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.26351316914678685,
+        "t_exit_over_t0": 1.583731310551769,
+        "z_enter": 1.7898862209099082,
+        "z_exit": -0.3989457025050661
+      }
+    },
+    {
+      "H0_t0": 0.9056250832154139,
+      "log_c": 0.6534914960357128,
+      "model": "ZWS99 IPL alpha=1",
+      "r_z0": 2.171403605832928,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.3570264084963983,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.6365882954438242,
+        "delta_t_over_t0": 0.5240389549987676,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.43650804530853093,
+        "t_exit_over_t0": 0.9605470003072986,
+        "z_enter": 0.9597031568000169,
+        "z_exit": 0.036868087959208484
+      },
+      "w_Q0": -0.7591107023151482,
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.9331342092953183,
+        "bounded_in_grid": true,
+        "delta_ln_a": 2.095373622158501,
+        "delta_t_over_t0": 1.7126368451658012,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.14450079070711697,
+        "t_exit_over_t0": 1.8571376358729181,
+        "z_enter": 3.2856980590203513,
+        "z_exit": -0.4727551228226655
+      }
+    },
+    {
+      "H0_t0": 0.8756818467336793,
+      "log_c": 1.5554334463377018,
+      "model": "ZWS99 IPL alpha=2",
+      "r_z0": 2.1713711745857562,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.49819014153075425,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.7943763757432238,
+        "delta_t_over_t0": 0.6033963292060917,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.3475159721395566,
+        "t_exit_over_t0": 0.9509123013456483,
+        "z_enter": 1.3121433664224988,
+        "z_exit": 0.0447718987085457
+      },
+      "w_Q0": -0.6282855196684095,
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.9885294525966392,
+        "bounded_in_grid": true,
+        "delta_ln_a": 2.608042378294872,
+        "delta_t_over_t0": 2.05688758634087,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.08135208912476546,
+        "t_exit_over_t0": 2.1382396754656354,
+        "z_enter": 5.410304923308851,
+        "z_exit": -0.5276974668001899
+      }
+    },
+    {
+      "H0_t0": 0.8368310388326408,
+      "log_c": 4.525314781552879,
+      "model": "ZWS99 IPL alpha=4",
+      "r_z0": 2.1713404342725613,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.7569598758921104,
+        "bounded_in_grid": true,
+        "delta_ln_a": 1.0841287487786389,
+        "delta_t_over_t0": 0.7070256175109934,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.2264413264124888,
+        "t_exit_over_t0": 0.9334669439234821,
+        "z_enter": 2.1312696538081726,
+        "z_exit": 0.058983847300728476
+      },
+      "w_Q0": -0.4813587909813582,
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 1.0,
+        "bounded_in_grid": true,
+        "delta_ln_a": 3.5626029146674534,
+        "delta_t_over_t0": 2.7294801109014206,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.026855642759274607,
+        "t_exit_over_t0": 2.7563357536606956,
+        "z_enter": 12.763399319693356,
+        "z_exit": -0.6096025940615435
+      }
+    },
+    {
+      "H0_t0": 0.8811156879933653,
+      "log_c": -1.5366026676492766,
+      "model": "ZWS99 exp(Mp/Q)-1",
+      "r_z0": 2.171383819871728,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.46556014572627374,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.7617113351578345,
+        "delta_t_over_t0": 0.5907678333951063,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.3634534719552768,
+        "t_exit_over_t0": 0.9542213053503831,
+        "z_enter": 1.23161661633933,
+        "z_exit": 0.0418676581532349
+      },
+      "w_Q0": -0.6714097780758413,
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.9906451297038614,
+        "bounded_in_grid": true,
+        "delta_ln_a": 2.5927501210590616,
+        "delta_t_over_t0": 1.9360975630315254,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.07646297854371303,
+        "t_exit_over_t0": 2.012560541575238,
+        "z_enter": 5.641178198335509,
+        "z_exit": -0.5031468323217942
+      }
+    },
+    {
+      "H0_t0": 0.9587687323691134,
+      "model": "SG26 IDE Q2 (best fit)",
+      "r_inf_attractor": 0.19033232628398794,
+      "r_z0": 1.4038859617309607,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.1766350005940861,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.5926382588410197,
+        "delta_t_over_t0": 0.574357496366898,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.6152195734747669,
+        "t_exit_over_t0": 1.189577069841665,
+        "z_enter": 0.5179548909161773,
+        "z_exit": -0.16077320772466885
+      },
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.6548826236313414,
+        "bounded_in_grid": false,
+        "delta_ln_a": null,
+        "delta_t_over_t0": null,
+        "status_hi": "never_reached_above",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.2819777729705684,
+        "t_exit_over_t0": null,
+        "z_enter": 1.6771029891388278,
+        "z_exit": null
+      }
+    },
+    {
+      "H0_t0": 1.098183052520725,
+      "model": "IDE Q2 (positive ex, w=-1, b=0.25, Om=0.35)",
+      "r_inf_attractor": 0.3333333333333333,
+      "r_z0": 1.857134803715797,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.5553094709819185,
+        "bounded_in_grid": true,
+        "delta_ln_a": 1.0233915601276562,
+        "delta_t_over_t0": 0.7236602800601114,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.36241776435902945,
+        "t_exit_over_t0": 1.086078044419141,
+        "z_enter": 1.5372936838302467,
+        "z_exit": -0.08816253767893223
+      },
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.9730290202859103,
+        "bounded_in_grid": false,
+        "delta_ln_a": null,
+        "delta_t_over_t0": null,
+        "status_hi": "never_reached_above",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.12412385486608644,
+        "t_exit_over_t0": null,
+        "z_enter": 4.542055033263157,
+        "z_exit": null
+      }
+    },
+    {
+      "H0_t0": 0.9559093894093537,
+      "model": "SG26 IDE Q3 (best fit)",
+      "r_z0": 2.1251773491465853,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.21681205675312154,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.465990986788707,
+        "delta_t_over_t0": 0.41721552555483166,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.5615412644535298,
+        "t_exit_over_t0": 0.9787567900083615,
+        "z_enter": 0.6264405240900821,
+        "z_exit": 0.02061247489072926
+      },
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.6912807173488869,
+        "bounded_in_grid": true,
+        "delta_ln_a": 1.5479625588627561,
+        "delta_t_over_t0": 1.327290387076706,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.26408379461720344,
+        "t_exit_over_t0": 1.5913741816939093,
+        "z_enter": 1.7937466819234222,
+        "z_exit": -0.40582356028099476
+      },
+      "window_factor_exact": 1.0084033613445378
+    },
+    {
+      "H0_t0": 1.1238394596771877,
+      "model": "IDE Q3 (scaling xi=1.5, w=-1)",
+      "r_z0": 2.171628579781862,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.5844236092797599,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.9242004726994552,
+        "delta_t_over_t0": 0.600517709354384,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.35128444366212397,
+        "t_exit_over_t0": 0.951802153016508,
+        "z_enter": 1.6620238434648158,
+        "z_exit": 0.05642039163936041
+      },
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.9944563441005292,
+        "bounded_in_grid": true,
+        "delta_ln_a": 3.070120891683336,
+        "delta_t_over_t0": 1.9948928168134759,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.0825752698019598,
+        "t_exit_over_t0": 2.077468086615436,
+        "z_enter": 6.78373396709847,
+        "z_exit": -0.6387137592862493
+      },
+      "window_factor_exact": 2.0
+    },
+    {
+      "H0_t0": 0.8997875208275191,
+      "late_r_exponent": 1.5,
+      "model": "CP26 LPDE p_chi=0",
+      "r_z0": 2.171441802209836,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.3460319562861917,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.629885761284169,
+        "delta_t_over_t0": 0.5132059119008575,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.4396967794715788,
+        "t_exit_over_t0": 0.9529026913724363,
+        "z_enter": 0.9601956764971216,
+        "z_exit": 0.044103415892193354
+      },
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.8149909805806136,
+        "bounded_in_grid": true,
+        "delta_ln_a": 2.0911479271276106,
+        "delta_t_over_t0": 2.2424156654720195,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.20676295911007897,
+        "t_exit_over_t0": 2.449178624582099,
+        "z_enter": 2.326494032840566,
+        "z_exit": -0.5890275181051638
+      }
+    },
+    {
+      "H0_t0": 0.9165179495269127,
+      "late_r_exponent": 1.7,
+      "model": "CP26 LPDE p_chi=0.2",
+      "r_z0": 2.1714824450829955,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.2918914642681866,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.5627782721590225,
+        "delta_t_over_t0": 0.4748420025003604,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.483915537047422,
+        "t_exit_over_t0": 0.9587575395477824,
+        "z_enter": 0.8241988166837986,
+        "z_exit": 0.039107959589929964
+      },
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.7276230236428041,
+        "bounded_in_grid": true,
+        "delta_ln_a": 1.8704263348872,
+        "delta_t_over_t0": 1.9140679589658236,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.24428709085015674,
+        "t_exit_over_t0": 2.1583550498159805,
+        "z_enter": 1.9533493304847993,
+        "z_exit": -0.5450130047511346
+      }
+    },
+    {
+      "H0_t0": 0.938382309296916,
+      "late_r_exponent": 2.0,
+      "model": "CP26 LPDE p_chi=0.5",
+      "r_z0": 2.171552424176361,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.22722406312332932,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.4850045641680763,
+        "delta_t_over_t0": 0.42556225168568945,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.5398048281166056,
+        "t_exit_over_t0": 0.9653670798022951,
+        "z_enter": 0.6783957991465626,
+        "z_exit": 0.03337887206986867
+      },
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.6115032613124112,
+        "bounded_in_grid": true,
+        "delta_ln_a": 1.6132970750255082,
+        "delta_t_over_t0": 1.5828610163268295,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.29722928467858795,
+        "t_exit_over_t0": 1.8800903010054175,
+        "z_enter": 1.5627097718468006,
+        "z_exit": -0.4894322165939714
+      }
+    },
+    {
+      "H0_t0": 0.9491069009041602,
+      "late_r_exponent": 2.1666666666666665,
+      "model": "CP26 LPDE p_chi=0.667",
+      "r_z0": 2.171595975934233,
+      "tight_0p5_2": {
+        "P_SFR_z0_10": 0.20945781527531365,
+        "bounded_in_grid": true,
+        "delta_ln_a": 0.4503129592844989,
+        "delta_t_over_t0": 0.40185583296149685,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.5663463221309758,
+        "t_exit_over_t0": 0.9682021550924726,
+        "z_enter": 0.6172982224102632,
+        "z_exit": 0.03091219214375296
+      },
+      "wide_0p1_10": {
+        "P_SFR_z0_10": 0.5496646562571816,
+        "bounded_in_grid": true,
+        "delta_ln_a": 1.4983552571078946,
+        "delta_t_over_t0": 1.4486374536327766,
+        "status_hi": "crossed",
+        "status_lo": "crossed",
+        "t_enter_over_t0": 0.3245975935579706,
+        "t_exit_over_t0": 1.773235047190747,
+        "z_enter": 1.402831196799153,
+        "z_exit": -0.46297334545421875
+      }
+    }
+  ],
+  "sources": [
+    "astro-ph/9807002v2",
+    "arXiv:2105.05208v3",
+    "arXiv:2603.23473v1",
+    "arXiv:2609.04234v2",
+    "PRL 59, 2607 (1987)"
+  ],
+  "taxonomy": [
+    {
+      "ic_insensitivity_at_zi": "No (ratio fixed at z_i by Lambda/rho_m(z_i))",
+      "paradigm": "LCDM (Lambda)",
+      "scale_tuning_eliminated": "No (rho_Lambda ~ 10^-120 M_Pl^4)",
+      "wide_0p1_10_dlnA_note": "1.535 (exact (2/3) ln 10)"
+    },
+    {
+      "ic_insensitivity_at_zi": "Yes (basin spans rho_Q(z_i) <= rho_B(z_i))",
+      "paradigm": "ZWS99 Tracker Quintessence",
+      "scale_tuning_eliminated": "No (M tuned: d ln(1+z_eq)/d ln M = (alpha+4)/3; M ~ GeV for alpha>=2 still requires inverse-power EFT)",
+      "wide_0p1_10_dlnA_note": "Wider than LCDM (factor (alpha+2)/2 in matter dom.)"
+    },
+    {
+      "ic_insensitivity_at_zi": "Partial only for 0 < alpha <= -w(1-Om); Trilemma forces r_early >> 1 for CMB",
+      "paradigm": "SG26 IDE Q_1",
+      "scale_tuning_eliminated": "No (alpha < 0 turns rho_de < 0 at finite z_*)",
+      "wide_0p1_10_dlnA_note": "Fails global positivity at SG26 best fit"
+    },
+    {
+      "ic_insensitivity_at_zi": "No at early times (r ~ a^(3*(beta+w))); Yes as a->inf (r -> beta/(|w|-beta))",
+      "paradigm": "SG26 IDE Q_2",
+      "scale_tuning_eliminated": "No (coupling beta and w still phenomenological)",
+      "wide_0p1_10_dlnA_note": "Infinite future stay in [0.1, 10] when r_inf in [0.1, 10]!"
+    },
+    {
+      "ic_insensitivity_at_zi": "No (r_0 set today)",
+      "paradigm": "SG26 IDE Q_3",
+      "scale_tuning_eliminated": "No (rho_de/rho_m = r_0^-1 a^xi ansatz)",
+      "wide_0p1_10_dlnA_note": "Exact factor 3/xi wider than LCDM"
+    },
+    {
+      "ic_insensitivity_at_zi": "Yes for early DE (f_coll -> 0 suppresses rho_chi automatically)",
+      "paradigm": "CP26 LPDE",
+      "scale_tuning_eliminated": "No (requires Lambda_0 = 0 and rho_{chi,h}(0) ~ 10^3 rho_c0)",
+      "wide_0p1_10_dlnA_note": "Late-time r ~ a^(p_chi + 3/2), slower than a^3 for p_chi < 3/2"
+    },
+    {
+      "ic_insensitivity_at_zi": "Conditional on multiverse prior P(Lambda)",
+      "paradigm": "Weinberg (1987) Observer Selection",
+      "scale_tuning_eliminated": "Partial (caps rho_Lambda <= (500/729) rho_b delta_lin^3; still needs prior & Q_rms)",
+      "wide_0p1_10_dlnA_note": "Same dynamics as LCDM once Lambda selected"
+    }
+  ],
+  "theorem": "Theorem 5: Exact Weinberg (1987) spherical-collapse bound and unified coincidence-window comparison",
+  "weinberg_1987": {
+    "delta_c_eds_arb": "[1.6864701998411454501576791466553796 +/- 5.04e-36]",
+    "delta_c_eds_exact": "(3/5)*(3*pi/2)^(2/3)",
+    "exact_ratio_arb": "[0.68587105624142661179698216735253772 +/- 2.91e-36]",
+    "exact_ratio_sympy": "500/729",
+    "nonlinear_ode_convergence": [
+      {
+        "delta_i": "1e-1",
+        "diff_from_500_729": "-0.124627302256774",
+        "exact_500_over_729": "0.6858710562414266117969822",
+        "lam_crit_over_di3": "0.5612437539846528854469173"
+      },
+      {
+        "delta_i": "1e-2",
+        "diff_from_500_729": "-0.0147770728750186",
+        "exact_500_over_729": "0.6858710562414266117969822",
+        "lam_crit_over_di3": "0.6710939833664080339860895"
+      },
+      {
+        "delta_i": "1e-3",
+        "diff_from_500_729": "-0.00150573529057085",
+        "exact_500_over_729": "0.6858710562414266117969822",
+        "lam_crit_over_di3": "0.6843653209508557581925311"
+      },
+      {
+        "delta_i": "1e-4",
+        "diff_from_500_729": "-0.000150859760605089",
+        "exact_500_over_729": "0.6858710562414266117969822",
+        "lam_crit_over_di3": "0.685720196480821522585363"
+      },
+      {
+        "delta_i": "1e-6",
+        "diff_from_500_729": "-1.50891313587705e-6",
+        "exact_500_over_729": "0.6858710562414266117969822",
+        "lam_crit_over_di3": "0.6858695473282907347447412"
+      }
+    ],
+    "rho_L_max_over_rho_m0_at_zc0_arb": "[3.2898681336964528729448303332920504 +/- 2.16e-35]",
+    "rho_L_max_over_rho_m0_at_zc0_exact": "pi**2/3",
+    "scope_note": "Strictly assumes spherical top-hat collapse of a single linear growing-mode perturbation with zero decaying mode, constant Lambda > 0, and fixed primordial density contrast delta_i. The z_c table uses the EdS linear-collapse amplitude delta_c = (3/5)*(3*pi/2)^(2/3).",
+    "zc_ceiling_table": [
+      {
+        "rho_L_max_over_rho_L_obs": "1.5151669605883828758",
+        "rho_L_max_over_rho_m0": "3.2898681336964528729",
+        "z_c_eds_equivalent": 0
+      },
+      {
+        "rho_L_max_over_rho_L_obs": "12.121335684707063007",
+        "rho_L_max_over_rho_m0": "26.318945069571622984",
+        "z_c_eds_equivalent": 1
+      },
+      {
+        "rho_L_max_over_rho_L_obs": "40.909507935886337648",
+        "rho_L_max_over_rho_m0": "88.82643960980422757",
+        "z_c_eds_equivalent": 2
+      },
+      {
+        "rho_L_max_over_rho_L_obs": "96.970685477656504054",
+        "rho_L_max_over_rho_m0": "210.55156055657298387",
+        "z_c_eds_equivalent": 3
+      },
+      {
+        "rho_L_max_over_rho_L_obs": "327.27606348709070118",
+        "rho_L_max_over_rho_m0": "710.61151687843382056",
+        "z_c_eds_equivalent": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "all_calculated_checks_passed": true,
+  "checked_by_calculation": [
+    {
+      "check_passed": true,
+      "evidence_value": "p_chi=0.5: q_asym_exact=-0.5, w_eff(a=1000)=-0.666668, cp26_range_all_eternal=True",
+      "id": "C1",
+      "issue": "Claims minimal LPDE features a 'transient acceleration epoch' (and f_V peaking/declining); exact quadratic reduction (Theorem 2) proves w_eff(inf) = -1/2 - p_chi/3 and q(inf) = -1/4 - p_chi/2, so acceleration is eternal for ALL fixed p_chi > -1/2 (incl. benchmark p_chi = 1/2 -> q(inf) = -0.5).",
+      "location": "Abstract (p. 1) & Sec. V (p. 10)",
+      "source": "arXiv:2603.23473v1"
+    },
+    {
+      "check_passed": true,
+      "evidence_value": "int f_eq30 dnu = 0.6277118929 vs int f_true dnu = 0.9994300301",
+      "id": "C2",
+      "issue": "Prints f_ST(nu) with an extra factor of nu relative to the unit-norm mass-fraction density in nu = delta_c/sigma (Sheth & Tormen 1999 used nu_ST = (delta_c/sigma)^2 so dnu_ST = 2*nu*dnu).",
+      "location": "Eq. (29)-(30) (p. 7)",
+      "source": "arXiv:2603.23473v1"
+    },
+    {
+      "check_passed": true,
+      "evidence_value": "True q(a) = (1 + 3*Omega_DE(a)*w_eff(a))/2 != f_DE(a) (CP26 Eq. (42) duplicates Eq. (40))",
+      "id": "C3",
+      "issue": "Deceleration parameter q(z) duplicates Eq. (40) f_DE(z) = exp[3 int (1+w_eff)/(1+z') dz'] instead of q(a) = (1 + 3*Omega_DE*w_eff)/2.",
+      "location": "Eq. (42) (p. 9)",
+      "source": "arXiv:2603.23473v1"
+    },
+    {
+      "check_passed": true,
+      "evidence_value": "c200=5: G_consistent=10.0 vs G_B15_lit=0.00186292; R_perc/R200=10.36339",
+      "id": "C4",
+      "issue": "Eq. (B13) mixes r_s^3 with F_chi(x) after Eq. (B10) normalizes rho_chi inside R_200 via c_chi = R_200/r_chi. Consistent R_200 normalization yields G(R_200) = 2*eta (= 10), not 2*eta*(c_chi/c_200)^3 (~1.25e-3). An extended uniform halo of radius 20*R_200 gives f_{V,chi} = 20^3*f_V(0) >> 1 (overlapping/percolated).",
+      "location": "Eqs. (B10)-(B16) (pp. 12-13)",
+      "source": "arXiv:2603.23473v1"
+    },
+    {
+      "check_passed": true,
+      "evidence_value": "crit_alpha=1/4, alpha=0.15 exponent=-1.4",
+      "id": "C5",
+      "issue": "Eq. (B19) prints [nabla rho]^2 / rho^2 instead of [nabla rho]^4 / (16*rho^2) from (nabla phi_S)^4 with phi_S^2 ~ rho; Eq. (B20) uses the correct exponent 4. Additionally, for Einasto alpha=0.15 (Fig. 4), u^2 * u^(4*(alpha-1)) = u^(-1.4) diverges at r=0 (integrable only for alpha > 1/4).",
+      "location": "Eq. (B19) vs Eq. (B20) (p. 13)",
+      "source": "arXiv:2603.23473v1"
+    },
+    {
+      "check_passed": true,
+      "evidence_value": "[{\"tracer\": \"LRG3+ELG1\", \"obs\": \"D_M/r_d\", \"field\": \"z_eff\", \"desi_dr1_2404_03002\": 0.93, \"sg26_table1_v1_and_v2\": 0.903}, {\"tracer\": \"LRG3+ELG1\", \"obs\": \"D_H/r_d\", \"field\": \"z_eff\", \"desi_dr1_2404_03002\": 0.93, \"sg26_table1_v1_and_v2\": 0.903}, {\"tracer\": \"QSO\", \"obs\": \"D_V/r_d\", \"field\": \"val\", \"desi_dr1_2404_03002\": 26.07, \"sg26_table1_v1_and_v2\": 26.7}]",
+      "id": "C6",
+      "issue": "Two data-transcription errors persist in both v1 and v2: LRG3+ELG1 z_eff printed as 0.903 (DESI DR1: 0.930, 2 rows) and QSO D_V/r_d printed as 26.7 (DESI DR1: 26.07).",
+      "location": "Table 1 (p. 6) vs DESI DR1 arXiv:2404.03002 Table 1",
+      "source": "arXiv:2609.04234v2"
+    },
+    {
+      "check_passed": true,
+      "evidence_value": "BAO+CC+QSO z_*=2.70575217, BAO+CC z_*=2.78030025",
+      "id": "C7",
+      "issue": "For Q_1 with w < 0 and alpha < 0, rho_de(z) crosses zero and turns negative at finite redshift. SG26's own Table 3 BAO+CC+QSO central value (Om=0.225, w=-0.779, alpha=-0.0991) turns negative at z_* = 2.708 (BAO+CC at z_* = 2.864).",
+      "location": "Eq. (9) (p. 4) & Table 3 Q_1 fits (p. 9)",
+      "source": "arXiv:2609.04234v2"
+    },
+    {
+      "check_passed": true,
+      "evidence_value": "LCDM BIC_calc=653.7615993, printed=653.761, chi2/dof=3.9656025",
+      "id": "C8",
+      "issue": "LCDM BIC = 638.462 + 3*ln(164) = 653.76160 rounds to 653.762 rather than printed 653.761 (0.0006 truncation); chi2_min/dof ~ 3.97 (unreported).",
+      "location": "Table 4 (p. 9)",
+      "source": "arXiv:2609.04234v2"
+    },
+    {
+      "check_passed": true,
+      "evidence_value": "alpha>=1_all_ge_m08=True, alpha<1_violates=True",
+      "id": "C9",
+      "issue": "Holds for inverse power-law alpha >= 1 (and ZWS99 exp(M_p/Q)-1), but is violated by pure inverse power-law potentials with 0 < alpha < 1 (e.g. alpha = 0.1, 0.25, 0.5 at Omega_m = 0.2), which smoothly approach LambdaCDM (w_Q -> -1) as alpha -> 0+.",
+      "location": "p. 4 ('w_Q < -0.8 impossible for Omega_m >= 0.2')",
+      "source": "astro-ph/9807002v2"
+    },
+    {
+      "check_passed": true,
+      "evidence_value": "[{\"matches_printed_at_0p01\": true, \"pair\": \"Planck_vs_SH0ES\", \"printed_sigma\": \"4.89\", \"tension_using_mean_sigma\": \"4.8875612\", \"tension_using_upper_sigma\": \"4.8875612\"}, {\"matches_printed_at_0p01\": true, \"pair\": \"Q1\", \"printed_sigma\": \"2.03\", \"tension_using_mean_sigma\": \"2.3003982\", \"tension_using_upper_sigma\": \"2.0310155\"}, {\"matches_printed_at_0p01\": true, \"pair\": \"Q2\", \"printed_sigma\": \"1.67\", \"tension_using_mean_sigma\": \"1.8176292\", \"tension_using_upper_sigma\": \"1.662039\"}, {\"matches_printed_at_0p01\": false, \"pair\": \"Q3\", \"printed_sigma\": \"1.92\", \"tension_using_mean_sigma\": \"1.9301159\", \"tension_using_upper_sigma\": \"1.8805847\"}]",
+      "id": "C10",
+      "issue": "Using SG26 footnote 1 rule (upper uncertainty adopted), Planck/SH0ES = 4.89 sigma (exact match), Q_1 = 2.03 sigma (exact match), Q_2 = 1.662 sigma (printed 1.67, 0.008 diff), and Q_3 = 1.881 sigma (printed 1.92, 0.039 sigma discrepancy; lower sigma gives 1.982, symmetric mean gives 1.930).",
+      "location": "Sec. 5 (p. 10) & Sec. 6 (p. 11) H_0 tension vs SH0ES",
+      "source": "arXiv:2609.04234v2"
+    }
+  ],
+  "counts": {
+    "checked_by_calculation": 10,
+    "checked_by_calculation_passed": 10,
+    "desi_table1_field_diffs": 3,
+    "manual_reading_only": 8,
+    "sources_audited": 7
+  },
+  "desi_dr1_vs_sg26_table1_diffs": [
+    {
+      "desi_dr1_2404_03002": 0.93,
+      "field": "z_eff",
+      "obs": "D_M/r_d",
+      "sg26_table1_v1_and_v2": 0.903,
+      "tracer": "LRG3+ELG1"
+    },
+    {
+      "desi_dr1_2404_03002": 0.93,
+      "field": "z_eff",
+      "obs": "D_H/r_d",
+      "sg26_table1_v1_and_v2": 0.903,
+      "tracer": "LRG3+ELG1"
+    },
+    {
+      "desi_dr1_2404_03002": 26.07,
+      "field": "val",
+      "obs": "D_V/r_d",
+      "sg26_table1_v1_and_v2": 26.7,
+      "tracer": "QSO"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "M1",
+      "issue": "Minor spelling/duplication typos: 'infinitessimal' (p. 1), 'troublescome' and 'case case' (p. 3).",
+      "location": "Abstract (p. 1), body (p. 1), p. 3",
+      "source": "astro-ph/9807002v2"
+    },
+    {
+      "id": "M2",
+      "issue": "Duplicate label 'M_Min = 10^8 M_sun, M_Min = 10^18 M_sun' (second should be M_Max).",
+      "location": "Fig. 3 caption (p. 9)",
+      "source": "arXiv:2603.23473v1"
+    },
+    {
+      "id": "M3",
+      "issue": "Bottom-row vertical dash-dotted line legend reads 'r_s = 5 kpc' while caption and text (p. 13) state r_s = 4 kpc; plot legend writes J_h ~ (nabla phi)^2 and J_h ~ phi^2 (meaning J_h^2 powers ^4, ^2, wait: phi_S^2 ~ rho so J_h ~ phi^2 gives J_h^2 ~ rho^2, while (nabla phi)^2 gives J_h^2 ~ (nabla phi)^4 \u2014 consistent for J_h itself!).",
+      "location": "Fig. 4 (p. 14)",
+      "source": "arXiv:2603.23473v1"
+    },
+    {
+      "id": "M4",
+      "issue": "Writes (1+z)^(2p) instead of (1+z)^(2 p_chi); Sec. V (p. 11) duplicates 'on halo on halo'.",
+      "location": "Sec. IV step 4 (p. 8)",
+      "source": "arXiv:2603.23473v1"
+    },
+    {
+      "id": "M5",
+      "issue": "States 'c_1 <= 1, c_2 <= 1 implies mu < m_chi' for positivity; exact condition is c_2 > c_1^2 mu^2 / m_chi^2 (requires c_2 > 0 and mu < (sqrt(c_2)/|c_1|) m_chi).",
+      "location": "Eq. (8) text (p. 4)",
+      "source": "arXiv:2603.23473v1"
+    },
+    {
+      "id": "M6",
+      "issue": "Prose transcription typos relative to Table 3: Q_1 Om lower err -0.141126 (Table 3: -0.126), Q_2 Om lower err -0.36 (Table 3: -0.236), Q_3 Om lower err -0.94 (Table 3: -0.194), Q_1 alpha -0.099 (Table 3: -0.0991).",
+      "location": "Table 3 (p. 9) vs Sec. 5 prose (pp. 9-10)",
+      "source": "arXiv:2609.04234v2"
+    },
+    {
+      "id": "M7",
+      "issue": "States DESI DR1 used 'more than 18 million unique objects'; DESI DR1 (arXiv:2404.03002 abstract & Sec. 7) states 'over 6 million unique extragalactic spectroscopic redshifts'.",
+      "location": "Sec. 3.2 (p. 6)",
+      "source": "arXiv:2609.04234v2"
+    },
+    {
+      "id": "M8",
+      "issue": "Writes 'milliseconds' instead of milliarcseconds (mas) for theta(z); missing ')' in Eq. (20); extra ')' in every Table 2 row; misspelled 'Reiss', 'Morseco', 'arXive'; retains 6 unused printed bib entries (Alam, Ata, Beutler, Bour, Ross dropped in v2, plus Riess19); 'Fig. 1' QSO contour shows noisy islands.",
+      "location": "Sec. 3.3 (p. 6), Eq. (20) (p. 7), Table 2 (p. 8), Refs (pp. 12-13)",
+      "source": "arXiv:2609.04234v2"
+    }
+  ],
+  "sg26_prose_vs_table3": [
+    {
+      "discrepancy": "rounding_drop_last_digit",
+      "model": "Q1",
+      "param": "alpha",
+      "prose_p9": "-0.099^{+0.159}_{-0.274}",
+      "table3": "-0.0991^{+0.159}_{-0.274}"
+    },
+    {
+      "discrepancy": "garbled_lower_error",
+      "model": "Q1",
+      "param": "Omega_m",
+      "prose_p9": "0.225^{+0.134}_{-0.141126}",
+      "table3": "0.225^{+0.134}_{-0.126}"
+    },
+    {
+      "discrepancy": "dropped_digit_2",
+      "model": "Q2",
+      "param": "Omega_m",
+      "prose_p10": "0.416^{+0.165}_{-0.36}",
+      "table3": "0.416^{+0.165}_{-0.236}"
+    },
+    {
+      "discrepancy": "dropped_digit_1",
+      "model": "Q3",
+      "param": "Omega_m",
+      "prose_p10": "0.320^{+0.191}_{-0.94}",
+      "table3": "0.320^{+0.191}_{-0.194}"
+    }
+  ],
+  "sources_audited": [
+    {
+      "arxiv_id": "astro-ph/9807002",
+      "id": "S1",
+      "pc110_card_url": "https://arxiv.org/pdf/astro-ph/9807002",
+      "printed_equations_cited": [
+        "Eq. (1) p. 2",
+        "Eq. (2) p. 2",
+        "Eq. (3) p. 3"
+      ],
+      "published_access": "APS DOI HTTP 200 redirect verified; INSPIRE metadata verified; full PDF audited from astro-ph/9807002v2 (4 pages) and TeX diff vs v1.",
+      "published_version": "Phys. Rev. Lett. 82, 896-899 (1999), doi:10.1103/PhysRevLett.82.896",
+      "v1_to_v2_changes": "Rewrote Ferreira-Joyce (1997) self-adjusting comparison on p. 2 (v1 p. 3 stated w_Q=w_B 'precisely in all epochs'); removed v1 Friedmann Eq. (2) so v1 Eqs. (3)-(4) became v2 Eqs. (2)-(3); changed -4/5 notation to -0.8.",
+      "versions_inspected": [
+        "v1 (1998-07-01)",
+        "v2 (1998-10-21)"
+      ]
+    },
+    {
+      "arxiv_id": "2603.23473",
+      "id": "S2",
+      "pc110_card_url": "https://inspirehep.net/api/literature/3133864",
+      "printed_equations_cited": [
+        "Eqs. (1)-(8) pp. 2-4",
+        "Eqs. (9)-(24) pp. 5-6",
+        "Eqs. (25)-(32) pp. 6-7",
+        "Eqs. (33)-(42) pp. 8-9",
+        "Eqs. (A1)-(A5) p. 11",
+        "Eqs. (B1)-(B20) pp. 12-13"
+      ],
+      "published_access": "APS DOI HTTP 200 redirect verified; INSPIRE 3133864 JSON metadata verified; full PDF audited from arXiv:2603.23473v1 (18 pages) and TeX source.",
+      "published_version": "Phys. Rev. D 114, 063546 (2026), doi:10.1103/r31l-ck9x",
+      "v1_to_v2_changes": "Single arXiv version (v1) available as of audit date; published PRD 114, 063546 confirmed via INSPIRE.",
+      "versions_inspected": [
+        "v1 (2026-03-24)"
+      ]
+    },
+    {
+      "arxiv_id": "2609.04234",
+      "id": "S3",
+      "pc110_card_url": "https://arxiv.org/pdf/2609.04234",
+      "printed_equations_cited": [
+        "Eqs. (1)-(11) pp. 3-4",
+        "Eqs. (12)-(17) pp. 5-6",
+        "Eqs. (18)-(26) pp. 7-8",
+        "Tables 1-4 pp. 6, 8, 9"
+      ],
+      "published_access": "IOP DOI HTTP 200 redirect verified; full PDF audited from arXiv:2609.04234v2 (17 pages) and TeX diff vs v1.",
+      "published_version": "Res. Astron. Astrophys. (2026), doi:10.1088/1674-4527/aec224",
+      "v1_to_v2_changes": "v1 combined overlapping SDSS/BOSS/eBOSS/6dF/MGS with DESI DR1 BAO; v2 removed the older BAO table to use DESI DR1 alone, leaving 5 SDSS/BOSS/eBOSS bib entries unused (plus Riess19); Table 1 typos (0.903, 26.7) persisted in both v1 and v2.",
+      "versions_inspected": [
+        "v1 (2026-07-22)",
+        "v2 (2026-11-17)"
+      ]
+    },
+    {
+      "arxiv_id": "2105.05208",
+      "id": "S4",
+      "pc110_card_url": "https://arxiv.org/abs/2105.05208",
+      "printed_equations_cited": [
+        "Contextual review of fine-tuning, coincidence, anthropic principle, and IDE (no equations from S4 used as errata targets)"
+      ],
+      "published_access": "Elsevier DOI HTTP 200 redirect verified; INSPIRE metadata verified; TeX source inspected for v1 and v3 (coincidence/IDE/EDE mentions); full 106-page PDF archived locally for metadata check.",
+      "published_version": "New Astron. Rev. 95, 101659 (2022), doi:10.1016/j.newar.2022.101659",
+      "v1_to_v2_changes": "v3 expands review references (e.g. Nunes 2022, Linton 2021, Hogg 2021 in IDE discussion) while keeping the same coincidence-problem framing.",
+      "versions_inspected": [
+        "v1 (2021-05-11)",
+        "v3 (2022-04-06)"
+      ]
+    },
+    {
+      "arxiv_id": "2404.03002",
+      "id": "S5",
+      "pc110_card_url": "https://arxiv.org/abs/2404.03002",
+      "printed_equations_cited": [
+        "Table 1 (tab:Y1data)",
+        "Abstract & Sec. 7 ('over 6 million unique extragalactic spectroscopic redshifts')"
+      ],
+      "published_access": "Direct TeX Table 1 (tab:Y1data) inspection.",
+      "published_version": "JCAP 02 (2025) 021 (DESI Collaboration DR1 BAO)",
+      "v1_to_v2_changes": "Cross-check source for SG26 Table 1.",
+      "versions_inspected": [
+        "v2 (JCAP 02 (2025) 021)"
+      ]
+    },
+    {
+      "arxiv_id": "astro-ph/9901122",
+      "id": "S6",
+      "pc110_card_url": "https://arxiv.org/abs/astro-ph/9901122",
+      "printed_equations_cited": [
+        "Eq. (giffit) defining nu*f(nu) with nu=(delta_c/sigma)^2"
+      ],
+      "published_access": "Direct TeX inspection of Eq. (label giffit) defining nu = (delta_c/sigma)^2.",
+      "published_version": "Mon. Not. Roy. Astron. Soc. 308, 119 (1999)",
+      "v1_to_v2_changes": "Cross-check source for CP26 Eq. (30).",
+      "versions_inspected": [
+        "TeX source"
+      ]
+    },
+    {
+      "arxiv_id": null,
+      "id": "S7",
+      "pc110_card_url": "https://doi.org/10.1103/PhysRevLett.59.2607",
+      "printed_equations_cited": [
+        "Re-derived independently from spherical top-hat collapse equations"
+      ],
+      "published_access": "INSPIRE metadata verified; 500/729 bound re-derived from first principles in Theorem 5.",
+      "published_version": "Phys. Rev. Lett. 59, 2607 (1987)",
+      "v1_to_v2_changes": "N/A",
+      "versions_inspected": [
+        "INSPIRE metadata only (paywalled)"
+      ]
+    }
+  ],
+  "theorem": "Theorem 6: Primary-source audit and partitioned errata catalog for PC-110"
+}

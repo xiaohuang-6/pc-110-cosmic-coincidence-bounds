@@ -1,0 +1,278 @@
+{
+  "fit_evaluations": {
+    "Q1_fits": [
+      {
+        "C1": "0.79381114903299203641",
+        "C2": "-0.023811149032992036405",
+        "Omega_m": 0.23,
+        "alpha": -0.091,
+        "globally_positive": false,
+        "label": "SG26 Table 3 BAO+CC",
+        "rho_de_at_z_gt_zstar_sign": "negative",
+        "upper_bound_alpha_pos": "0.60676",
+        "w": -0.788,
+        "z_where_rho_de_vanishes": "2.7803002534945057168"
+      },
+      {
+        "C1": "0.80039289374786470789",
+        "C2": "-0.025392893747864707892",
+        "Omega_m": 0.225,
+        "alpha": -0.0991,
+        "globally_positive": false,
+        "label": "SG26 Table 3 BAO+CC+QSO",
+        "rho_de_at_z_gt_zstar_sign": "negative",
+        "upper_bound_alpha_pos": "0.603725",
+        "w": -0.779,
+        "z_where_rho_de_vanishes": "2.7057521796686635479"
+      },
+      {
+        "C1": "0.80037015945330296128",
+        "C2": "-0.025370159453302961276",
+        "Omega_m": 0.225,
+        "alpha": -0.099,
+        "globally_positive": false,
+        "label": "SG26 prose BAO+CC+QSO (alpha=-0.099)",
+        "rho_de_at_z_gt_zstar_sign": "negative",
+        "upper_bound_alpha_pos": "0.603725",
+        "w": -0.779,
+        "z_where_rho_de_vanishes": "2.7075256586342223607"
+      },
+      {
+        "C1": "0.69230769230769230769",
+        "C2": "0.0076923076923076923077",
+        "Omega_m": 0.3,
+        "alpha": 0.025,
+        "globally_positive": true,
+        "label": "SG26 v1 Q1 (alpha=+0.025, illustrative Om=0.3, w=-1)",
+        "rho_de_at_z_gt_zstar_sign": "positive_past",
+        "upper_bound_alpha_pos": "0.7",
+        "w": -1.0,
+        "z_where_rho_de_vanishes": null
+      },
+      {
+        "C1": "1.0542197943230523224e-81",
+        "C2": "0.7",
+        "Omega_m": 0.3,
+        "alpha": 0.7,
+        "globally_positive": true,
+        "label": "Exact positive boundary (Om=0.3, w=-1, alpha=0.7)",
+        "rho_de_at_z_gt_zstar_sign": "positive_past",
+        "upper_bound_alpha_pos": "0.7",
+        "w": -1.0,
+        "z_where_rho_de_vanishes": null
+      }
+    ],
+    "Q2_fits": [
+      {
+        "Omega_m": 0.389,
+        "beta": 0.146,
+        "beta_plus_w": "-1.002",
+        "c_early": "0.29997205588822355289",
+        "c_late": "0.089027944111776447106",
+        "eternally_accelerating": true,
+        "globally_positive": true,
+        "label": "SG26 Table 3 BAO+CC",
+        "q_inf": "-1.003",
+        "r_0": "0.63666121112929623568",
+        "r_inf_attractor": "0.14570858283433133733",
+        "upper_bound_beta_pos": "0.446572",
+        "w": -1.148
+      },
+      {
+        "Omega_m": 0.416,
+        "beta": 0.189,
+        "beta_plus_w": "-0.993",
+        "c_early": "0.3048459214501510574",
+        "c_late": "0.1111540785498489426",
+        "eternally_accelerating": true,
+        "globally_positive": true,
+        "label": "SG26 Table 3 BAO+CC+QSO",
+        "q_inf": "-0.9895",
+        "r_0": "0.71232876712328767123",
+        "r_inf_attractor": "0.19033232628398791541",
+        "upper_bound_beta_pos": "0.491712",
+        "w": -1.182
+      },
+      {
+        "Omega_m": 0.3,
+        "beta": 0.197,
+        "beta_plus_w": "-0.803",
+        "c_early": "0.12826899128268991283",
+        "c_late": "0.17173100871731008717",
+        "eternally_accelerating": true,
+        "globally_positive": true,
+        "label": "Li24 cited by SG26 (w=-1, beta=0.197, Om=0.3)",
+        "q_inf": "-0.7045",
+        "r_0": "0.42857142857142857143",
+        "r_inf_attractor": "0.24533001245330012453",
+        "upper_bound_beta_pos": "0.3",
+        "w": -1.0
+      },
+      {
+        "Omega_m": 0.3,
+        "beta": 0.32,
+        "beta_plus_w": "-0.68",
+        "c_early": "-0.029411764705882352941",
+        "c_late": "0.32941176470588235294",
+        "eternally_accelerating": true,
+        "globally_positive": false,
+        "label": "Giare24 cited by SG26 (w=-1, beta=0.32, Om=0.3)",
+        "q_inf": "-0.52",
+        "r_0": "0.42857142857142857143",
+        "r_inf_attractor": null,
+        "upper_bound_beta_pos": "0.3",
+        "w": -1.0
+      }
+    ],
+    "Q3_fits": [
+      {
+        "Omega_m": 0.333,
+        "Q_sign_at_central": "positive (DE->DM)",
+        "eternally_accelerating": true,
+        "globally_positive": true,
+        "label": "SG26 Table 3 BAO+CC",
+        "q_inf": "-1.0765",
+        "w": -1.051,
+        "window_factor_vs_lcdm": "1.0309278350515463918",
+        "xi": 2.91,
+        "xi_plus_3w": "-0.243"
+      },
+      {
+        "Omega_m": 0.32,
+        "Q_sign_at_central": "positive (DE->DM)",
+        "eternally_accelerating": true,
+        "globally_positive": true,
+        "label": "SG26 Table 3 BAO+CC+QSO",
+        "q_inf": "-1.0315",
+        "w": -1.021,
+        "window_factor_vs_lcdm": "1.0084033613445378151",
+        "xi": 2.975,
+        "xi_plus_3w": "-0.088"
+      }
+    ]
+  },
+  "source": "arXiv:2609.04234v2 (Res. Astron. Astrophys. 2026, doi:10.1088/1674-4527/aec224)",
+  "symbolic_proofs": {
+    "Q1_constant_ratio_boundary": "alpha = -w*(1 - Omega_m) gives r(a) = Omega_m/(1-Omega_m) for all a, w_eff = w*(1-Omega_m)",
+    "Q1_early_ratio_for_0_lt_alpha_lt_mW": "(-alpha - w)/alpha",
+    "Q1_eq9_residual": "0",
+    "Q1_limit_alpha_eq_minus_w": "ap**(-3*w - 3)*(3*Om*w*log(ap) - Om + 1)",
+    "Q1_positivity_iff": "0 <= alpha <= -w*(1 - Omega_m)  (for w < 0, Omega_m in (0,1))",
+    "Q1_trilemma": "For w < 0, no parameter point with alpha < 0 stays positive as a->0; for 0 < alpha <= -w*(1-Omega_m), r(a)->-(alpha+w)/alpha as a->0, so requiring Omega_DE(z_CMB) <= eps forces alpha <= |w|*eps/(1-eps), forcing r(0) >= (1-eps)/eps (restoring the LambdaCDM hierarchy).",
+    "Q2_early_ratio_scaling": "r_2(a) ~ a^(3*(beta + w)) as a -> 0",
+    "Q2_eq10_residual": "0",
+    "Q2_eternal_accel_iff": "beta + w < -1/3",
+    "Q2_late_attractor_ratio": "-beta/(beta + w)",
+    "Q2_limit_beta_eq_minus_w": "(Om - 3*w*(1 - Om)*log(ap))/ap**3",
+    "Q2_positivity_iff": "0 <= beta <= -w*Omega_m  (for w < 0, Omega_m in (0,1))",
+    "Q3_eq8_eq11_residual": "0",
+    "Q3_eternal_accel_iff": "w < -1/3  (for xi > 0)",
+    "Q3_exact_ratio": "r_3(a) = (Omega_m / (1 - Omega_m)) * a^(-xi)",
+    "Q3_limit_xi_eq_0": "exp(-3*w*(-Om*log(ap) + log(ap)))/ap**3",
+    "Q3_positivity_iff": "All Omega_m in (0,1), all w in R, all xi in R (strictly positive for all a > 0)",
+    "Q3_window_factor_vs_lcdm": "3 / xi  (for xi > 0)"
+  },
+  "table4_and_tensions": {
+    "H0_tension_checks": [
+      {
+        "matches_printed_at_0p01": true,
+        "pair": "Planck_vs_SH0ES",
+        "printed_sigma": "4.89",
+        "tension_using_mean_sigma": "4.8875612",
+        "tension_using_upper_sigma": "4.8875612"
+      },
+      {
+        "matches_printed_at_0p01": true,
+        "pair": "Q1",
+        "printed_sigma": "2.03",
+        "tension_using_mean_sigma": "2.3003982",
+        "tension_using_upper_sigma": "2.0310155"
+      },
+      {
+        "matches_printed_at_0p01": true,
+        "pair": "Q2",
+        "printed_sigma": "1.67",
+        "tension_using_mean_sigma": "1.8176292",
+        "tension_using_upper_sigma": "1.662039"
+      },
+      {
+        "matches_printed_at_0p01": false,
+        "pair": "Q3",
+        "printed_sigma": "1.92",
+        "tension_using_mean_sigma": "1.9301159",
+        "tension_using_upper_sigma": "1.8805847"
+      }
+    ],
+    "N": 164,
+    "ln_N": "5.0998664278241984227",
+    "note_lcdm_bic_rounding": "LCDM BIC = 638.462 + 3*ln(164) = 653.761599 -> prints 653.761 (0.0006 truncation), shifting dBIC by 0.001.",
+    "note_reduced_chi2": "chi2_min / dof ~ 3.97 (638.462 / 161) reflects large scatter in Cao et al. (2017a) QSO angular-size data or unmodeled systematics; SG26 does not report reduced chi2 or p-value.",
+    "table4_checks": [
+      {
+        "AIC_calc": "646.813",
+        "AIC_diff": "0.0",
+        "AIC_printed": "646.813",
+        "BIC_calc": "662.3123321",
+        "BIC_diff": "0.00033213912",
+        "BIC_printed": "662.312",
+        "chi2_min": "636.813",
+        "chi2_per_dof": "4.0051132",
+        "dAIC_calc": "2.351",
+        "dAIC_printed": "2.351",
+        "dBIC_calc": "8.550732856",
+        "dBIC_printed": "8.551",
+        "k": 5,
+        "model": "Q1"
+      },
+      {
+        "AIC_calc": "648.376",
+        "AIC_diff": "0.0",
+        "AIC_printed": "648.376",
+        "BIC_calc": "663.8753321",
+        "BIC_diff": "0.00033213912",
+        "BIC_printed": "663.875",
+        "chi2_min": "638.376",
+        "chi2_per_dof": "4.0149434",
+        "dAIC_calc": "3.914",
+        "dAIC_printed": "3.914",
+        "dBIC_calc": "10.11373286",
+        "dBIC_printed": "10.114",
+        "k": 5,
+        "model": "Q2"
+      },
+      {
+        "AIC_calc": "648.786",
+        "AIC_diff": "0.0",
+        "AIC_printed": "648.786",
+        "BIC_calc": "664.2853321",
+        "BIC_diff": "0.00033213912",
+        "BIC_printed": "664.285",
+        "chi2_min": "638.786",
+        "chi2_per_dof": "4.017522",
+        "dAIC_calc": "4.324",
+        "dAIC_printed": "4.324",
+        "dBIC_calc": "10.52373286",
+        "dBIC_printed": "10.524",
+        "k": 5,
+        "model": "Q3"
+      },
+      {
+        "AIC_calc": "644.462",
+        "AIC_diff": "0.0",
+        "AIC_printed": "644.462",
+        "BIC_calc": "653.7615993",
+        "BIC_diff": "0.00059928347",
+        "BIC_printed": "653.761",
+        "chi2_min": "638.462",
+        "chi2_per_dof": "3.9656025",
+        "dAIC_calc": "0.0",
+        "dAIC_printed": "0.0",
+        "dBIC_calc": "0.0",
+        "dBIC_printed": "0.0",
+        "k": 3,
+        "model": "LCDM"
+      }
+    ]
+  },
+  "theorem": "Theorem 4: Exact IDE solutions, positivity domains, Q1 Trilemma, Q2/Q3 attractors, and SG26 Table 4 / tension arithmetic"
+}
