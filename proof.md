@@ -11,12 +11,12 @@
 
 The cosmic coincidence problem asks why $\rho_m(z_0)$ and $\rho_{\mathrm{DE}}(z_0)$ are of the same order today ($\Omega_{m0} \approx 0.315$, $\Omega_{\mathrm{DE},0} \approx 0.685$) despite scaling differently with expansion. This work **does not** claim a final physical resolution of PC-110 (which awaits both a UV-complete mechanism for the observed energy scale and decisive observational discrimination among $\Lambda$CDM, dynamical dark energy, dark-sector interactions, and selection effects). Instead, it establishes **six certified, reproducible results** directly analyzing every paradigm listed on the PC-110 card:
 
-1. **Theorem 1 (`scripts/prove_theorem_1.py`, `data/theorem_1_zws99.json`)**: Exact dynamical-systems, overshoot, sensitivity, and $w_Q$ lower-bound analysis of Zlatev, Wang, and Steinhardt (1999, `astro-ph/9807002v2`, *Phys. Rev. Lett.* 82, 896–899).
-2. **Theorem 2 (`scripts/prove_theorem_2.py`, `data/theorem_2_lpde_bg.json`)**: Exact closed-form quadratic reduction, eternal-acceleration classification, phantom-crossing threshold, fixed-point contraction domain, and Sheth–Tormen normalization audit for Locally Pumped Dark Energy (Contaldi & Pieroni 2026, `arXiv:2603.23473v1`, *Phys. Rev. D* 114, 063546).
+1. **Theorem 1 (`scripts/prove_theorem_1.py`, `data/theorem_1_zws99.json`)**: Exact dynamical-systems, overshoot, finite-time vs. asymptotic sensitivity, necessary density floor, and tested $w_Q$ lower-bound analysis of Zlatev, Wang, and Steinhardt (1999, `astro-ph/9807002v2`, *Phys. Rev. Lett.* 82, 896–899).
+2. **Theorem 2 (`scripts/prove_theorem_2.py`, `data/theorem_2_lpde_bg.json`)**: Exact closed-form quadratic reduction, radiation-inclusive $w_{\mathrm{eff}}$/crossing/$q$, conditional eventual-acceleration & finite-time Big-Rip classification, fixed-point contraction domain, and Sheth–Tormen normalization audit for Locally Pumped Dark Energy (Contaldi & Pieroni 2026, `arXiv:2603.23473v1`, *Phys. Rev. D* 114, 063546).
 3. **Theorem 3 (`scripts/prove_theorem_3.py`, `data/theorem_3_lpde_halo.json`)**: Exact Yukawa step-halo solution, gradient-to-vacuum energy scaling, Gauss-law / halo-percolation bounds, and `Eqs. (B19)–(B20)` integrability audit for `arXiv:2603.23473v1` Appendices A and B.
-4. **Theorem 4 (`scripts/prove_theorem_4.py`, `data/theorem_4_ide.json`)**: Exact ODE verification, global positivity domains, $Q_1$ Trilemma Theorem, $Q_2$/$Q_3$ attractor classification, and Table 4 / $H_0$-tension arithmetic audit for Singh & Gahlaut (2026, `arXiv:2609.04234v2`, *Res. Astron. Astrophys.* 2026).
+4. **Theorem 4 (`scripts/prove_theorem_4.py`, `data/theorem_4_ide.json`)**: Exact ODE verification, global positivity domains (crediting `arXiv:2509.04496v3` Table II), $Q_1$ Trilemma and recombination-fraction comparison, $Q_2$/$Q_3$ regime classification, and Table 3–4 / $H_0$-tension fit-specific audit for Singh & Gahlaut (2026, `arXiv:2609.04234v2`, *Res. Astron. Astrophys.* 2026).
 5. **Theorem 5 (`scripts/prove_theorem_5.py`, `data/theorem_5_measures.json`)**: First-principles derivation of the Weinberg (1987) spherical-collapse ceiling ($\frac{500}{729}$) and unified coincidence-window comparison across all four paradigms under $\Delta \ln a$, $\Delta t / t_0$, and an empirical Madau–Dickinson (2014) SFR proxy.
-6. **Theorem 6 (`scripts/audit_literature.py`, `data/theorem_6_audit.json`)**: Complete primary-source audit of `7` references (`astro-ph/9807002` v1/v2, `arXiv:2603.23473v1`, `arXiv:2609.04234` v1/v2, `arXiv:2105.05208` v1/v3, `arXiv:2404.03002`, `astro-ph/9901122`, and INSPIRE metadata for *Phys. Rev. Lett.* 59, 2607), with all equation numbers verified against **actual printed PDF pages** and errata strictly split into `10` `checked_by_calculation` items and `8` `manual_reading_only` items.
+6. **Theorem 6 (`scripts/audit_literature.py`, `data/theorem_6_audit.json`)**: Complete primary-source audit of `8` references (`astro-ph/9807002` v1/v2, `arXiv:2603.23473v1`, `arXiv:2609.04234` v1/v2, `arXiv:2105.05208` v1/v3, `arXiv:2404.03002`, `astro-ph/9901122`, INSPIRE metadata for *Phys. Rev. Lett.* 59, 2607, and `arXiv:2509.04496v3` / *Phys. Dark Univ.* 50, 102121 (2025)), with all equation and table numbers verified against **actual printed PDF pages** and errata strictly split into `10` `checked_by_calculation` items and `8` `manual_reading_only` items.
 
 Independent `C++17` (`g++ -O2 -std=c++17 -Wall -Wextra -Werror`, 80-bit `long double`) replay matches Python `80`-dps / `85`-dps certificates across all five numerical theorems (`data/cross_check_cpp.json`).
 
@@ -47,32 +47,39 @@ $$\Delta Q_{\mathrm{test}} = \frac{2}{3(1 - w_B)}\sqrt{6}\left(\frac{\rho_Q(z_i)
 
 where $M_p = G^{-1/2} = \sqrt{8\pi} M_{\mathrm{Pl}}$. To 85-dps Arb precision, $\sqrt{3/(4\pi)} = 0.4886025119029199\ldots$ (`2.28%` below ZWS99 p. 2's rounded `0.5` coefficient, which assumes unreduced $M_p$), and $\sqrt{1/(3\pi)} = 0.3257350079352799\ldots$. Including full kinetic backreaction in radiation domination yields the exact closed form $\Delta Q_{\mathrm{exact}} = \sqrt{6}\,\operatorname{arsinh}\!\bigl(\sqrt{\rho_{k,i}/\rho_{r,i}}\bigr)\,M_{\mathrm{Pl}}$, verified by adaptive RK4 at $\rho_{k,i}/\rho_{r,i} = 0.01$ to relative error `2.06e-9` (Python) and `3.78e-11` (`C++17`).
 
-**Qualified tracker-basin lower bound:** For $\alpha = 4$, $\Omega_{m0} = 0.3$, $\Omega_{r0} = 9\times 10^{-5}$ integrated from $N_i = -18$ ($z_i = e^{18} - 1$), frozen initial states converge to the exact tracker ($\Omega_{Q0} = 0.69991$, $w_{Q0} = -0.4870$) over $-20 \le \log_{10}(\rho_{Qi}/\rho_{Bi}) \le -1$, while $\log_{10}(\rho_{Qi}/\rho_{Bi}) = +1$ overshoots ($\Omega_{Q0} = 0.2000$). Crucially, ZWS99 p. 2's phrasing that *"any initial $\rho_Q$ less than the initial background radiation density"* joins the tracker requires the **lower floor** $\rho_Q(z_i) \gtrsim \rho_{Q0}$ ($\log_{10}(\rho_{Q0}/\rho_{Bi}) = -27.378$ at $N_i = -18$, matching the `~100` orders of magnitude quoted on p. 1 for GUT/reheating $z_i$): at $\log_{10}(\rho_{Qi}/\rho_{Bi}) = -40$ and $-60$, $Q_i \gg M_{\mathrm{Pl}}$ remains frozen today with $\Omega_{Q0} \le 5.6\times 10^{-13}$ and $w_{Q0} = -1.000$.
+**Qualified tracker-basin lower bound (necessary, not sufficient):** For $\alpha = 4$, $\Omega_{m0} = 0.3$, $\Omega_{r0} = 9\times 10^{-5}$ integrated from $N_i = -18$ ($z_i = e^{18} - 1$) at fixed potential scale $\log c = 4.623917$, frozen initial states stay within `1%` of the tracker $\Omega_{Q0} = 0.69991$ ($w_{Q0} = -0.4870$, $z_{\mathrm{eq}} = 0.86141$) across the bisected window $-25.859 \le \log_{10}(\rho_{Qi}/\rho_{Bi}) \le -0.665$, while $\log_{10}(\rho_{Qi}/\rho_{Bi}) = +1$ overshoots ($\Omega_{Q0} = 0.2000$). Crucially, ZWS99 p. 2's phrasing that *"any initial $\rho_Q$ less than the initial background radiation density"* joins the tracker requires the **lower floor** $\rho_Q(z_i) \ge \rho_{Q0}$ ($\log_{10}(\rho_{Q0}/\rho_{Bi}) = -27.378$ at $N_i = -18$, matching the `~100` orders of magnitude quoted on p. 1 for GUT/reheating $z_i$). This floor is strictly a **necessary, not sufficient** condition: for any canonical scalar field, $w_Q \ge -1$ implies $\dot{\rho}_Q = -3H(1+w_Q)\rho_Q \le 0$ and thus $\rho_Q(z_0) \le \rho_Q(z_i)$, so states below $\rho_{Q0}$ ($\log_{10} = -40, -60$) remain frozen with $\Omega_{Q0} \le 5.6\times 10^{-13}$ and $w_{Q0} = -1.000$; yet states *just above* the floor can still lag off the tracker ($\log_{10} = -27$ gives $\Omega_{Q0} = 0.69223$, $w_{Q0} = -0.6034$, $z_{\mathrm{eq}} = 0.51609$; $\log_{10} = -26$ gives $\Omega_{Q0} = 0.71145$, $z_{\mathrm{eq}} = 1.06397$), and kinetically dominated starts can overshoot below $\rho_{Q0}$.
 
-### 1.3 Residual Parameter Tuning vs. Initial-Condition Insensitivity
+### 1.3 Residual Parameter Tuning vs. Asymptotic Attractor Limit (and Finite-Time Residuals)
 
-Inside the tracker basin, $\frac{\partial \ln(1+z_{\mathrm{eq}})}{\partial \ln \rho_Q(z_i)} = 0$, whereas along the matter-dominated tracker $\rho_Q(a) \propto M^{2(\alpha+4)/(\alpha+2)} a^{-3\alpha/(\alpha+2)}$, giving the exact scaling sensitivity:
+Because the linearized tracker eigenvalues in §1.1 have strictly negative real parts (for $\alpha = 4$: spiral modes with $\operatorname{Re}\lambda = -7/6$ in radiation and $-5/4$ in matter), perturbations decay exponentially in $N = \ln a$. Thus initial-condition sensitivity vanishes in the **asymptotic tracker-attractor limit**:
+
+$$\lim_{N_{\mathrm{eq}} - N_i \to \infty} \frac{\partial \ln(1 + z_{\mathrm{eq}})}{\partial \ln \rho_Q(z_i)} = 0 \qquad (\text{inside the basin at fixed } M),$$
+
+whereas at any **finite** $N_i$ the decaying oscillatory transient leaves small nonzero residuals in $z_{\mathrm{eq}}$. At fixed $\log c = 4.623917$ ($\alpha = 4$, $N_i = -18$, tracker baseline $z_{\mathrm{eq}} = 0.86141$): deep inside the basin, $\log_{10}(\rho_{Qi}/\rho_{Bi}) \in \{-20, -15, -10, -4\}$ yields $z_{\mathrm{eq}} = 0.86142, 0.86141, 0.86141, 0.86137$ ($|\Delta\ln(1+z_{\mathrm{eq}})| \le 1.67\times 10^{-5}$; secant slopes $-3.68\times 10^{-7}$ on $[-20,-10]$ and $-1.21\times 10^{-6}$ on $[-10,-4]$); at $\log_{10} = -1$ ($\Omega_{Q0} = 0.69655$, within `0.48%` of target), $z_{\mathrm{eq}} = 0.85749$; and at the `1%` $\Omega_{Q0}$ frozen-start edges ($\log_{10} = -25.859$ and $-0.665$), $z_{\mathrm{eq}} = 1.03544$ ($\max|\Delta\ln(1+z_{\mathrm{eq}})| = 0.0894$ across the `1%` frozen-start window).
+
+By contrast, along the matter-dominated tracker $\rho_Q(a) \propto M^{2(\alpha+4)/(\alpha+2)} a^{-3\alpha/(\alpha+2)}$, giving the exact $\mathcal{O}(1)$ parameter sensitivity:
 
 $$\frac{\partial \ln(1 + z_{\mathrm{eq}})}{\partial \ln M} = \frac{\alpha + 4}{3}.$$
 
-Direct finite-difference ODE checks (`eps = 1e-2`, $\Omega_{r0} = 10^{-12}$) confirm `1.9999966` vs. `2.0000000` (`alpha = 2`, rel. err. `1.71e-6`) and `2.6666729` vs. `2.6666667` (`alpha = 4`, rel. err. `2.32e-6`). Thus tracking eliminates initial-condition sensitivity across the basin but **retains** $\mathcal{O}(1)$ sensitivity of $z_{\mathrm{eq}}$ to the potential scale $M$ (matching the $\Lambda$CDM case $\alpha = 0$, where $\frac{\partial\ln(1+z_{\mathrm{eq}})}{\partial\ln M} = 4/3$).
+Direct finite-difference ODE checks (`eps = 1e-2`, $\Omega_{r0} = 10^{-12}$) confirm `1.9999966` vs. `2.0000000` (`alpha = 2`, rel. err. `1.71e-6`) and `2.6666729` vs. `2.6666667` (`alpha = 4`, rel. err. `2.32e-6`). Thus tracking suppresses initial-condition sensitivity asymptotically across the basin (up to finite-time decaying transients) but **retains** $\mathcal{O}(1)$ sensitivity of $z_{\mathrm{eq}}$ to the potential scale $M$ (matching the $\Lambda$CDM case $\alpha = 0$, where $\frac{\partial\ln(1+z_{\mathrm{eq}})}{\partial\ln M} = 4/3$).
 
-### 1.4 Test of the $w_Q \ge -0.8$ Bound (`astro-ph/9807002v2`, p. 4)
+### 1.4 Test of the $w_Q \ge -0.8$ Bound on Tested Cases (`astro-ph/9807002v2`, p. 4)
 
-Direct RK4 shooting with $\Omega_{r0} = 9\times 10^{-5}$ confirms that ZWS99's p. 4 claim (*"Given that $\Omega_m \ge 0.2$, we have found that it is not possible to obtain $w_Q < -0.8$"*; written $-4/5$ in `v1`) **holds for all tested $\alpha \ge 1$** and for $V(Q) = M^4[\exp(M_p/Q) - 1]$, but is **violated for pure inverse power-law potentials with $0 < \alpha < 1$** (which smoothly approach $\Lambda$CDM as $\alpha \to 0^+$):
+Direct RK4 shooting ($\Omega_{r0} = 9\times 10^{-5}$, $N_i = -18$) tests ZWS99's p. 4 claim (*"Given that $\Omega_m \ge 0.2$, we have found that it is not possible to obtain $w_Q < -0.8$"*; written $-4/5$ in `v1`). **Strictly for the tested grid** below, the bound holds for $\alpha \in \{0.99, 1, 2, 4, 6\}$ and $V(Q) = M^4[\exp(M_p/Q) - 1]$, and fails for $\alpha \in \{0.1, 0.25, 0.5\}$:
 
 | Potential | $\Omega_{m0} = 0.2$ | $\Omega_{m0} = 0.3$ | $\Omega_{m0} = 0.4$ | Violates $-0.8$? |
 | --- | :---: | :---: | :---: | :---: |
 | $Q^{-0.1}$ | $-0.9711$ | $-0.9665$ | $-0.9628$ | Yes |
 | $Q^{-0.25}$ | $-0.9320$ | $-0.9216$ | $-0.9134$ | Yes |
 | $Q^{-0.5}$ | $-0.8761$ | $-0.8584$ | $-0.8443$ | Yes |
+| $Q^{-0.99}$ | $-0.7903$ | $-0.7642$ | $-0.7438$ | No |
 | $Q^{-1}$ | $-0.7888$ | $-0.7625$ | $-0.7420$ | No |
 | $Q^{-2}$ | $-0.6698$ | $-0.6331$ | $-0.6045$ | No |
 | $Q^{-4}$ | $-0.5311$ | $-0.4870$ | $-0.4533$ | No |
 | $Q^{-6}$ | $-0.4484$ | $-0.4028$ | $-0.3684$ | No |
 | $M^4[\exp(M_p/Q) - 1]$ | $-0.7192$ | $-0.6772$ | $-0.6413$ | No |
 
-(For ZWS99 Fig. 1 at $\Omega_m = 0.4$, our computation gives $w_{Q0} = -0.6413$ vs. the printed caption value $-0.65$, consistent up to minor $h$/$\Omega_{r0}$ differences; ZWS99 used $h = 0.65$.)
+Note that the violation does **not** extend to all $0 < \alpha < 1$: independent `C++17` shooting confirms $w_{Q0}(\alpha = 0.99, \Omega_{m0} = 0.2) = -0.790274 > -0.8$, and bisection locates the $w_{Q0} = -0.8$ crossover at $\alpha_c = 0.9267$ ($\Omega_{m0} = 0.2$), $0.7880$ ($\Omega_{m0} = 0.3$), and $0.7034$ ($\Omega_{m0} = 0.4$) under $\Omega_{r0} = 9\times 10^{-5}$. (For ZWS99 Fig. 1 at $\Omega_m = 0.4$, our computation gives $w_{Q0} = -0.6413$ vs. the printed caption value $-0.65$, consistent up to minor $h$/$\Omega_{r0}$ differences; ZWS99 used $h = 0.65$.)
 
 ---
 
@@ -86,20 +93,23 @@ Combining printed `Eq. (24)` (p. 6, $f_V(z) = \frac{\Omega_m(z)}{200} f_{\mathrm
 
 $$\bigl[E^2(z)\bigr]^2 - E_0^2(z)\,E^2(z) - \Omega_{\mathrm{DE},0}\,g(z) = 0 \implies E^2(z) = \frac{1}{2}\left[E_0^2(z) + \sqrt{E_0^4(z) + 4\Omega_{\mathrm{DE},0}\,g(z)}\right],$$
 
-satisfying $E^2(0) = 1$ identically (`SymPy` residual `0`). Setting $\gamma_{\mathrm{coll}}(a) \equiv d\ln f_{\mathrm{coll}}/d\ln a$, differentiating yields the exact matter+LPDE effective EoS and deceleration parameter (correcting printed `Eq. (42)`, p. 9, which accidentally duplicates `Eq. (40)` $f_{\mathrm{DE}}(z)$):
+satisfying $E^2(0) = 1$ identically (`SymPy` residual `0`). Setting $\gamma_{\mathrm{coll}}(a) \equiv d\ln f_{\mathrm{coll}}/d\ln a$, differentiating yields the exact **radiation-inclusive** effective EoS and deceleration parameter (correcting printed `Eq. (42)`, p. 9, which accidentally duplicates `Eq. (40)` $f_{\mathrm{DE}}(z)$):
 
-$$w_{\mathrm{eff}}(a) = -1 - \frac{2p_\chi - 3\Omega_{\mathrm{DE}}(a) + \gamma_{\mathrm{coll}}(a)}{3\bigl(1 + \Omega_{\mathrm{DE}}(a)\bigr)}, \qquad q(a) = \frac{1}{2}\bigl(1 + 3\Omega_{\mathrm{DE}}(a)\,w_{\mathrm{eff}}(a)\bigr).$$
+$$w_{\mathrm{eff}}(a) = -1 - \frac{2p_\chi - 3\Omega_{\mathrm{DE}}(a) + \gamma_{\mathrm{coll}}(a) + \Omega_r(a)}{3\bigl(1 + \Omega_{\mathrm{DE}}(a)\bigr)}, \qquad q(a) = \frac{1}{2}\bigl(1 + \Omega_r(a) + 3\Omega_{\mathrm{DE}}(a)\,w_{\mathrm{eff}}(a)\bigr).$$
 
-### 2.2 Eternal-Acceleration and Phantom-Crossing Classification
+(In the matter+LPDE limit $\Omega_r = 0$, the extra $\Omega_r$ terms drop out.)
 
-As $a \to \infty$, $f_{\mathrm{coll}}(a)$ saturates ($\gamma_{\mathrm{coll}} \to 0$) and $\Omega_{\mathrm{DE}}(a) \to 1$ whenever $p_\chi > -3/2$, giving exact asymptotes:
+### 2.2 Eternal-Acceleration, Phantom-Crossing, and Big-Rip Classification
+
+Assume the following three future asymptotic hypotheses hold for $a \to \infty$ (with $p_\chi > -3/2$, so $\Omega_{\mathrm{DE}}(a) \to 1$, $\Omega_m, \Omega_r \to 0$): (i) **continued fixed-power pumping** ($\bar{\rho}_{\chi,h}(a) \propto a^{2p_\chi}$ with constant $p_\chi$), (ii) a **positive limiting collapse fraction** ($\lim_{a\to\infty} f_{\mathrm{coll}}(a) = f_\infty \in (0, 1]$), and (iii) a **vanishing logarithmic slope** ($\lim_{a\to\infty} \gamma_{\mathrm{coll}}(a) = 0$). (For our finite-mass-window linear-growth ODE, the friction asymptote $2 + d\ln H/d\ln a \to (p_\chi + 5/2)/2 > 0$ and $\Omega_m(a) \propto a^{-(p_\chi + 3/2)} \to 0$ imply $D(a) \to D_\infty < \infty$, so $f_{\mathrm{coll}} \to f_\infty > 0$ and $\gamma_{\mathrm{coll}} \to 0$ exponentially.) Under these three assumptions:
 
 $$w_{\mathrm{eff}}(\infty) = -\frac{1}{2} - \frac{p_\chi}{3}, \qquad q(\infty) = -\frac{1}{4} - \frac{p_\chi}{2}.$$
 
-This sharply qualifies CP26's abstract (p. 1) claim of a *"transient acceleration epoch"* for the minimal fixed-$p_\chi$ realization:
-- **Transient / non-accelerating future ($q(\infty) \ge 0$)** requires $p_\chi \le -1/2$.
-- **Eternal non-phantom acceleration ($-1 < w_{\mathrm{eff}}(\infty) < -1/3$, $q(\infty) < 0$)** holds for ALL $-1/2 < p_\chi < 3/2$ — including the entire scan $p_\chi \in [1/5, 2/3]$ and benchmark $p_\chi = 1/2$ ($w_{\mathrm{eff}}(\infty) = -2/3$, $q(\infty) = -1/2$, $a(t) \propto t^2$ forever!), even though $f_V(z)$ peaks and declines as $a^{p_\chi - 3/2}$.
-- **Phantom crossing** from early $w_{\mathrm{eff}} < -1$ to late $w_{\mathrm{eff}} > -1$ occurs where $\gamma_{\mathrm{coll}}(a) = 3\Omega_{\mathrm{DE}}(a) - 2p_\chi$ for $p_\chi < 3/2$; for $p_\chi > 3/2$, $w_{\mathrm{eff}}(\infty) < -1$ (eternal phantom / Big Rip).
+A negative limiting $q(\infty) < 0$ implies **eventual** (and, under assumptions (i)–(iii), persistent) acceleration, sharply qualifying CP26's abstract (p. 1) claim of a *"transient acceleration epoch"* for the minimal fixed-$p_\chi$ realization:
+- **Non-accelerating late limit ($q(\infty) \ge 0$)** requires $p_\chi \le -1/2$.
+- **Eventual non-phantom acceleration ($-1 < w_{\mathrm{eff}}(\infty) < -1/3$, $q(\infty) < 0$)** holds for ALL $-1/2 < p_\chi < 3/2$ — including the entire scan $p_\chi \in [1/5, 2/3]$ and benchmark $p_\chi = 1/2$ ($w_{\mathrm{eff}}(\infty) = -2/3$, $q(\infty) = -1/2$, $a(t) \propto t^2$ forever!), even though $f_V(z)$ peaks and declines as $a^{p_\chi - 3/2}$.
+- **Phantom crossing** from early $w_{\mathrm{eff}} < -1$ to late $w_{\mathrm{eff}} > -1$ occurs where $\gamma_{\mathrm{coll}}(a) = 3\Omega_{\mathrm{DE}}(a) - 2p_\chi - \Omega_r(a)$ (radiation-inclusive) for $p_\chi < 3/2$.
+- **Finite-time Big Rip ($p_\chi > 3/2$):** $w_{\mathrm{eff}}(\infty) < -1$ and $H(a) \propto a^{(p_\chi - 3/2)/2}$, so the remaining proper time $\int_{a_1}^\infty da/(aH) = \frac{2}{(p_\chi - 3/2)(\Omega_{\mathrm{DE},0} f_\infty/f_0)^{1/4}} a_1^{-(p_\chi - 3/2)/2}/H_0$ is **finite** — the scale factor diverges in finite proper time (e.g., $H_0 t_{\mathrm{rip}} = 4.2744$ from $a = 1$ at $p_\chi = 2.0$). For $p_\chi = 3/2$, $H(a) \to \text{const}$ (asymptotically de Sitter, infinite future proper time).
 
 ### 2.3 Fixed-Point Contraction and Self-Consistent HMF Surrogate
 
@@ -109,20 +119,20 @@ $$0 < \epsilon < \frac{2}{1 + \Omega_{\mathrm{DE}}(z)}, \qquad \epsilon^* = \fra
 
 At $z = 0$ ($\Omega_{\mathrm{DE},0} = 0.68461$), $\epsilon_{\max} = 1.18722$; 400-iteration checks confirm convergence for $\epsilon \in \{0.5, \epsilon^*, 1.0, 1.15\}$ and divergence at $\epsilon = 1.25$.
 
-Using a reproducible Eisenstein–Hu (1998) zero-baryon transfer function ($\sigma_8 = 0.8111$, $\Omega_{m0} = 0.3153$, $h = 0.6736$) with the self-consistent linear growth ODE $D'' + (2 + d\ln H/d\ln a)D' - \frac{3}{2}\Omega_m(a)D = 0$ and normalized Sheth–Tormen HMF ($M \in [10^8, 10^{18}]\,M_\odot/h$), the coupled fixed point matches the exact quadratic identity to relative error `2.73e-13`:
+Using a reproducible Eisenstein–Hu (1998) zero-baryon transfer function ($\sigma_8 = 0.8111$, $\Omega_{m0} = 0.3153$, $\Omega_{r0} = 9.2\times 10^{-5}$, $h = 0.6736$) with the self-consistent linear growth ODE $D'' + (2 + d\ln H/d\ln a)D' - \frac{3}{2}\Omega_m(a)D = 0$ and normalized Sheth–Tormen HMF ($M \in [10^8, 10^{18}]\,M_\odot/h$), the coupled fixed point matches the exact quadratic identity to relative error `2.73e-13` (and $q_{\mathrm{rad}}$ matches finite-difference $-1 - d\ln H/d\ln a$ to `4.05e-5` on $z \in [0, 6]$). Below, $z_*$ solves the exact radiation-inclusive condition $\gamma_{\mathrm{coll}} = 3\Omega_{\mathrm{DE}} - 2p_\chi - \Omega_r$ (shifting e.g. $p_\chi = -0.5$ from `4.1005` without $\Omega_r$ to `4.0978` with $\Omega_r$):
 
-| $p_\chi$ | $w_{\mathrm{eff}}(0)$ | $z_*$ ($w_{\mathrm{eff}} = -1$) | $w_{\mathrm{eff}}(\infty)$ | $q(\infty)$ | Eternal accel.? |
+| $p_\chi$ | $w_{\mathrm{eff}}(0)$ | $z_*$ (rad-incl.) | $w_{\mathrm{eff}}(\infty)$ | $q(\infty)$ | Eventual accel.? |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | $-1.0$ | $-0.2337$ | None | $-0.1667$ | $+0.2500$ | No |
-| $-0.5$ | $-0.4323$ | $4.1005$ | $-0.3333$ | $0.0000$ | No |
-| $0.0$ | $-0.6307$ | $1.5086$ | $-0.5000$ | $-0.2500$ | Yes |
-| $0.2$ | $-0.7100$ | $0.9633$ | $-0.5667$ | $-0.3500$ | Yes |
-| $1/3$ | $-0.7629$ | $0.7023$ | $-0.6111$ | $-0.4167$ | Yes |
-| **$0.5$** | **$-0.8290$** | **$0.4511$** | **$-0.6667$** | **$-0.5000$** | **Yes** |
+| $-0.5$ | $-0.4323$ | $4.0978$ | $-0.3333$ | $0.0000$ | No |
+| $0.0$ | $-0.6307$ | $1.5080$ | $-0.5000$ | $-0.2500$ | Yes |
+| $0.2$ | $-0.7100$ | $0.9630$ | $-0.5667$ | $-0.3500$ | Yes |
+| $1/3$ | $-0.7629$ | $0.7022$ | $-0.6111$ | $-0.4167$ | Yes |
+| **$0.5$** | **$-0.8290$** | **$0.4510$** | **$-0.6667$** | **$-0.5000$** | **Yes** |
 | $2/3$ | $-0.8950$ | $0.2539$ | $-0.7222$ | $-0.5833$ | Yes |
-| $1.0$ | $-1.0271$ | $-0.0604$ | $-0.8333$ | $-0.7500$ | Yes |
-| $1.5$ | $-1.2252$ | None | $-1.0000$ | $-1.0000$ | Yes |
-| $2.0$ | $-1.4233$ | None | $-1.1667$ | $-1.2500$ | Yes |
+| $1.0$ | $-1.0271$ | $-0.0605$ | $-0.8333$ | $-0.7500$ | Yes |
+| $1.5$ | $-1.2253$ | None | $-1.0000$ | $-1.0000$ | Yes (de Sitter) |
+| $2.0$ | $-1.4233$ | None | $-1.1667$ | $-1.2500$ | Yes (Big Rip, $H_0 t_{\mathrm{rip}} = 4.2744$) |
 
 For $p_\chi = 0.5$: $f_V(0) = 8.9845\times 10^{-4}$, peak $f_V = 1.8209\times 10^{-3}$ at $z = 1.2400$, $\eta_0 = 3.8100$ (requiring $\bar{\rho}_{\chi,h}(0) = 762.01\,\rho_{c0}$), and $R_{\mathrm{perc}}/R_{200} = f_V(0)^{-1/3} = 10.3634$. Late-time coincidence scales as $r_{\mathrm{DE}}(a) = \Omega_{\mathrm{DE}}/\Omega_m \sim a^{p_\chi + 3/2}$ (slower than $\Lambda$CDM's $a^3$ for $p_\chi < 3/2$, factor $\frac{3}{p_\chi + 3/2}$).
 
@@ -168,17 +178,24 @@ All three printed background equations (`Eq. (9)`, `Eq. (10)`, `Eqs. (8)` & `(11
 - $Q_2$ ($\beta \to -w$): $\rho_m/\rho_{c0} = a^{-3}\bigl(\Omega_m - 3w(1 - \Omega_m)\ln a\bigr)$.
 - $Q_3$ ($\xi \to 0$): $E^2(a) = a^{-3(1 + w(1-\Omega_m))}$.
 
-### 4.2 Positivity Domains, Attractors, and the $Q_1$ Trilemma
+### 4.2 General Positivity Bounds (Prior Work), Regime Classification, and Fit-Specific SG26 Checks
+
+**Prior general positivity bounds (`arXiv:2509.04496v3`, Table II, PDF p. 8):** General conditions ensuring $\rho_{\mathrm{dm}}(a), \rho_{\mathrm{de}}(a) > 0$ for linear IDE models were established by van der Westhuizen, Abebe, & Di Valentino (2025, *Phys. Dark Univ.* 50, 102121): for $Q = 3H\delta\rho_{\mathrm{dm}}$, $0 \le \delta \le -w/(1+r_0)$ (example at $r_0 = 0.388, w = -1$: `0.72046`, printed `0.720`); for $Q = 3H\delta\rho_{\mathrm{de}}$, $0 \le \delta \le -w/(1+1/r_0)$ (example: `0.27954`, printed `0.280`). In the two-fluid limit ($\Omega_{\mathrm{dm},0} + \Omega_{\mathrm{de},0} = 1$, $r_0 = \Omega_m/(1-\Omega_m)$) with $w < 0$, these reduce to $0 \le \alpha \le -w(1-\Omega_m)$ and $0 \le \beta \le -w\Omega_m$, respectively. (`Q_3` is not among the eight kernels in `arXiv:2509.04496v3` Table II.) All SG26 Table 3 results below are **fit-specific evaluations** kept separate from these general bounds.
 
 Let $r_m(a) \equiv \rho_m(a)/\rho_{de}(a)$ and assume $\Omega_m \in (0, 1)$, $w < 0$:
 
-- **$Q_1 = 3\alpha H \rho_m$**: Globally positive ($\rho_m, \rho_{de} > 0\ \forall a > 0$) **iff** $0 \le \alpha \le -w(1 - \Omega_m)$.
-  - For **any $\alpha < 0$**, $\rho_{de}(z)$ crosses zero and becomes **negative** at finite redshift. Directly evaluating SG26 Table 3 (p. 9):
-    - `BAO+CC+QSO` ($\Omega_m = 0.225, w = -0.779, \alpha = -0.0991$): $\rho_{de}(z) = 0$ at $z_* = 2.70575$ (`C++17` matches to `0.0` relative error!), negative for all $z > 2.706$.
-    - `BAO+CC` ($\Omega_m = 0.230, w = -0.788, \alpha = -0.091$): $\rho_{de}(z) = 0$ at $z_* = 2.78030$.
-  - **Trilemma for $0 < \alpha \le -w(1-\Omega_m)$:** As $a \to 0$, $r_m(a) \to -(\alpha+w)/\alpha$. Enforcing an early-DE bound $\Omega_{de}(a \to 0) = (1 + r_m(0))^{-1} \le \varepsilon$ forces $\alpha \le |w|\varepsilon/(1-\varepsilon)$ and hence $r_m(0) \ge (1-\varepsilon)/\varepsilon \gg 1$, restoring the $\Lambda$CDM hierarchy rather than keeping $r_m(0) = \mathcal{O}(1)$. (The boundary $\alpha = -w(1-\Omega_m)$ keeps $r_m$ constant for all $a$ with $w_{\mathrm{eff}} = w(1-\Omega_m)$.)
-- **$Q_2 = 3\beta H \rho_{de}$**: Globally positive **iff** $0 \le \beta \le -w\Omega_m$; eternally accelerating iff $\beta + w < -1/3$; late-time attractor $r_m(\infty) = \frac{\beta}{-(\beta+w)}$ (while early-time scaling stays $r_m(a) \sim a^{3(\beta+w)}$). SG26's Table 3 `BAO+CC+QSO` fit ($\Omega_m = 0.416, w = -1.182, \beta = 0.189$) is globally positive, eternally accelerating ($q_\infty = -0.9895$), and approaches $r_m(\infty) = 0.19033$ (from $r_m(0) = 0.71233$). (Note: at an illustrative $\Omega_m = 0.30, w = -1$, the literature value $\beta = 0.32$ cited by SG26 from Giaré et al. (2024) would lie outside $[0, 0.30]$; we do **not** claim Giaré et al. failed positivity at their own fitted $\Omega_m$.)
-- **$Q_3$ ($\rho_{de} \propto \rho_m a^\xi$)**: Globally positive for **all** $\Omega_m \in (0, 1)$, $w \in \mathbb{R}$, $\xi \in \mathbb{R}$; accelerates as $a \to \infty$ iff $w < -1/3$; exact scaling $r_m(a) = \frac{\Omega_m}{1-\Omega_m} a^{-\xi}$, widening the coincidence epoch by exact factor $3/\xi$. At SG26's `BAO+CC+QSO` central fit ($\xi = 2.975, w = -1.021$), $\xi + 3w = -0.088$ ($Q_3 > 0$, DE $\to$ DM) and the window factor is only $3/2.975 = 1.0084$.
+- **$Q_1 = 3\alpha H \rho_m$**: Globally positive iff $0 \le \alpha \le -w(1 - \Omega_m)$ (`arXiv:2509.04496v3`, Table II).
+  - **Fit-specific SG26 Table 3 checks:** For any $\alpha < 0$, $\rho_{de}(z)$ crosses zero and becomes negative at finite redshift: `BAO+CC+QSO` ($\Omega_m = 0.225, w = -0.779, \alpha = -0.0991$) crosses at $z_* = 2.70575$ (`C++17` matches to `0.0` relative error), and `BAO+CC` ($\Omega_m = 0.230, w = -0.788, \alpha = -0.091$) crosses at $z_* = 2.78030$.
+  - **Trilemma for $0 < \alpha \le -w(1-\Omega_m)$ (two-fluid vs. recombination with radiation):** In the **two-fluid (DM + DE only)** model, $r_m(a) \to \frac{-(\alpha+w)}{\alpha} = \frac{|w|-\alpha}{\alpha}$ and $\Omega_{\mathrm{de}}^{\text{2-fluid}}(a \to 0) = \frac{1}{1+r_m(0)} = \frac{\alpha}{|w|}$ as $a \to 0$. Enforcing $\Omega_{\mathrm{de}}^{\text{2-fluid}}(0) \le \varepsilon$ forces $\alpha \le |w|\varepsilon$ (fixing the algebraic typo $\frac{|w|\varepsilon}{1-\varepsilon}$) and hence $r_m(0) \ge (1-\varepsilon)/\varepsilon \gg 1$, restoring the $\Lambda$CDM hierarchy. At finite recombination **$z_{\mathrm{rec}} = 1090$ with radiation** ($\Omega_{r0} = 9.2\times 10^{-5}$, $\rho_r/\rho_m \approx 0.32$), $\Omega_{\mathrm{de}}(z_{\mathrm{rec}})$ is strictly smaller than the dark-sector fraction $\alpha/|w|$ (e.g., at $w = -1, \Omega_{m0} = 0.3153$: $\alpha = 0.01 \implies \Omega_{\mathrm{de}}^{\text{2-fluid}}(0) = 0.01$ vs. `0.00720` with radiation and `0.00593` with radiation + uncoupled baryons $\Omega_{b0} = 0.0493$; $\alpha = 0.05 \implies 0.05$ vs. `0.02683` and `0.01979`; $\alpha = 0.10 \implies 0.10$ vs. `0.02998` and `0.01950`). (The boundary $\alpha = -w(1-\Omega_m)$ keeps $r_m$ constant for all $a$ with $w_{\mathrm{eff}} = w(1-\Omega_m)$.)
+- **$Q_2 = 3\beta H \rho_{de}$**: Globally positive iff $0 \le \beta \le -w\Omega_m$ (`arXiv:2509.04496v3`, Table II; note $\beta + w < 0$ strictly throughout this domain) and eternally accelerating iff $\beta + w < -1/3$:
+  - **Interior regime ($0 \le \beta < -w\Omega_m$):** Early-time scaling is $r_m(a) \sim a^{3(\beta+w)}$ (reducing at $\beta = 0$ to uncoupled $w$CDM $r_m \sim a^{3w}$ with $r_m(\infty) = 0$); for $0 < \beta < -w\Omega_m$, the late-time attractor is $r_m(\infty) = \frac{\beta}{-(\beta+w)}$.
+  - **Upper boundary ($\beta = -w\Omega_m$):** Here $c_{\mathrm{early}} = 0$ identically, so $r_m(a) = \frac{\Omega_m}{1-\Omega_m}$ is **constant for all $a > 0$**, with $w_{\mathrm{eff}} = w(1-\Omega_m)$ and $q = \frac{1}{2}(1 + 3w(1-\Omega_m))$ (verified symbolically and in `C++17`).
+  - **Fit-specific SG26 Table 3 check:** `BAO+CC+QSO` ($\Omega_m = 0.416, w = -1.182, \beta = 0.189$) lies in the interior globally positive, eternally accelerating regime ($q_\infty = -0.9895$, $r_m(\infty) = 0.19033$, $r_m(0) = 0.71233$, early $r_m \sim a^{-2.979}$). (Note: at an illustrative $\Omega_m = 0.30, w = -1$, the literature value $\beta = 0.32$ cited by SG26 from Giaré et al. (2024) would lie outside $[0, 0.30]$; we do **not** claim Giaré et al. failed positivity at their own fitted $\Omega_m$.)
+- **$Q_3$ ($\rho_{de} \propto \rho_m a^\xi$)**: Globally positive for **all** $\Omega_m \in (0, 1)$, $w \in \mathbb{R}$, $\xi \in \mathbb{R}$, with exact ratio $r_m(a) = \frac{\Omega_m}{1-\Omega_m} a^{-\xi}$:
+  - **$\xi > 0$ only:** Late-time acceleration holds iff $w < -1/3$, and the coincidence-window ratio vs. $\Lambda$CDM is exact factor **$3/\xi$** (strictly widening iff $0 < \xi < 3$).
+  - **$\xi = 0$:** Constant ratio $r_m(a) = \Omega_m/(1-\Omega_m)$, $E^2 = a^{-3(1+w(1-\Omega_m))}$, acceleration iff $w(1-\Omega_m) < -1/3$ ($3/\xi$ undefined).
+  - **$\xi < 0$:** Matter dominates as $a \to \infty$ ($q_\infty = +1/2$, no late acceleration for any $w$), and $r_{\mathrm{DE}}$ decreases with $a$ with reversed traversal width $3/|\xi|$.
+  - **Fit-specific SG26 Table 3 check:** `BAO+CC+QSO` ($\xi = 2.975 > 0, w = -1.021$) has $\xi + 3w = -0.088$ ($Q_3 > 0$, DE $\to$ DM) and window factor $3/2.975 = 1.0084$.
 
 ### 4.3 Arithmetic Check of SG26 Table 4 and $H_0$ Tensions
 
@@ -221,9 +238,9 @@ All models use $\Omega_{m0} = 0.3153, \Omega_{r0} = 9.2\times 10^{-5}$ unless no
 ### 5.3 Honest Three-Axis Synthesis: What Solves PC-110?
 
 None of the cited mechanisms eliminates the dimensionful energy-scale tuning ($\sim 10^{-47}\,\mathrm{GeV}^4$ or $\bar{\rho}_{\chi,h}(0) \sim 762\,\rho_{c0}$) from first principles:
-- **Initial-condition insensitivity at $z_i$:** Achieved by ZWS99 trackers (within $\rho_{Q0} \le \rho_Q(z_i) \le \rho_B(z_i)$) and CP26 LPDE (zero early DE when $f_{\mathrm{coll}} \to 0$). Not achieved by $\Lambda$CDM, $Q_2$ (early $r_m \sim a^{3(\beta+w)}$), $Q_3$, or $Q_1$ (Trilemma forces $r_m(0) \gg 1$ to satisfy CMB bounds).
+- **Initial-condition insensitivity at $z_i$:** Achieved asymptotically ($N_{\mathrm{eq}} - N_i \to \infty$, small finite-time residuals; $\rho_Q(z_i) \ge \rho_{Q0}$ necessary, not sufficient) by ZWS99 trackers and for early DE by CP26 LPDE ($f_{\mathrm{coll}} \to 0$). Not achieved by $\Lambda$CDM, $Q_2$ for $0 \le \beta < -w\Omega_m$ (early $r_m \sim a^{3(\beta+w)}$; constant ratio only at $\beta = -w\Omega_m$), $Q_3$, or $Q_1$ (Trilemma forces $r_m(0) \gg 1$ for small two-fluid $\Omega_{\mathrm{de}}^{\text{2-fluid}}(0) = \alpha/|w|$, with finite-$z_{\mathrm{rec}}$ radiation lowering $\Omega_{\mathrm{de}}(z_{\mathrm{rec}})$ further).
 - **Scale / parameter tuning:** Retained by all four dynamical models (ZWS99 $\partial\ln(1+z_{\mathrm{eq}})/\partial\ln M = (\alpha+4)/3$; CP26 requires $\Lambda_0 = 0$ and $\bar{\rho}_{\chi,h}(0) \approx 762\,\rho_{c0}$; IDE retains phenomenological couplings). Weinberg (1987) provides an upper bound $\rho_\Lambda \le \frac{500}{729}\rho_b \delta_{\mathrm{lin}}^3$ conditional on a multiverse prior and fixed fluctuation amplitude.
-- **Coincidence-window duration:** Significantly widened in ZWS99 ($\alpha \ge 1$), $Q_3$ ($\xi \ll 3$), and globally positive $Q_2$ (infinite future stay when $r_m(\infty) \in [0.1, 10]$); modestly widened in CP26 only for $p_\chi \lesssim 0.5$.
+- **Coincidence-window duration:** Significantly widened in tested ZWS99 models ($\alpha \ge 1$), $Q_3$ for $0 < \xi < 3$ (exact factor $3/\xi$ restricted to $\xi > 0$), and globally positive $Q_2$ (infinite future stay when $r_m(\infty) \in [0.1, 10]$); modestly widened in CP26 (under continued fixed-power pumping) only for $p_\chi \lesssim 0.5$.
 
 ---
 
@@ -239,9 +256,9 @@ All equation numbers below are **actual printed PDF equation numbers**. Full str
 - **C4 (`2603.23473v1`, `Eqs. (B10)–(B16)` pp. 12–13):** `Eq. (B13)` mixes $r_s^3$ with $F_\chi(x)$; consistent $R_{200}$ normalization gives $\mathcal{G}(R_{200}) = 2\eta = 10$ (not $\sim 1.25\times 10^{-3}$); an extended $20 R_{200}$ halo gives $f_{V,\chi} = 7.188 > 1$ (percolated).
 - **C5 (`2603.23473v1`, `Eqs. (B19)–(B20)` p. 13):** `Eq. (B19)` prints $[\nabla\rho]^2/\rho^2$ instead of $[\nabla\rho]^4/(16\rho^2)$; `Eq. (B20)` uses exponent `4` and diverges at $r = 0$ for $\alpha = 0.15$ (integrable iff $\alpha > 1/4$).
 - **C6 (`2609.04234v2`, Table 1 p. 6 vs. DESI DR1 `2404.03002` Table 1):** `LRG3+ELG1` prints $z_{\mathrm{eff}} = 0.903$ (DESI DR1: `0.930`, 2 rows) and `QSO` prints $D_V/r_d = 26.7$ (DESI DR1: `26.07`) in both `v1` and `v2`.
-- **C7 (`2609.04234v2`, `Eq. (9)` p. 4 & Table 3 p. 9):** SG26's $Q_1$ central fit turns $\rho_{de}(z) < 0$ for $z > 2.7058$ (`BAO+CC+QSO`) and $z > 2.7803$ (`BAO+CC`).
+- **C7 (`2609.04234v2`, `Eq. (9)` p. 4 & Table 3 p. 9 [fit-specific check using `2509.04496v3` Table II general bound]):** SG26's Table 3 $Q_1$ central fits turn $\rho_{de}(z) < 0$ for $z > 2.70575$ (`BAO+CC+QSO`) and $z > 2.78030$ (`BAO+CC`).
 - **C8 (`2609.04234v2`, Table 4 p. 9):** $\Lambda$CDM BIC $= 638.462 + 3\ln(164) = 653.76160$ truncates to printed `653.761`; unreported $\chi^2_{\min}/\mathrm{dof} \approx 3.97$.
-- **C9 (`9807002v2`, p. 4):** $w_Q \ge -0.8$ for $\Omega_m \ge 0.2$ holds for $\alpha \ge 1$ and $\exp(M_p/Q)-1$, but fails for pure inverse power-law $0 < \alpha < 1$.
+- **C9 (`9807002v2`, p. 4):** Strictly for the tested grid ($\Omega_{m0}\in\{0.2,0.3,0.4\}$, $\Omega_{r0}=9\times 10^{-5}$, $N_i=-18$): $w_Q \ge -0.8$ holds for $\alpha \in \{0.99, 1, 2, 4, 6\}$ and $\exp(M_p/Q)-1$, and fails for $\alpha \in \{0.1, 0.25, 0.5\}$ (crossover $\alpha_c(\Omega_{m0}=0.2) = 0.9267 < 1$).
 - **C10 (`2609.04234v2`, Sec. 5 p. 10 & Sec. 6 p. 11):** Under footnote 1's upper-$\sigma$ rule, `Q_3` $H_0$ tension vs. SH0ES is `1.881\sigma` (printed `1.92\sigma`); `Q_2` is `1.662\sigma` (printed `1.67\sigma`).
 
 ### 6.2 `manual_reading_only` (`8` Items)
@@ -262,5 +279,5 @@ All equation numbers below are **actual printed PDF equation numbers**. Full str
 1. **No UV-complete scale explanation:** None of the theorems explains why $\rho_{\mathrm{DE},0} \approx 10^{-47}\,\mathrm{GeV}^4$ (or $\Lambda_0 = 0$ in LPDE).
 2. **HMF surrogate in Theorems 2–3:** Our self-consistent LPDE calculations use the Eisenstein–Hu (1998) zero-baryon transfer function and normalized Sheth–Tormen HMF rather than `CAMB` / $N$-body simulations; qualitative asymptotics and exact quadratic/Yukawa/Gauss-law theorems are exact and independent of $P(k)$.
 3. **No raw SG26 QSO MCMC replay:** We audited SG26's published equations, DESI Table 1 transcription, Table 3–4 arithmetic, and $H_0$ tensions directly, without re-running MCMC over Cao et al. (2017a) Table 1.
-4. **Paywalled publisher PDFs:** APS (`PRL` 82, 896; `PRD` 114, 063546; `PRL` 59, 2607), Elsevier (`New Astron. Rev.` 95, 101659), and IOP (`RAA` 2026) DOI HTTP 200 redirects and INSPIRE metadata were verified; full page-level equation checks were performed on the open arXiv PDFs (`astro-ph/9807002` v1/v2, `arXiv:2603.23473v1`, `arXiv:2609.04234v2`) and arXiv TeX sources (`arXiv:2105.05208` v1/v3, `arXiv:2609.04234v1`, `arXiv:2404.03002`, `astro-ph/9901122`).
+4. **Paywalled publisher PDFs:** APS (`PRL` 82, 896; `PRD` 114, 063546; `PRL` 59, 2607), Elsevier (`New Astron. Rev.` 95, 101659; `Phys. Dark Univ.` 50, 102121), and IOP (`RAA` 2026) DOI HTTP 200 redirects and INSPIRE metadata were verified; full page-level equation/table checks were performed on the open arXiv PDFs (`astro-ph/9807002` v1/v2, `arXiv:2603.23473v1`, `arXiv:2609.04234v2`, `arXiv:2509.04496v3` p. 8 Table II) and arXiv TeX sources (`arXiv:2105.05208` v1/v3, `arXiv:2609.04234v1`, `arXiv:2404.03002`, `astro-ph/9901122`, `arXiv:2509.04496v3`).
 5. **Empirical observer proxy:** `P_SFR` in Theorem 5 is an empirical Madau–Dickinson (2014) stellar-formation proxy over $z \in [0, 10]$, not a solution to the cosmological measure problem.

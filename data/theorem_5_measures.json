@@ -253,7 +253,7 @@
         "z_enter": 1.7937466819234222,
         "z_exit": -0.40582356028099476
       },
-      "window_factor_exact": 1.0084033613445378
+      "window_factor_exact_xi_gt_0": 1.0084033613445378
     },
     {
       "H0_t0": 1.1238394596771877,
@@ -283,7 +283,7 @@
         "z_enter": 6.78373396709847,
         "z_exit": -0.6387137592862493
       },
-      "window_factor_exact": 2.0
+      "window_factor_exact_xi_gt_0": 2.0
     },
     {
       "H0_t0": 0.8997875208275191,
@@ -411,6 +411,7 @@
     "arXiv:2105.05208v3",
     "arXiv:2603.23473v1",
     "arXiv:2609.04234v2",
+    "arXiv:2509.04496v3",
     "PRL 59, 2607 (1987)"
   ],
   "taxonomy": [
@@ -421,34 +422,34 @@
       "wide_0p1_10_dlnA_note": "1.535 (exact (2/3) ln 10)"
     },
     {
-      "ic_insensitivity_at_zi": "Yes (basin spans rho_Q(z_i) <= rho_B(z_i))",
+      "ic_insensitivity_at_zi": "Asymptotic attractor limit N_eq-N_i->inf (finite-time residuals nonzero; rho_Q(z_i)>=rho_Q0 is necessary, not sufficient)",
       "paradigm": "ZWS99 Tracker Quintessence",
       "scale_tuning_eliminated": "No (M tuned: d ln(1+z_eq)/d ln M = (alpha+4)/3; M ~ GeV for alpha>=2 still requires inverse-power EFT)",
       "wide_0p1_10_dlnA_note": "Wider than LCDM (factor (alpha+2)/2 in matter dom.)"
     },
     {
-      "ic_insensitivity_at_zi": "Partial only for 0 < alpha <= -w(1-Om); Trilemma forces r_early >> 1 for CMB",
+      "ic_insensitivity_at_zi": "Partial only for 0 < alpha <= -w(1-Om) (general bound: arXiv:2509.04496v3 Table II); two-fluid Omega_de(0)=alpha/|w| (smaller at z_rec=1090 with radiation)",
       "paradigm": "SG26 IDE Q_1",
-      "scale_tuning_eliminated": "No (alpha < 0 turns rho_de < 0 at finite z_*)",
-      "wide_0p1_10_dlnA_note": "Fails global positivity at SG26 best fit"
+      "scale_tuning_eliminated": "No (SG26 Table 3 alpha < 0 fit turns rho_de < 0 at finite z_*)",
+      "wide_0p1_10_dlnA_note": "Fails global positivity at SG26 Table 3 best fit"
     },
     {
-      "ic_insensitivity_at_zi": "No at early times (r ~ a^(3*(beta+w))); Yes as a->inf (r -> beta/(|w|-beta))",
+      "ic_insensitivity_at_zi": "For 0 <= beta < -w*Om: no at early times (r ~ a^(3*(beta+w))), yes as a->inf (r -> beta/(|w|-beta)); constant ratio at beta = -w*Om",
       "paradigm": "SG26 IDE Q_2",
-      "scale_tuning_eliminated": "No (coupling beta and w still phenomenological)",
-      "wide_0p1_10_dlnA_note": "Infinite future stay in [0.1, 10] when r_inf in [0.1, 10]!"
+      "scale_tuning_eliminated": "No (coupling beta and w still phenomenological; general positivity bound: arXiv:2509.04496v3 Table II)",
+      "wide_0p1_10_dlnA_note": "Infinite future stay in [0.1, 10] when r_inf in [0.1, 10]"
     },
     {
       "ic_insensitivity_at_zi": "No (r_0 set today)",
       "paradigm": "SG26 IDE Q_3",
       "scale_tuning_eliminated": "No (rho_de/rho_m = r_0^-1 a^xi ansatz)",
-      "wide_0p1_10_dlnA_note": "Exact factor 3/xi wider than LCDM"
+      "wide_0p1_10_dlnA_note": "Exact factor 3/xi vs LCDM for xi > 0 only (strictly widens iff 0 < xi < 3; xi=0 constant; xi<0 reversed width 3/|xi|)"
     },
     {
       "ic_insensitivity_at_zi": "Yes for early DE (f_coll -> 0 suppresses rho_chi automatically)",
       "paradigm": "CP26 LPDE",
       "scale_tuning_eliminated": "No (requires Lambda_0 = 0 and rho_{chi,h}(0) ~ 10^3 rho_c0)",
-      "wide_0p1_10_dlnA_note": "Late-time r ~ a^(p_chi + 3/2), slower than a^3 for p_chi < 3/2"
+      "wide_0p1_10_dlnA_note": "Late-time r ~ a^(p_chi + 3/2) for p_chi > -3/2 under fixed-power pumping, slower than a^3 for p_chi < 3/2"
     },
     {
       "ic_insensitivity_at_zi": "Conditional on multiverse prior P(Lambda)",

@@ -371,7 +371,7 @@ def main() -> None:
     ]:
         E2 = a_grid ** (-3.0) * (om + (1.0 - om) * a_grid**xi) ** (-3.0 * w / xi)
         r = ((1.0 - om) / om) * (a_grid**xi)
-        models.append(compute_window_metrics(label, N_grid, E2, r, {"window_factor_exact": 3.0 / xi}))
+        models.append(compute_window_metrics(label, N_grid, E2, r, {"window_factor_exact_xi_gt_0": (3.0 / xi if xi > 0 else None)}))
 
     # 4. CP26 LPDE (compute self-consistently on a wide grid)
     M_grid, sig_grid = t2mod.build_sigma_table()
@@ -406,17 +406,17 @@ def main() -> None:
     # Three-axis honest taxonomy
     taxonomy = [
         {"paradigm": "LCDM (Lambda)", "ic_insensitivity_at_zi": "No (ratio fixed at z_i by Lambda/rho_m(z_i))", "scale_tuning_eliminated": "No (rho_Lambda ~ 10^-120 M_Pl^4)", "wide_0p1_10_dlnA_note": "1.535 (exact (2/3) ln 10)"},
-        {"paradigm": "ZWS99 Tracker Quintessence", "ic_insensitivity_at_zi": "Yes (basin spans rho_Q(z_i) <= rho_B(z_i))", "scale_tuning_eliminated": "No (M tuned: d ln(1+z_eq)/d ln M = (alpha+4)/3; M ~ GeV for alpha>=2 still requires inverse-power EFT)", "wide_0p1_10_dlnA_note": "Wider than LCDM (factor (alpha+2)/2 in matter dom.)"},
-        {"paradigm": "SG26 IDE Q_1", "ic_insensitivity_at_zi": "Partial only for 0 < alpha <= -w(1-Om); Trilemma forces r_early >> 1 for CMB", "scale_tuning_eliminated": "No (alpha < 0 turns rho_de < 0 at finite z_*)", "wide_0p1_10_dlnA_note": "Fails global positivity at SG26 best fit"},
-        {"paradigm": "SG26 IDE Q_2", "ic_insensitivity_at_zi": "No at early times (r ~ a^(3*(beta+w))); Yes as a->inf (r -> beta/(|w|-beta))", "scale_tuning_eliminated": "No (coupling beta and w still phenomenological)", "wide_0p1_10_dlnA_note": "Infinite future stay in [0.1, 10] when r_inf in [0.1, 10]!"},
-        {"paradigm": "SG26 IDE Q_3", "ic_insensitivity_at_zi": "No (r_0 set today)", "scale_tuning_eliminated": "No (rho_de/rho_m = r_0^-1 a^xi ansatz)", "wide_0p1_10_dlnA_note": "Exact factor 3/xi wider than LCDM"},
-        {"paradigm": "CP26 LPDE", "ic_insensitivity_at_zi": "Yes for early DE (f_coll -> 0 suppresses rho_chi automatically)", "scale_tuning_eliminated": "No (requires Lambda_0 = 0 and rho_{chi,h}(0) ~ 10^3 rho_c0)", "wide_0p1_10_dlnA_note": "Late-time r ~ a^(p_chi + 3/2), slower than a^3 for p_chi < 3/2"},
+        {"paradigm": "ZWS99 Tracker Quintessence", "ic_insensitivity_at_zi": "Asymptotic attractor limit N_eq-N_i->inf (finite-time residuals nonzero; rho_Q(z_i)>=rho_Q0 is necessary, not sufficient)", "scale_tuning_eliminated": "No (M tuned: d ln(1+z_eq)/d ln M = (alpha+4)/3; M ~ GeV for alpha>=2 still requires inverse-power EFT)", "wide_0p1_10_dlnA_note": "Wider than LCDM (factor (alpha+2)/2 in matter dom.)"},
+        {"paradigm": "SG26 IDE Q_1", "ic_insensitivity_at_zi": "Partial only for 0 < alpha <= -w(1-Om) (general bound: arXiv:2509.04496v3 Table II); two-fluid Omega_de(0)=alpha/|w| (smaller at z_rec=1090 with radiation)", "scale_tuning_eliminated": "No (SG26 Table 3 alpha < 0 fit turns rho_de < 0 at finite z_*)", "wide_0p1_10_dlnA_note": "Fails global positivity at SG26 Table 3 best fit"},
+        {"paradigm": "SG26 IDE Q_2", "ic_insensitivity_at_zi": "For 0 <= beta < -w*Om: no at early times (r ~ a^(3*(beta+w))), yes as a->inf (r -> beta/(|w|-beta)); constant ratio at beta = -w*Om", "scale_tuning_eliminated": "No (coupling beta and w still phenomenological; general positivity bound: arXiv:2509.04496v3 Table II)", "wide_0p1_10_dlnA_note": "Infinite future stay in [0.1, 10] when r_inf in [0.1, 10]"},
+        {"paradigm": "SG26 IDE Q_3", "ic_insensitivity_at_zi": "No (r_0 set today)", "scale_tuning_eliminated": "No (rho_de/rho_m = r_0^-1 a^xi ansatz)", "wide_0p1_10_dlnA_note": "Exact factor 3/xi vs LCDM for xi > 0 only (strictly widens iff 0 < xi < 3; xi=0 constant; xi<0 reversed width 3/|xi|)"},
+        {"paradigm": "CP26 LPDE", "ic_insensitivity_at_zi": "Yes for early DE (f_coll -> 0 suppresses rho_chi automatically)", "scale_tuning_eliminated": "No (requires Lambda_0 = 0 and rho_{chi,h}(0) ~ 10^3 rho_c0)", "wide_0p1_10_dlnA_note": "Late-time r ~ a^(p_chi + 3/2) for p_chi > -3/2 under fixed-power pumping, slower than a^3 for p_chi < 3/2"},
         {"paradigm": "Weinberg (1987) Observer Selection", "ic_insensitivity_at_zi": "Conditional on multiverse prior P(Lambda)", "scale_tuning_eliminated": "Partial (caps rho_Lambda <= (500/729) rho_b delta_lin^3; still needs prior & Q_rms)", "wide_0p1_10_dlnA_note": "Same dynamics as LCDM once Lambda selected"},
     ]
 
     result = {
         "theorem": "Theorem 5: Exact Weinberg (1987) spherical-collapse bound and unified coincidence-window comparison",
-        "sources": ["astro-ph/9807002v2", "arXiv:2105.05208v3", "arXiv:2603.23473v1", "arXiv:2609.04234v2", "PRL 59, 2607 (1987)"],
+        "sources": ["astro-ph/9807002v2", "arXiv:2105.05208v3", "arXiv:2603.23473v1", "arXiv:2609.04234v2", "arXiv:2509.04496v3", "PRL 59, 2607 (1987)"],
         "weinberg_1987": wb,
         "lcdm_exact_80dps": lcdm_arb,
         "lcdm_dN_num_vs_exact_err": lcdm_dN_err,

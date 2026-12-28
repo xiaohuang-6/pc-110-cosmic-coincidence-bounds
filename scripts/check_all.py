@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Master deterministic verifier and 18-case adversarial tamper suite for PC-110."""
+"""Master deterministic verifier and 26-case adversarial tamper suite for PC-110."""
 from __future__ import annotations
 
 if not __debug__:
@@ -115,18 +115,29 @@ def verify_bundle(b: dict) -> None:
     assert sym1["eq2_exact_residual"] == "0", "T1 Eq. (2) residual nonzero"
     assert sym1["eq3_exact_residual"] == "0", "T1 Eq. (3) residual nonzero"
     assert sym1["autonomous_wQ_residual"] == "0", "T1 autonomous wQ residual nonzero"
+    assert sym1["jacobian_trace_minus_expected"] == "0", "T1 Jacobian trace identity mismatch"
+    assert sym1["jacobian_det_minus_expected"] == "0", "T1 Jacobian det identity mismatch"
     assert sym1["dln_zeq1_dln_M_exact"] == "alpha/3 + 4/3", f"T1 sensitivity mismatch: {sym1['dln_zeq1_dln_M_exact']}"
+    assert "attractor limit" in sym1["dln_zeq1_dln_rhoQi_asymptotic_limit"], "T1 must state attractor limit"
     c_rad_arb = (flint.arb(3) / (4 * flint.arb.pi())).sqrt()
     assert abs(arb_to_mpf(t1["overshoot_coefficients"]["rad_coeff_Mp_arb"]) - mp.mpf(c_rad_arb.str(40, radius=False))) < mp.mpf("1e-30")
-    assert t1["zws99_w_ge_m08_for_alpha_ge_1"] is True
-    assert t1["zws99_w_ge_m08_violated_for_alpha_lt_1"] is True
+    assert t1["tested_ipl_ge_0p99_all_ge_m08"] is True
+    assert t1["tested_ipl_le_0p5_all_lt_m08"] is True
+    assert t1["tested_zws_exp_all_ge_m08"] is True
+    assert t1["w_m08_crossover_alpha_by_Om0"]["0.2"]["alpha_c"] < 1.0
     assert t1["all_basin_in_window_converged"] is True
     assert t1["basin_below_rhoQ0_stays_frozen"] is True
-    # Recompute w_Q0 < -0.8 check independently from scan values
+    assert t1["basin_lower_floor_condition_type"] == "necessary_not_sufficient"
+    assert t1["just_above_floor_has_unconverged_states"] is True
+    # Recompute w_Q0 < -0.8 check strictly over the tested grid
     for row in t1["w_bound_ipl_scan"]:
-        if row["alpha"] >= 1.0 and row["Omega_m0"] >= 0.2:
-            assert row["w_Q0"] >= -0.8, f"T1 alpha>=1 violated -0.8: {row}"
-    assert any(row["w_Q0"] < -0.8 for row in t1["w_bound_ipl_scan"] if row["alpha"] < 1.0 and row["Omega_m0"] == 0.2)
+        if row["alpha"] >= 0.99 and row["Omega_m0"] >= 0.2:
+            assert row["w_Q0"] >= -0.8, f"T1 tested alpha>=0.99 violated -0.8: {row}"
+        if row["alpha"] <= 0.5 and row["Omega_m0"] >= 0.2:
+            assert row["w_Q0"] < -0.8, f"T1 tested alpha<=0.5 expected < -0.8: {row}"
+    ft1 = t1["basin_and_sensitivity"]["finite_time_basin_sensitivity"]
+    assert ft1["edge_lower_1pct_OmegaQ0"]["z_eq"] is not None and ft1["edge_upper_1pct_OmegaQ0"]["z_eq"] is not None
+    assert ft1["max_abs_dln1pzeq_among_1pct_frozen_starts"] > 0.0
     for sc in t1["basin_and_sensitivity"]["parameter_sensitivity_checks"]:
         assert sc["rel_err"] < 1e-3, f"T1 FD sensitivity error too large: {sc}"
     for oc in t1["basin_and_sensitivity"]["overshoot_rk4_checks"]:
@@ -136,18 +147,28 @@ def verify_bundle(b: dict) -> None:
     sym2 = t2["symbolic_proofs"]
     assert sym2["p_chi_eternal_accel_threshold"] == "-1/2"
     assert sym2["p_chi_phantom_asymptote_threshold"] == "3/2"
+    assert sym2["big_rip_finite_proper_time_threshold"] == "3/2"
+    assert sym2["phantom_crossing_condition_with_radiation"] == "gamma_coll = 3*Omega_DE - 2*p_chi - Omega_r"
+    assert "Om_r" in sym2["q_exact_with_radiation"] and "Om_r" in sym2["w_eff_exact_with_radiation"]
+    assert len(sym2["asymptotic_assumptions"]) == 3
     st = t2["sheth_tormen_eq30_audit"]
     assert abs(mp.mpf(st["int_f_eq30_dnu_mpmath"]) - mp.mpf("0.62771189297089485")) < mp.mpf("1e-15")
     assert abs(mp.mpf(st["int_f_st_true_dnu_mpmath"]) - mp.mpf("0.99943003014553348")) < mp.mpf("1e-15")
     assert st["eq30_has_spurious_nu_factor"] is True
     for r in t2["p_chi_scan"]:
         assert r["quad_identity_max_rel_err"] < 1e-9, f"T2 quadratic err: {r}"
+        assert r["f_coll_inf_positive"] is True
         assert abs(r["w_eff_asym_exact"] - (-0.5 - r["p_chi"] / 3.0)) < 1e-12
         assert abs(r["q_asym_exact"] - (-0.25 - r["p_chi"] / 2.0)) < 1e-12
         tol_asym = 0.05 if r["p_chi"] < 0.0 else 0.01
         assert abs(r["w_eff_at_a1000"] - r["w_eff_asym_exact"]) < tol_asym, f"T2 asym mismatch: {r}"
         if r["p_chi"] > -0.5:
             assert r["eternally_accelerating"] is True
+        if r["p_chi"] > 1.5:
+            assert r["big_rip_finite_proper_time"] is True and r["t_rip_from_a1_H0"] is not None and r["t_rip_from_a1_H0"] > 0
+        if r["crossing_condition_residual_at_zstar"] is not None:
+            assert r["crossing_condition_residual_at_zstar"] < 1e-4, f"T2 crossing resid: {r}"
+        assert r["q_formula_vs_fd_max_diff_z0_6"] < 1e-3, f"T2 q formula diff: {r}"
     assert t2["cp26_range_all_eternally_accelerating"] is True
     p05 = next(r for r in t2["p_chi_scan"] if abs(r["p_chi"] - 0.5) < 1e-12)
     assert p05["q_asym_exact"] == -0.5
@@ -175,6 +196,13 @@ def verify_bundle(b: dict) -> None:
     # --- Theorem 4 checks ---
     s4 = t4["symbolic_proofs"]
     assert s4["Q1_eq9_residual"] == "0" and s4["Q2_eq10_residual"] == "0" and s4["Q3_eq8_eq11_residual"] == "0"
+    assert s4["Q1_two_fluid_early_Omega_de"] == "alpha/|w|"
+    assert "|w|*eps/(1-eps)" not in s4["Q1_trilemma"] and "|w|*eps" in s4["Q1_trilemma"]
+    assert "constant r_2(a)" in s4["Q2_constant_ratio_boundary"]
+    assert "xi > 0" in s4["Q3_window_factor_vs_lcdm"] and "xi > 0" in s4["Q3_eternal_accel_iff"]
+    assert t4["prior_positivity_bounds_2509_04496_table2"]["example_r0_0p388_w_m1"]["matches_printed_3dp"] is True
+    for qr in t4["Q1_recombination_with_radiation"]["rows"]:
+        assert float(qr["Omega_de_with_radiation_at_z1090"]) < float(qr["Omega_de_two_fluid_asym_alpha_over_abs_w"])
     q1_bf = next(r for r in t4["fit_evaluations"]["Q1_fits"] if r["label"] == "SG26 Table 3 BAO+CC+QSO")
     assert q1_bf["globally_positive"] is False
     z_q1 = float(q1_bf["z_where_rho_de_vanishes"])
@@ -184,8 +212,14 @@ def verify_bundle(b: dict) -> None:
     rde_at_z = C1 * (1.0 + z_q1) ** (3.0 * (1.0 - 0.779)) + C2 * (1.0 + z_q1) ** (3.0 * (1.0 + 0.0991))
     assert abs(rde_at_z) < 1e-10, f"T4 Q1 zero check failed: {rde_at_z}"
     q2_bf = next(r for r in t4["fit_evaluations"]["Q2_fits"] if r["label"] == "SG26 Table 3 BAO+CC+QSO")
-    assert q2_bf["globally_positive"] is True and q2_bf["eternally_accelerating"] is True
+    assert q2_bf["globally_positive"] is True and q2_bf["eternally_accelerating"] is True and q2_bf["regime"] == "interior_attractor"
     assert abs(float(q2_bf["r_inf_attractor"]) - (0.189 / (1.182 - 0.189))) < 1e-12
+    q2_bnd = next(r for r in t4["fit_evaluations"]["Q2_fits"] if r["regime"] == "constant_ratio_boundary")
+    assert q2_bnd["globally_positive"] is True and abs(float(q2_bnd["r_inf_attractor"]) - float(q2_bnd["r_0"])) < 1e-15
+    q3_neg = next(r for r in t4["fit_evaluations"]["Q3_fits"] if r["xi"] < 0)
+    assert q3_neg["window_factor_vs_lcdm_xi_gt_0"] is None and q3_neg["eternally_accelerating"] is False
+    q3_zero = next(r for r in t4["fit_evaluations"]["Q3_fits"] if r["xi"] == 0.0)
+    assert q3_zero["window_factor_vs_lcdm_xi_gt_0"] is None and q3_zero["eternally_accelerating"] is True
     for tr in t4["table4_and_tensions"]["H0_tension_checks"]:
         if tr["pair"] in ("Planck_vs_SH0ES", "Q1", "Q2"):
             assert tr["matches_printed_at_0p01"] is True, f"T4 H0 tension mismatch: {tr}"
@@ -206,7 +240,7 @@ def verify_bundle(b: dict) -> None:
 
     # --- Theorem 6 audit checks ---
     assert t6["all_calculated_checks_passed"] is True
-    assert t6["counts"]["sources_audited"] == 7
+    assert t6["counts"]["sources_audited"] == 8
     assert t6["counts"]["checked_by_calculation"] == 10
     assert t6["counts"]["checked_by_calculation_passed"] == 10
     assert t6["counts"]["manual_reading_only"] == 8
@@ -223,9 +257,11 @@ def verify_bundle(b: dict) -> None:
     t1_a2 = next(r for r in t1["w_bound_ipl_scan"] if r["alpha"] == 2.0 and r["Omega_m0"] == 0.3)
     t1_a4 = next(r for r in t1["w_bound_ipl_scan"] if r["alpha"] == 4.0 and r["Omega_m0"] == 0.3)
     t1_a05 = next(r for r in t1["w_bound_ipl_scan"] if r["alpha"] == 0.5 and r["Omega_m0"] == 0.2)
+    t1_a099 = next(r for r in t1["w_bound_ipl_scan"] if abs(r["alpha"] - 0.99) < 1e-12 and r["Omega_m0"] == 0.2)
     assert rel(cpp["t1_ipl_a2_om03_wQ0"], t1_a2["w_Q0"]) < 1e-6
     assert rel(cpp["t1_ipl_a4_om03_wQ0"], t1_a4["w_Q0"]) < 1e-6
     assert rel(cpp["t1_ipl_a05_om02_wQ0"], t1_a05["w_Q0"]) < 1e-6
+    assert rel(cpp["t1_ipl_a099_om02_wQ0"], t1_a099["w_Q0"]) < 1e-6
     assert rel(cpp["t2_st_eq30_integral"], float(mp.mpf(st["int_f_eq30_dnu_mpmath"]))) < 1e-8
     assert rel(cpp["t2_st_true_integral"], float(mp.mpf(st["int_f_st_true_dnu_mpmath"]))) < 1e-8
     y10 = next(r for r in y["table_by_X"] if r["X_mR"] == 10.0)
@@ -234,6 +270,9 @@ def verify_bundle(b: dict) -> None:
     assert rel(cpp["t3_yukawa_Egrad_ratio_X40"], float(mp.mpf(y40["E_grad_over_E_ref"]))) < 1e-10
     assert rel(cpp["t4_q1_bf_z_zero"], float(q1_bf["z_where_rho_de_vanishes"])) < 1e-14
     assert rel(cpp["t4_q2_bf_r_inf"], float(q2_bf["r_inf_attractor"])) < 1e-14
+    assert cpp["t4_q2_boundary_max_ratio_diff"] < 1e-10  # 80-bit long double cancellation at a=1e-4 gives 3.37e-12
+    q1_rec_005 = next(r for r in t4["Q1_recombination_with_radiation"]["rows"] if abs(r["alpha"] - 0.05) < 1e-12)
+    assert rel(cpp["t4_q1_rec_rad_frac_a005"], float(q1_rec_005["Omega_de_with_radiation_at_z1090"])) < 1e-10
     lcdm_w = t5["model_windows"][0]
     assert rel(cpp["t5_lcdm_H0_t0"], lcdm_w["H0_t0"]) < 5e-5
     assert rel(cpp["t5_lcdm_dt_over_t0_0p1_10"], lcdm_w["wide_0p1_10"]["delta_t_over_t0"]) < 5e-5
@@ -273,7 +312,7 @@ def run_tamper_suite(base: dict) -> int:
         ("02_t1_eq3_residual", lambda d: d["t1"]["symbolic_identities"].__setitem__("eq3_exact_residual", "alpha")),
         ("03_t1_sensitivity_exp", lambda d: d["t1"]["symbolic_identities"].__setitem__("dln_zeq1_dln_M_exact", "alpha/2 + 4/3")),
         ("04_t1_rad_coeff_perturb", lambda d: d["t1"]["overshoot_coefficients"].__setitem__("rad_coeff_Mp_arb", "0.5")),
-        ("05_t1_flip_lt1_violation", lambda d: d["t1"].__setitem__("zws99_w_ge_m08_violated_for_alpha_lt_1", False)),
+        ("05_t1_flip_lt1_violation", lambda d: d["t1"].__setitem__("tested_ipl_le_0p5_all_lt_m08", False)),
         ("06_t2_eternal_threshold", lambda d: d["t2"]["symbolic_proofs"].__setitem__("p_chi_eternal_accel_threshold", "0")),
         ("07_t2_st_eq30_integral", lambda d: d["t2"]["sheth_tormen_eq30_audit"].__setitem__("int_f_eq30_dnu_mpmath", "1.0")),
         ("08_t2_p05_q_asym", lambda d: next(r for r in d["t2"]["p_chi_scan"] if abs(r["p_chi"] - 0.5) < 1e-12).__setitem__("q_asym_exact", 0.5)),
@@ -289,6 +328,12 @@ def run_tamper_suite(base: dict) -> int:
         ("18_t6_audit_count_drop", lambda d: d["t6"]["counts"].__setitem__("desi_table1_field_diffs", 0)),
         ("19_cpp_yukawa_perturb", lambda d: d["cpp"].__setitem__("t3_yukawa_Egrad_ratio_X10", 0.123)),
         ("20_cpp_q1_zero_perturb", lambda d: d["cpp"].__setitem__("t4_q1_bf_z_zero", 5.0)),
+        ("21_t1_floor_type_lie", lambda d: d["t1"].__setitem__("basin_lower_floor_condition_type", "necessary_and_sufficient")),
+        ("22_t2_crossing_drop_rad", lambda d: d["t2"]["symbolic_proofs"].__setitem__("phantom_crossing_condition_with_radiation", "gamma_coll = 3*Omega_DE - 2*p_chi")),
+        ("23_t4_q1_2f_frac_typo", lambda d: d["t4"]["symbolic_proofs"].__setitem__("Q1_trilemma", "alpha <= |w|*eps/(1-eps)")),
+        ("24_t4_q3_unrestricted_xi", lambda d: d["t4"]["symbolic_proofs"].__setitem__("Q3_window_factor_vs_lcdm", "3 / xi")),
+        ("25_t4_q2_boundary_regime", lambda d: next(r for r in d["t4"]["fit_evaluations"]["Q2_fits"] if r["regime"] == "constant_ratio_boundary").__setitem__("r_inf_attractor", "0.9")),
+        ("26_cpp_t1_a099_perturb", lambda d: d["cpp"].__setitem__("t1_ipl_a099_om02_wQ0", -0.85)),
     ]
     for name, fn in tests:
         must_fail(name, fn)
@@ -325,7 +370,7 @@ def main() -> None:
     print("THEOREM_3_LPDE_HALO=PASS")
     print("THEOREM_4_IDE=PASS")
     print("THEOREM_5_MEASURES_WEINBERG=PASS")
-    print("THEOREM_6_AUDIT=PASS (sources=7, calc=10/10, manual=8, desi_diffs=3)")
+    print("THEOREM_6_AUDIT=PASS (sources=8, calc=10/10, manual=8, desi_diffs=3)")
     print(f"CPP17_REPLAY={cpp_status}")
     print(f"TAMPER_SUITE={n_tamper}/{n_tamper} CAUGHT")
     print(f"MD_MATH_BALANCED={md_checked}")

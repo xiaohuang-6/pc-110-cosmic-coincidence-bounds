@@ -18,9 +18,9 @@ Verified partial-result package for **Physics Commons PC-110** (`PC-000110`: *"W
 | `scripts/prove_theorem_3.py` | CP26 exact Yukawa step-halo solution, gradient ratio, Gauss-law correction, percolation, `Eq. (B19)–(B20)` audit |
 | `scripts/prove_theorem_4.py` | SG26 IDE exact verification, $Q_1$ Trilemma, $Q_2$/$Q_3$ positivity & attractors, Table 4 & $H_0$ tension checks |
 | `scripts/prove_theorem_5.py` | Weinberg (1987) exact `500/729` bound and unified coincidence windows ($\Delta\ln a$, $\Delta t/t_0$, `P_SFR`) |
-| `scripts/audit_literature.py` | Primary-source audit (`7` sources) and errata split (`10` `checked_by_calculation`, `8` `manual_reading_only`) |
+| `scripts/audit_literature.py` | Primary-source audit (`8` sources) and errata split (`10` `checked_by_calculation`, `8` `manual_reading_only`) |
 | `scripts/cross_check.cpp` | Independent `C++17` (`long double`) verifier compiled with `-Wall -Wextra -Werror` |
-| `scripts/check_all.py` | Master verifier: refuses `-O`, checks `manifest.json`, zero `.pyc`, leaks, math balance, `C++17` replay, `20` tamper tests |
+| `scripts/check_all.py` | Master verifier: refuses `-O`/`PYTHONOPTIMIZE`, checks `manifest.json`, zero `.pyc`, leaks, math balance, `C++17` replay, `26` tamper tests |
 | `data/*.json` | Certified JSON outputs (`SymPy 1.14.0`, `python-flint 0.9.0` Arb `85` dps, `mpmath 1.4.1` `80` dps, `C++17`) |
 | `manifest.json` | SHA-256 and byte counts for all tracked files |
 | `verify.sh` | Deterministic offline replay entry point |
@@ -43,9 +43,9 @@ THEOREM_2_LPDE_BG=PASS
 THEOREM_3_LPDE_HALO=PASS
 THEOREM_4_IDE=PASS
 THEOREM_5_MEASURES_WEINBERG=PASS
-THEOREM_6_AUDIT=PASS (sources=7, calc=10/10, manual=8, desi_diffs=3)
+THEOREM_6_AUDIT=PASS (sources=8, calc=10/10, manual=8, desi_diffs=3)
 CPP17_REPLAY=PASS (byte-identical C++17 replay)
-TAMPER_SUITE=20/20 CAUGHT
+TAMPER_SUITE=26/26 CAUGHT
 MD_MATH_BALANCED=3
 ```
 

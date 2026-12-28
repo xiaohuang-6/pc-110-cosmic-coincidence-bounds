@@ -175,6 +175,16 @@ def main() -> None:
             "printed_equations_cited": ["Re-derived independently from spherical top-hat collapse equations"],
             "v1_to_v2_changes": "N/A",
         },
+        {
+            "id": "S8",
+            "pc110_card_url": "https://arxiv.org/abs/2509.04496",
+            "arxiv_id": "2509.04496",
+            "versions_inspected": ["v3 (2025-10-17)"],
+            "published_version": "Phys. Dark Univ. 50, 102121 (2025), doi:10.1016/j.dark.2025.102121",
+            "published_access": "Elsevier DOI HTTP 200 redirect verified; full TeX source and printed PDF page 8 (Table II, tab:Com_PEC) inspected directly.",
+            "printed_equations_cited": ["Table I (undefined/imaginary conditions)", "Table II (positivity bounds, PDF p. 8)", "Table III (acceleration / Big Rip)", "Table IV (coincidence problem)"],
+            "v1_to_v2_changes": "Prior-art reference for general linear-IDE positivity bounds (distinct from SG26 Table 3 fit-specific evaluations).",
+        },
     ]
 
     checked_by_calculation = [
@@ -229,8 +239,8 @@ def main() -> None:
         {
             "id": "C7",
             "source": "arXiv:2609.04234v2",
-            "location": "Eq. (9) (p. 4) & Table 3 Q_1 fits (p. 9)",
-            "issue": "For Q_1 with w < 0 and alpha < 0, rho_de(z) crosses zero and turns negative at finite redshift. SG26's own Table 3 BAO+CC+QSO central value (Om=0.225, w=-0.779, alpha=-0.0991) turns negative at z_* = 2.708 (BAO+CC at z_* = 2.864).",
+            "location": "Eq. (9) (p. 4) & Table 3 Q_1 fits (p. 9) [fit-specific check using general positivity bound from arXiv:2509.04496v3 Table II]",
+            "issue": f"SG26 Table 3 Q_1 central fits (fit-specific evaluations, separate from the general positivity domain 0 <= alpha <= -w(1-Omega_m) in arXiv:2509.04496v3 Table II, p. 8) violate positivity and turn rho_de(z) < 0 at finite redshift: BAO+CC+QSO (Om=0.225, w=-0.779, alpha=-0.0991) crosses zero at z_* = {float(q1_bf['z_where_rho_de_vanishes']):.5f} and BAO+CC (Om=0.230, w=-0.788, alpha=-0.091) crosses zero at z_* = {float(q1_bc['z_where_rho_de_vanishes']):.5f}.",
             "evidence_value": f"BAO+CC+QSO z_*={q1_bf['z_where_rho_de_vanishes'][:10]}, BAO+CC z_*={q1_bc['z_where_rho_de_vanishes'][:10]}",
             "check_passed": bool((not q1_bf["globally_positive"]) and (not q1_bc["globally_positive"])),
         },
@@ -246,9 +256,9 @@ def main() -> None:
             "id": "C9",
             "source": "astro-ph/9807002v2",
             "location": "p. 4 ('w_Q < -0.8 impossible for Omega_m >= 0.2')",
-            "issue": "Holds for inverse power-law alpha >= 1 (and ZWS99 exp(M_p/Q)-1), but is violated by pure inverse power-law potentials with 0 < alpha < 1 (e.g. alpha = 0.1, 0.25, 0.5 at Omega_m = 0.2), which smoothly approach LambdaCDM (w_Q -> -1) as alpha -> 0+.",
-            "evidence_value": f"alpha>=1_all_ge_m08={t1['zws99_w_ge_m08_for_alpha_ge_1']}, alpha<1_violates={t1['zws99_w_ge_m08_violated_for_alpha_lt_1']}",
-            "check_passed": bool(t1["zws99_w_ge_m08_for_alpha_ge_1"] and t1["zws99_w_ge_m08_violated_for_alpha_lt_1"]),
+            "issue": f"Strictly for the tested cases (Omega_m0 in {{0.2, 0.3, 0.4}}, Omega_r0 = 9e-5, N_i = -18): holds for tested alpha in {{0.99, 1, 2, 4, 6}} and ZWS99 exp(M_p/Q)-1, and fails for tested alpha in {{0.1, 0.25, 0.5}}. At Omega_m0 = 0.2, the w_Q0 = -0.8 crossover lies at alpha_c = {t1['w_m08_crossover_alpha_by_Om0']['0.2']['alpha_c']:.5f} < 1, so the violation does not extend to all 0 < alpha < 1.",
+            "evidence_value": f"tested_ge_0p99_all_ge_m08={t1['tested_ipl_ge_0p99_all_ge_m08']}, tested_le_0p5_all_lt_m08={t1['tested_ipl_le_0p5_all_lt_m08']}, alpha_c(0.2)={t1['w_m08_crossover_alpha_by_Om0']['0.2']['alpha_c']:.6f}",
+            "check_passed": bool(t1["tested_ipl_ge_0p99_all_ge_m08"] and t1["tested_ipl_le_0p5_all_lt_m08"] and t1["w_m08_crossover_alpha_by_Om0"]["0.2"]["alpha_c"] < 1.0),
         },
         {
             "id": "C10",
@@ -263,7 +273,7 @@ def main() -> None:
     manual_reading_only = [
         {"id": "M1", "source": "astro-ph/9807002v2", "location": "Abstract (p. 1), body (p. 1), p. 3", "issue": "Minor spelling/duplication typos: 'infinitessimal' (p. 1), 'troublescome' and 'case case' (p. 3)."},
         {"id": "M2", "source": "arXiv:2603.23473v1", "location": "Fig. 3 caption (p. 9)", "issue": "Duplicate label 'M_Min = 10^8 M_sun, M_Min = 10^18 M_sun' (second should be M_Max)."},
-        {"id": "M3", "source": "arXiv:2603.23473v1", "location": "Fig. 4 (p. 14)", "issue": "Bottom-row vertical dash-dotted line legend reads 'r_s = 5 kpc' while caption and text (p. 13) state r_s = 4 kpc; plot legend writes J_h ~ (nabla phi)^2 and J_h ~ phi^2 (meaning J_h^2 powers ^4, ^2, wait: phi_S^2 ~ rho so J_h ~ phi^2 gives J_h^2 ~ rho^2, while (nabla phi)^2 gives J_h^2 ~ (nabla phi)^4 — consistent for J_h itself!)."},
+        {"id": "M3", "source": "arXiv:2603.23473v1", "location": "Fig. 4 (p. 14)", "issue": "Bottom-row vertical dash-dotted line legend reads 'r_s = 5 kpc' while caption and text (p. 13) state r_s = 4 kpc; plot legend writes J_h ~ (nabla phi)^2 and J_h ~ phi^2 (so J_h^2 scales as (nabla phi)^4 and phi^4 ~ rho^2, consistent with J_h itself)."},
         {"id": "M4", "source": "arXiv:2603.23473v1", "location": "Sec. IV step 4 (p. 8)", "issue": "Writes (1+z)^(2p) instead of (1+z)^(2 p_chi); Sec. V (p. 11) duplicates 'on halo on halo'."},
         {"id": "M5", "source": "arXiv:2603.23473v1", "location": "Eq. (8) text (p. 4)", "issue": "States 'c_1 <= 1, c_2 <= 1 implies mu < m_chi' for positivity; exact condition is c_2 > c_1^2 mu^2 / m_chi^2 (requires c_2 > 0 and mu < (sqrt(c_2)/|c_1|) m_chi)."},
         {"id": "M6", "source": "arXiv:2609.04234v2", "location": "Table 3 (p. 9) vs Sec. 5 prose (pp. 9-10)", "issue": "Prose transcription typos relative to Table 3: Q_1 Om lower err -0.141126 (Table 3: -0.126), Q_2 Om lower err -0.36 (Table 3: -0.236), Q_3 Om lower err -0.94 (Table 3: -0.194), Q_1 alpha -0.099 (Table 3: -0.0991)."},

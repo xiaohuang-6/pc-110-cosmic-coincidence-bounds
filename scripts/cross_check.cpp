@@ -211,7 +211,8 @@ int main() {
     auto [oq2, wq2] = shoot_ipl(2.0L, 0.3L, 9.0e-5L);
     auto [oq4, wq4] = shoot_ipl(4.0L, 0.3L, 9.0e-5L);
     auto [oq05_02, wq05_02] = shoot_ipl(0.5L, 0.2L, 9.0e-5L);
-    (void)oq2; (void)oq4; (void)oq05_02;
+    auto [oq099_02, wq099_02] = shoot_ipl(0.99L, 0.2L, 9.0e-5L);
+    (void)oq2; (void)oq4; (void)oq05_02; (void)oq099_02;
 
     ld st_eq30 = simpson_st(true);
     ld st_true = simpson_st(false);
@@ -222,6 +223,25 @@ int main() {
     ld q1_z_bf = q1_z_zero(0.225L, -0.779L, -0.0991L);
     ld q1_z_bc = q1_z_zero(0.230L, -0.788L, -0.091L);
     ld q2_rinf = 0.189L / (1.182L - 0.189L);
+
+    // Theorem 4 Rev-1: Q_2 constant ratio at beta = -w*Om (Om=0.3, w=-1, beta=0.3)
+    ld q2_bnd_max_diff = 0.0L;
+    for (ld a_t : {1e-4L, 1.0L, 1e4L}) {
+        ld om_b = 0.3L, w_b = -1.0L, be_b = 0.3L;
+        ld rde_b = (1.0L - om_b) * powl(a_t, -3.0L * (1.0L + be_b + w_b));
+        ld rm_b = powl(a_t, -3.0L) * (om_b + be_b * (1.0L - om_b) / (be_b + w_b) * (1.0L - powl(a_t, -3.0L * (be_b + w_b))));
+        ld d = fabsl(rm_b / rde_b - om_b / (1.0L - om_b));
+        if (d > q2_bnd_max_diff) q2_bnd_max_diff = d;
+    }
+
+    // Theorem 4 Rev-1: Q_1 recombination fraction with radiation (Om=0.3153, Or=9.2e-5, w=-1, alpha=0.05, z=1090)
+    ld a_rec = 1.0L / 1091.0L, om_r1 = 0.3153L, or_r1 = 9.2e-5L, al_r1 = 0.05L, w_r1 = -1.0L;
+    ld C2_r1 = -al_r1 * om_r1 / (al_r1 + w_r1);
+    ld C1_r1 = (1.0L - om_r1 - or_r1) - C2_r1;
+    ld rde_rec = C1_r1 * powl(a_rec, -3.0L * (1.0L + w_r1)) + C2_r1 * powl(a_rec, -3.0L * (1.0L - al_r1));
+    ld rm_rec = om_r1 * powl(a_rec, -3.0L * (1.0L - al_r1));
+    ld rr_rec = or_r1 * powl(a_rec, -4.0L);
+    ld q1_rec_rad_frac = rde_rec / (rr_rec + rm_rec + rde_rec);
 
     ld om0 = 0.3153L, or0 = 9.2e-5L, od0 = 1.0L - om0 - or0;
     ld t0 = simpson_lcdm_time(om0, or0, -25.0L, 0.0L);
@@ -245,6 +265,7 @@ int main() {
     out << "  \"t1_ipl_a2_om03_wQ0\": " << wq2 << ",\n";
     out << "  \"t1_ipl_a4_om03_wQ0\": " << wq4 << ",\n";
     out << "  \"t1_ipl_a05_om02_wQ0\": " << wq05_02 << ",\n";
+    out << "  \"t1_ipl_a099_om02_wQ0\": " << wq099_02 << ",\n";
     out << "  \"t2_st_eq30_integral\": " << st_eq30 << ",\n";
     out << "  \"t2_st_true_integral\": " << st_true << ",\n";
     out << "  \"t3_yukawa_Egrad_ratio_X10\": " << yuk_X10 << ",\n";
@@ -252,6 +273,8 @@ int main() {
     out << "  \"t4_q1_bf_z_zero\": " << q1_z_bf << ",\n";
     out << "  \"t4_q1_bc_z_zero\": " << q1_z_bc << ",\n";
     out << "  \"t4_q2_bf_r_inf\": " << q2_rinf << ",\n";
+    out << "  \"t4_q2_boundary_max_ratio_diff\": " << q2_bnd_max_diff << ",\n";
+    out << "  \"t4_q1_rec_rad_frac_a005\": " << q1_rec_rad_frac << ",\n";
     out << "  \"t5_lcdm_H0_t0\": " << t0 << ",\n";
     out << "  \"t5_lcdm_dt_over_t0_0p1_10\": " << dt_wide << ",\n";
     out << "  \"t5_weinberg_nl_d1e4\": " << wb_1e4 << ",\n";

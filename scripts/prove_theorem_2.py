@@ -80,13 +80,20 @@ def symbolic_proofs() -> dict:
         ((-3 * Om_m - 4 * Om_r) + Om_d * gamma_g) / (1 + Om_d)
     )
     w_eff_rad = sp.simplify(-1 - sp.Rational(1, 3) * (gamma_g - dlnE2_sub))
+    # Eliminate Om_m = 1 - Om_r - Om_d for exact radiation-inclusive form:
+    w_eff_rad_clean = sp.simplify(w_eff_rad.subs(Om_m, 1 - Om_r - Om_d))
+    w_eff_rad_expected = -1 - (2 * pchi - 3 * Om_d + gamma_c + Om_r) / (3 * (1 + Om_d))
+    assert sp.simplify(w_eff_rad_clean - w_eff_rad_expected) == 0
+    crossing_rad_rhs = sp.solve(sp.Eq(w_eff_rad_expected, -1), gamma_c)[0]
+    assert sp.simplify(crossing_rad_rhs - (3 * Om_d - 2 * pchi - Om_r)) == 0
     # Matter + LPDE (Om_r = 0, Om_m = 1 - Om_d):
-    w_eff_mat = sp.simplify(w_eff_rad.subs({Om_r: 0, Om_m: 1 - Om_d}))
+    w_eff_mat = sp.simplify(w_eff_rad_clean.subs(Om_r, 0))
     w_eff_expected = -1 - (2 * pchi - 3 * Om_d + gamma_c) / (3 * (1 + Om_d))
     assert sp.simplify(w_eff_mat - w_eff_expected) == 0
 
-    # Asymptotic limit as a -> inf: Om_d -> 1, Om_m -> 0, Om_r -> 0, gamma_c -> 0
-    w_inf = sp.simplify(w_eff_mat.subs({Om_d: 1, gamma_c: 0}))
+    # Asymptotic limit as a -> inf under continued fixed-power pumping, f_coll -> f_inf > 0, gamma_coll -> 0:
+    # Om_d -> 1, Om_m -> 0, Om_r -> 0, gamma_c -> 0 (for p_chi > -3/2)
+    w_inf = sp.simplify(w_eff_rad_clean.subs({Om_d: 1, Om_r: 0, gamma_c: 0}))
     assert sp.simplify(w_inf - (-sp.Rational(1, 2) - pchi / 3)) == 0
     q_inf = sp.simplify(sp.Rational(1, 2) * (1 + 3 * w_inf))
     assert sp.simplify(q_inf - (-sp.Rational(1, 4) - pchi / 2)) == 0
@@ -97,9 +104,24 @@ def symbolic_proofs() -> dict:
     assert p_phantom_crit == sp.Rational(3, 2)
 
     # Also verify printed Eq. (42) vs true deceleration parameter q(a) = -1 - dlnH/dlna = -1 - (1/2) dlnE2/dlna
-    q_mat = sp.simplify(-1 - sp.Rational(1, 2) * dlnE2_sub.subs({Om_r: 0, Om_m: 1 - Om_d}))
+    q_rad = sp.simplify(-1 - sp.Rational(1, 2) * dlnE2_sub.subs(Om_m, 1 - Om_r - Om_d))
+    q_rad_expected = sp.simplify(sp.Rational(1, 2) * (1 + Om_r + 3 * Om_d * w_eff_rad_expected))
+    assert sp.simplify(q_rad - q_rad_expected) == 0
+    q_mat = sp.simplify(q_rad.subs(Om_r, 0))
     q_check = sp.simplify(sp.Rational(1, 2) * (1 + 3 * Om_d * w_eff_mat))
     assert sp.simplify(q_mat - q_check) == 0
+
+    # Big Rip finite proper time for p_chi > 3/2: E(a) ~ C^(1/2) a^((p_chi - 3/2)/2)
+    a1, C_asym = sp.symbols("a1 C_asym", positive=True)
+    p_big = sp.Symbol("p_big", positive=True)
+    # Use substitution s = p_chi - 3/2 > 0
+    s_rip = sp.Symbol("s_rip", positive=True)
+    t_rip_int = sp.integrate(a**(-1 - s_rip / 2) / sp.sqrt(C_asym), (a, a1, sp.oo))
+    assert sp.simplify(t_rip_int - 2 * a1**(-s_rip / 2) / (s_rip * sp.sqrt(C_asym))) == 0
+    # Linear-growth friction asymptote as a -> inf (p_chi > -3/2): 2 + dlnH/dlna -> (p_chi + 5/2)/2 > 0
+    dlnH_inf = sp.simplify(sp.Rational(1, 2) * dlnE2_sub.subs({Om_m: 0, Om_r: 0, Om_d: 1, gamma_c: 0}))
+    growth_friction_inf = sp.simplify(2 + dlnH_inf)
+    assert sp.simplify(growth_friction_inf - (pchi + sp.Rational(5, 2)) / 2) == 0
 
     # Fixed-point contraction map in u = ln(Omega_DE * E^2) with fixed f_coll:
     # T(u) = ln(ODE * g) - ln(E02 + exp(u))
@@ -120,20 +142,30 @@ def symbolic_proofs() -> dict:
     return {
         "quadratic_positive_root": str(E2_pos),
         "w_eff_exact_matter_lpde": str(w_eff_expected),
-        "w_eff_exact_with_radiation": str(w_eff_rad),
+        "w_eff_exact_with_radiation": str(w_eff_rad_expected),
+        "q_exact_with_radiation": str(q_rad_expected),
         "w_eff_inf_exact": str(w_inf),
         "q_inf_exact": str(q_inf),
         "q_exact_matter_lpde": str(q_mat),
         "p_chi_eternal_accel_threshold": str(p_accel_crit),
         "p_chi_phantom_asymptote_threshold": str(p_phantom_crit),
+        "big_rip_finite_proper_time_threshold": "3/2",
+        "big_rip_proper_time_tail_formula": "H0 * Delta t_rip(a1 -> inf) = 2 * a1^(-(p_chi - 3/2)/2) / ((p_chi - 3/2) * (Omega_DE0 * f_inf / f_0)^(1/4)) for p_chi > 3/2",
+        "growth_friction_asymptote": str(growth_friction_inf),
+        "asymptotic_assumptions": [
+            "Continued fixed-power pumping (rho_{chi,h}(a) ~ a^(2*p_chi) with constant p_chi as a -> inf)",
+            "Positive limiting collapse fraction (lim_{a->inf} f_coll(a) = f_inf in (0, 1])",
+            "Vanishing logarithmic slope (lim_{a->inf} gamma_coll(a) = 0)",
+        ],
         "fixed_point_Tprime_exact": "-Omega_DE(z)",
         "underrelaxed_contraction_factor": str(iter_deriv),
         "contraction_interval": "0 < eps < 2 / (1 + Omega_DE(z))",
         "optimal_eps": "1 / (1 + Omega_DE(z))",
         "late_time_r_exponent_dlnr_dlna": str(r_exp),
         "late_time_window_ratio_vs_lcdm": "3 / (p_chi + 3/2)",
-        "phantom_crossing_condition": "gamma_coll(a) > 3*Omega_DE(a) - 2*p_chi",
-        "eq42_error_check": "True q(a) = (1 + 3*Omega_DE(a)*w_eff(a))/2 != f_DE(a) (CP26 Eq. (42) duplicates Eq. (40))",
+        "phantom_crossing_condition_with_radiation": "gamma_coll = 3*Omega_DE - 2*p_chi - Omega_r",
+        "phantom_crossing_condition_matter_only": "gamma_coll = 3*Omega_DE - 2*p_chi",
+        "eq42_error_check": "True q(a) = (1 + Omega_r(a) + 3*Omega_DE(a)*w_eff(a))/2 != f_DE(a) (CP26 Eq. (42) duplicates Eq. (40))",
     }
 
 
@@ -244,7 +276,7 @@ def f_coll_from_D(D_val: float, sig_sub: np.ndarray) -> float:
 
 
 def growth_factor_array(a_grid: np.ndarray, E2_grid: np.ndarray) -> np.ndarray:
-    """Solve linear growth ODE D'' + (3 + dlnH/dlna) D' - (3/2) Omega_m(a) D = 0 on ln a grid."""
+    """Solve linear growth ODE D'' + (2 + dlnH/dlna) D' - (3/2) Omega_m(a) D = 0 on ln a grid."""
     N_grid = np.log(a_grid)
     lnE2 = np.log(E2_grid)
     dlnH = 0.5 * np.gradient(lnE2, N_grid)
@@ -328,29 +360,63 @@ def solve_lpde_self_consistent(
     E2_quad = 0.5 * (E02_grid + np.sqrt(E02_grid**2 + 4.0 * ODE0 * g_final))
     quad_max_rel_err = float(np.max(np.abs(E2_final - E2_quad) / E2_final))
 
+    Om_r = OR0 * (a_grid ** (-4.0)) / E2_final
     Om_m = OM0 * (a_grid ** (-3.0)) / E2_final
     Om_d = np.exp(u) / E2_final
     f_V = (Om_m / 200.0) * fc_final
     f_DE = np.exp(u) / ODE0
     ln_fcoll = np.log(np.maximum(fc_final, 1e-300))
     gamma_coll = np.gradient(ln_fcoll, N_grid)
-    w_eff_exact = -1.0 - (2.0 * p_chi - 3.0 * Om_d + gamma_coll) / (3.0 * (1.0 + Om_d))
+    # Exact radiation-inclusive formulas:
+    w_eff_exact = -1.0 - (2.0 * p_chi - 3.0 * Om_d + gamma_coll + Om_r) / (3.0 * (1.0 + Om_d))
+    w_eff_no_rad = -1.0 - (2.0 * p_chi - 3.0 * Om_d + gamma_coll) / (3.0 * (1.0 + Om_d))
     w_eff_fd = -1.0 - (1.0 / 3.0) * np.gradient(u, N_grid)
     dlnH = 0.5 * np.gradient(np.log(E2_final), N_grid)
-    q_arr = -1.0 - dlnH
+    q_fd = -1.0 - dlnH
+    q_arr = 0.5 * (1.0 + Om_r + 3.0 * Om_d * w_eff_exact)
+    q_formula_vs_fd_diff = float(np.max(np.abs(q_arr[(z_grid >= 0) & (z_grid <= 6)] - q_fd[(z_grid >= 0) & (z_grid <= 6)])))
 
     # Sample key redshifts
     def at_z(z: float, arr: np.ndarray) -> float:
         return float(np.interp(math.log(1.0 / (1.0 + z)), N_grid, arr))
 
-    # Phantom crossing z_* (where w_eff goes from < -1 at higher z to > -1 at lower z)
-    z_star = None
-    for i in range(len(N_grid) - 1):
-        if z_grid[i] <= 6.0 and z_grid[i] >= -0.9 and w_eff_exact[i] < -1.0 and w_eff_exact[i + 1] >= -1.0:
-            frac = (-1.0 - w_eff_exact[i]) / (w_eff_exact[i + 1] - w_eff_exact[i])
-            N_star = N_grid[i] + frac * (N_grid[i + 1] - N_grid[i])
-            z_star = math.exp(-N_star) - 1.0
-            break
+    # Phantom crossing z_* from exact radiation-inclusive condition:
+    # gamma_coll(a) - (3*Omega_DE(a) - 2*p_chi - Omega_r(a)) = 0  (<=> w_eff_rad = -1)
+    def find_crossing(lhs_minus_rhs: np.ndarray) -> float | None:
+        for i in range(len(N_grid) - 1):
+            if z_grid[i] <= 6.0 and z_grid[i] >= -0.9 and lhs_minus_rhs[i] > 0.0 and lhs_minus_rhs[i + 1] <= 0.0:
+                frac = lhs_minus_rhs[i] / (lhs_minus_rhs[i] - lhs_minus_rhs[i + 1])
+                N_star = N_grid[i] + frac * (N_grid[i + 1] - N_grid[i])
+                return math.exp(-N_star) - 1.0
+        return None
+
+    cross_rad = gamma_coll - (3.0 * Om_d - 2.0 * p_chi - Om_r)
+    cross_norad = gamma_coll - (3.0 * Om_d - 2.0 * p_chi)
+    z_star = find_crossing(cross_rad)
+    z_star_no_rad = find_crossing(cross_norad)
+    cross_resid = abs(at_z(z_star, w_eff_exact) + 1.0) if z_star is not None else None
+    cross_detail = None
+    if z_star is not None:
+        cross_detail = {
+            "z_star": z_star,
+            "gamma_coll_at_zstar": at_z(z_star, gamma_coll),
+            "Omega_DE_at_zstar": at_z(z_star, Om_d),
+            "Omega_r_at_zstar": at_z(z_star, Om_r),
+            "rhs_3ODE_m2p_mOr": 3.0 * at_z(z_star, Om_d) - 2.0 * p_chi - at_z(z_star, Om_r),
+            "w_eff_rad_at_zstar": at_z(z_star, w_eff_exact),
+        }
+
+    # Big Rip finite future proper time check for p_chi > 3/2 (from a=1 to a=inf)
+    t_rip_H0 = None
+    if p_chi > 1.5:
+        fut = N_grid >= 0.0
+        # Numerical integral from a=1 to a=1000 plus exact analytic tail from a=1000 to inf
+        inv_E_fut = 1.0 / np.sqrt(E2_final[fut])
+        t_num_1_to_1000 = float(np.trapezoid(inv_E_fut, N_grid[fut]))
+        C_inf = ODE0 * (fc_final[-1] / fc0)
+        s_rip = p_chi - 1.5
+        t_tail = 2.0 * (a_grid[-1] ** (-0.5 * s_rip)) / (s_rip * (C_inf ** 0.25))
+        t_rip_H0 = t_num_1_to_1000 + t_tail
 
     # Coincidence redshift z_eq (Omega_DE = Omega_m)
     r_arr = Om_d / Om_m
@@ -390,6 +456,8 @@ def solve_lpde_self_consistent(
         "quad_identity_max_rel_err": quad_max_rel_err,
         "f_coll_0": fc0,
         "f_coll_inf_at_a1000": float(fc_final[-1]),
+        "f_coll_inf_positive": bool(fc_final[-1] > 0.0),
+        "gamma_coll_at_a1000": float(gamma_coll[-1]),
         "f_V_0": fv0,
         "f_V_peak": fv_peak,
         "z_f_V_peak": z_fv_peak,
@@ -398,17 +466,25 @@ def solve_lpde_self_consistent(
         "percolation_Rchi_over_R200_z0": percolation_ratio,
         "z_eq": z_eq,
         "z_phantom_crossing": z_star,
+        "z_phantom_crossing_no_rad": z_star_no_rad,
+        "crossing_detail_with_radiation": cross_detail,
+        "crossing_condition_residual_at_zstar": cross_resid,
         "w_eff_z0": at_z(0.0, w_eff_exact),
+        "w_eff_z0_no_rad": at_z(0.0, w_eff_no_rad),
         "w_eff_z1": at_z(1.0, w_eff_exact),
         "w_eff_z2": at_z(2.0, w_eff_exact),
         "q_z0": at_z(0.0, q_arr),
+        "q_formula_vs_fd_max_diff_z0_6": q_formula_vs_fd_diff,
         "f_DE_z1": at_z(1.0, f_DE),
         "f_DE_z2": at_z(2.0, f_DE),
         "w_eff_at_a1000": w_asym_num,
         "w_eff_asym_exact": w_asym_exact,
         "q_at_a1000": q_asym_num,
         "q_asym_exact": q_asym_exact,
+        "eventual_acceleration_under_assumptions": bool(q_asym_exact < 0.0 and q_asym_num < 0.0),
         "eternally_accelerating": bool(q_asym_exact < 0.0 and q_asym_num < 0.0),
+        "big_rip_finite_proper_time": bool(p_chi > 1.5),
+        "t_rip_from_a1_H0": t_rip_H0,
         "w_eff_exact_vs_fd_max_diff_z0_3": float(np.max(np.abs(w_eff_exact[(z_grid >= 0) & (z_grid <= 3)] - w_eff_fd[(z_grid >= 0) & (z_grid <= 3)]))),
         "convergence_history_tail": history[-5:],
         "grid_for_t5": {
@@ -505,8 +581,13 @@ def main() -> None:
     print(f"Wrote {OUT}")
     print("  ST Eq.(30) int =", st_audit["int_f_eq30_dnu_mpmath"][:16], "vs true =", st_audit["int_f_st_true_dnu_mpmath"][:16])
     print("  CP26 [1/5, 2/3] all eternally accelerating:", cp26_range_all_eternal)
-    print(f"  p=0.5: w_eff(0)={p05['w_eff_z0']:.5f}, z_*={p05['z_phantom_crossing']:.5f}, f_V(0)={p05['f_V_0']:.6e}, eta_0={p05['eta_0']:.4f}, R_perc/R200={p05['percolation_Rchi_over_R200_z0']:.4f}")
-    print(f"  p=0.5: quad_max_rel_err={p05['quad_identity_max_rel_err']:.2e}, w_eff(a=1000)={p05['w_eff_at_a1000']:.6f} vs exact {p05['w_eff_asym_exact']:.6f}")
+    print(f"  p=0.5: w_eff(0)={p05['w_eff_z0']:.5f}, z_*={p05['z_phantom_crossing']:.5f} (no_rad={p05['z_phantom_crossing_no_rad']:.5f}), f_V(0)={p05['f_V_0']:.6e}, eta_0={p05['eta_0']:.4f}, R_perc/R200={p05['percolation_Rchi_over_R200_z0']:.4f}")
+    print(f"  p=0.5: quad_max_rel_err={p05['quad_identity_max_rel_err']:.2e}, q_diff={p05['q_formula_vs_fd_max_diff_z0_6']:.2e}, w_eff(a=1000)={p05['w_eff_at_a1000']:.6f} vs exact {p05['w_eff_asym_exact']:.6f}")
+    for r in p_scan:
+        zs = f"{r['z_phantom_crossing']:.5f}" if r["z_phantom_crossing"] is not None else "None"
+        zsn = f"{r['z_phantom_crossing_no_rad']:.5f}" if r["z_phantom_crossing_no_rad"] is not None else "None"
+        tr = f", H0*t_rip={r['t_rip_from_a1_H0']:.5f}" if r["t_rip_from_a1_H0"] is not None else ""
+        print(f"    p={r['p_chi']:+.4f}: w0={r['w_eff_z0']:+.5f}, z*_rad={zs}, z*_norad={zsn}, gamma(a1000)={r['gamma_coll_at_a1000']:+.2e}{tr}")
     print(f"  contraction eps_max={eps_limit_z0:.5f}: converged={[c['converged'] for c in contraction_checks]}")
 
 

@@ -9,10 +9,12 @@ Proves and certifies (SymPy 1.14 + 80-dps mpmath + 85-dps python-flint Arb):
 3. Exact kinetic-overshoot stopping displacement in radiation and matter domination:
    Delta Q = sqrt(3/(4*pi)) * sqrt(rho_Q_i/rho_B_i) * M_p  (~0.4886025 M_p),
    explaining ZWS99's quoted 0.5 coefficient, plus full ODE overshoot verification.
-4. Exact residual parameter sensitivity: d ln(1+z_eq) / d ln M = (alpha + 4)/3,
-   contrasted with d ln(1+z_eq) / d ln rho_Q(z_i) = 0 inside the tracker basin.
+4. Residual parameter sensitivity: d ln(1+z_eq) / d ln M = (alpha + 4)/3,
+   contrasted with the asymptotic attractor limit lim_{N_eq-N_i->inf} d ln(1+z_eq) / d ln rho_Q(z_i) = 0
+   (and explicit finite-time residuals at fixed M and N_i = -18, plus the necessary lower floor rho_Q(z_i) >= rho_Q0).
 5. Direct ODE test of ZWS99's p. 4 claim ("w_Q < -0.8 impossible for Omega_m >= 0.2")
-   across alpha in {0.1, 0.25, 0.5, 1, 2, 4, 6} and V(Q) = M^4 [exp(M_p/Q) - 1].
+   strictly for the tested cases alpha in {0.1, 0.25, 0.5, 0.99, 1, 2, 4, 6} and V(Q) = M^4 [exp(M_p/Q) - 1],
+   plus bisection locating the w_Q0 = -0.8 crossover alpha_c(Omega_m0) < 1.
 """
 from __future__ import annotations
 
@@ -119,11 +121,13 @@ def verify_tracker_identities() -> dict:
     J = sp.Matrix([[sp.diff(du, u), sp.diff(du, v)], [sp.diff(dv, u), sp.diff(dv, v)]]).subs({u: u_star, v: v_star})
     trJ = sp.simplify(J.trace())
     detJ = sp.simplify(J.det())
-    expected_tr = sp.simplify(-sp.Rational(3, 2) * (1 - wQ_zws99_eq3))
-    expected_det = sp.simplify(sp.Rational(9, 2) * (1 + wB) * (1 - wQ_zws99_eq3) / (alpha + 2))
+    expected_tr = sp.simplify(-sp.Rational(3, 2) * (1 - wQ_zws99_eq3) - sp.Rational(3, 1) * (1 + wB) / (alpha + 2))
+    expected_det = sp.simplify(sp.Rational(9, 2) * (1 + wB) * (1 - wQ_zws99_eq3))
     # Check trace and determinant symbolically
     tr_check = sp.simplify(trJ - expected_tr)
     det_check = sp.simplify(detJ - expected_det)
+    assert tr_check == 0, f"Trace identity mismatch: {tr_check}"
+    assert det_check == 0, f"Det identity mismatch: {det_check}"
     # Wait: let's compute exact discriminant too; if tr < 0 and det > 0 for all alpha > 0, wB in (-1, 1), asymptotically stable!
     sample_eigs = {}
     for w_name, w_val in [("rad", sp.Rational(1, 3)), ("mat", sp.Integer(0))]:
@@ -158,7 +162,7 @@ def verify_tracker_identities() -> dict:
         "rhoQ_growth_exponent_rad_dlnOmega_dlnA": str(gamma_rad),
         "rhoQ_growth_exponent_mat_dlnOmega_dlnA": str(gamma_mat),
         "dln_zeq1_dln_M_exact": str(dlnzeq_dlnM),
-        "dln_zeq1_dln_rhoQi_in_basin": "0",
+        "dln_zeq1_dln_rhoQi_asymptotic_limit": "0 (attractor limit N_eq - N_i -> inf, since max Re(lambda_J) < 0 for all alpha > 0, w_B in (-1, 1))",
         "exp_M_in_rhoQ_tracker": str(exp_M_rho_expected),
         "autonomous_fixed_point_u": str(u_star),
         "autonomous_fixed_point_v2": str(sp.simplify(v2_star)),
@@ -524,21 +528,72 @@ def test_basin_and_sensitivity(omega_m0: float = 0.3, omega_r0: float = 9.0e-5) 
     c = math.exp(log_c)
 
     # Test wide range of initial rho_Q(z_i)/rho_B(z_i) (frozen initial conditions p_i = 0)
+    # including points just above the necessary floor log10(rho_Q0/rho_Bi) ~ -27.378 and near the upper overshoot edge.
     basin_results = []
-    for log10_frac in [-60, -40, -20, -10, -4, -1, 0, 1]:
+    for log10_frac in [-60, -40, -27, -26, -25, -24, -22, -20, -15, -10, -4, -1, -0.5, -0.25, 0, 1]:
         frac = 10.0 ** log10_frac
         V_target = 3.0 * frac * rho_B_i  # U = 3 * rho_Q
         q_i = (c / V_target) ** (1.0 / 4.0)
         out = integrate_q_model("ipl", 4.0, log_c, omega_m0, omega_r0=omega_r0, Ni=Ni, q_init_override=q_i, p_init_override=0.0, n_steps=7200)
         rel_err = abs(out["Omega_Q0"] - base["Omega_Q0"]) / base["Omega_Q0"] if out["ok"] else None
+        z_eq_val = out.get("z_eq")
+        dln_1pzeq = (math.log(1.0 + z_eq_val) - math.log(1.0 + base["z_eq"])) if (z_eq_val is not None and base["z_eq"] is not None) else None
         basin_results.append({
             "log10_rhoQi_over_rhoBi": log10_frac,
             "q_i_Mpl": q_i,
             "ok": out["ok"],
             "Omega_Q0": out.get("Omega_Q0"),
             "w_Q0": out.get("w_Q0"),
+            "z_eq": z_eq_val,
+            "dln_1pzeq_vs_tracker": dln_1pzeq,
             "rel_diff_OmegaQ0": rel_err,
+            "within_1pct_OmegaQ0": bool(rel_err is not None and rel_err <= 0.01),
         })
+
+    # Find exact lower and upper frozen-start boundaries staying within 1% of target Omega_Q0 at fixed M (N_i = -18).
+    def eval_frozen(log10_frac: float) -> dict:
+        frac = 10.0 ** log10_frac
+        q_i = (c / (3.0 * frac * rho_B_i)) ** (1.0 / 4.0)
+        out = integrate_q_model("ipl", 4.0, log_c, omega_m0, omega_r0=omega_r0, Ni=Ni, q_init_override=q_i, p_init_override=0.0, n_steps=7200)
+        rel = abs(out["Omega_Q0"] - base["Omega_Q0"]) / base["Omega_Q0"] if out["ok"] else 1.0
+        return {"log10_rhoQi_over_rhoBi": log10_frac, "Omega_Q0": out.get("Omega_Q0"), "w_Q0": out.get("w_Q0"), "z_eq": out.get("z_eq"), "rel_diff_OmegaQ0": rel}
+
+    def bisect_1pct(lo_in: float, hi_out: float) -> dict:
+        lo, hi = lo_in, hi_out
+        for _ in range(40):
+            mid = 0.5 * (lo + hi)
+            if eval_frozen(mid)["rel_diff_OmegaQ0"] <= 0.01:
+                lo = mid
+            else:
+                hi = mid
+        return eval_frozen(lo)
+
+    edge_lo_1pct = bisect_1pct(-20.0, -27.0)
+    edge_hi_1pct = bisect_1pct(-1.0, 0.0)
+    # Also compute finite-time sensitivity inside [-20, -4] (deep interior) and across the 1% Omega_Q0 edges
+    r_m20 = next(r for r in basin_results if r["log10_rhoQi_over_rhoBi"] == -20)
+    r_m10 = next(r for r in basin_results if r["log10_rhoQi_over_rhoBi"] == -10)
+    r_m4 = next(r for r in basin_results if r["log10_rhoQi_over_rhoBi"] == -4)
+    r_m1 = next(r for r in basin_results if r["log10_rhoQi_over_rhoBi"] == -1)
+    within_1pct_rows = [r for r in basin_results if r["within_1pct_OmegaQ0"] and r["z_eq"] is not None] + [edge_lo_1pct, edge_hi_1pct]
+    z_eq_vals_1pct = [r["z_eq"] for r in within_1pct_rows if r["z_eq"] is not None]
+    finite_time_basin_summary = {
+        "N_i": Ni,
+        "fixed_log_c": log_c,
+        "tracker_base_z_eq": base["z_eq"],
+        "tracker_base_Omega_Q0": base["Omega_Q0"],
+        "slope_m20_to_m10": (math.log(1.0 + r_m10["z_eq"]) - math.log(1.0 + r_m20["z_eq"])) / ((-10 - (-20)) * math.log(10.0)),
+        "slope_m10_to_m4": (math.log(1.0 + r_m4["z_eq"]) - math.log(1.0 + r_m10["z_eq"])) / ((-4 - (-10)) * math.log(10.0)),
+        "slope_m4_to_m1": (math.log(1.0 + r_m1["z_eq"]) - math.log(1.0 + r_m4["z_eq"])) / ((-1 - (-4)) * math.log(10.0)),
+        "edge_lower_1pct_OmegaQ0": edge_lo_1pct,
+        "edge_upper_1pct_OmegaQ0": edge_hi_1pct,
+        "z_eq_min_among_1pct_frozen_starts": min(z_eq_vals_1pct),
+        "z_eq_max_among_1pct_frozen_starts": max(z_eq_vals_1pct),
+        "max_abs_dln1pzeq_among_1pct_frozen_starts": max(abs(math.log(1.0 + z) - math.log(1.0 + base["z_eq"])) for z in z_eq_vals_1pct),
+        "max_abs_dln1pzeq_deep_interior_m20_to_m4": max(abs(r["dln_1pzeq_vs_tracker"]) for r in (r_m20, r_m10, r_m4)),
+        "max_abs_dln1pzeq_m20_to_m1": max(abs(r["dln_1pzeq_vs_tracker"]) for r in (r_m20, r_m10, r_m4, r_m1)),
+        "justification": "Because the tracker eigenvalues have strictly negative real part (alpha=4: Re(lambda_rad)=-1.0, Re(lambda_mat)=-0.75), perturbations decay exponentially in N = ln(a); d ln(1+z_eq)/d ln rho_Qi vanishes only in the asymptotic attractor limit N_eq - N_i -> inf and remains small but nonzero at finite N_i = -18.",
+    }
 
     # Test kinetic overshoot stopping distance directly (V = 0, radiation dom, rho_Qi/rho_Bi = 1e-4, 1e-2, 0.1)
     overshoot_checks = []
@@ -609,6 +664,7 @@ def test_basin_and_sensitivity(omega_m0: float = 0.3, omega_r0: float = 9.0e-5) 
     return {
         "alpha4_base": base,
         "basin_rhoQi_scan": basin_results,
+        "finite_time_basin_sensitivity": finite_time_basin_summary,
         "overshoot_rk4_checks": overshoot_checks,
         "overshoot_backreacted_exact": "sqrt(6) * asinh(sqrt(rho_ki / rho_ri)) * M_Pl",
         "parameter_sensitivity_checks": sens_checks,
@@ -619,9 +675,9 @@ def main() -> None:
     identities = verify_tracker_identities()
     overshoot_coeff = verify_overshoot_coeff()
 
-    # Scan ZWS99 w_Q lower-bound claim for Omega_m >= 0.2
+    # Scan ZWS99 w_Q lower-bound claim strictly for the tested cases (Omega_m0 in {0.2, 0.3, 0.4}, Omega_r0 = 9e-5)
     w_bound_scan = []
-    for alpha in [0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 6.0]:
+    for alpha in [0.1, 0.25, 0.5, 0.99, 1.0, 2.0, 4.0, 6.0]:
         for om in [0.2, 0.3, 0.4]:
             res = shoot_model("ipl", alpha, om)
             w_bound_scan.append({
@@ -635,6 +691,23 @@ def main() -> None:
                 "log_c": res["log_c"],
                 "below_minus_0p8": res["w_Q0"] < -0.8,
             })
+
+    # Locate the exact crossover alpha_c(Omega_m0) where w_Q0 = -0.8 (strictly < 1 at Omega_m0 = 0.2!)
+    w_m08_crossover = {}
+    for om in [0.2, 0.3, 0.4]:
+        lo, hi = 0.5, 2.0
+        assert shoot_model("ipl", lo, om)["w_Q0"] < -0.8 < shoot_model("ipl", hi, om)["w_Q0"]
+        for _ in range(45):
+            mid = 0.5 * (lo + hi)
+            if shoot_model("ipl", mid, om)["w_Q0"] < -0.8:
+                lo = mid
+            else:
+                hi = mid
+        a_c = 0.5 * (lo + hi)
+        w_m08_crossover[f"{om}"] = {
+            "alpha_c": a_c,
+            "w_Q0_at_alpha_c": shoot_model("ipl", a_c, om)["w_Q0"],
+        }
 
     # ZWS99 exponential potential V(Q) = M^4 [exp(M_p/Q) - 1]
     zws_exp_scan = []
@@ -653,22 +726,43 @@ def main() -> None:
 
     basin_sens = test_basin_and_sensitivity()
 
-    # Check ZWS99 p. 4 claim strictly:
-    # For alpha >= 1 and Omega_m0 >= 0.2: all w_Q0 >= -0.8 (check dynamically!)
-    ipl_ge1_all_ge_m08 = all(r["w_Q0"] >= -0.8 for r in w_bound_scan if r["alpha"] >= 1.0 and r["Omega_m0"] >= 0.2)
-    # For alpha < 1 (e.g. 0.1, 0.25, 0.5) and Omega_m0 = 0.2: w_Q0 violates -0.8!
-    ipl_lt1_violates_m08 = any(r["w_Q0"] < -0.8 for r in w_bound_scan if r["alpha"] < 1.0 and r["Omega_m0"] >= 0.2)
+    # Populate dynamic eigenvalue justification from SymPy (never hardcode!)
+    ev_r4 = identities["sample_eigenvalues"]["rad_alpha_4"]
+    ev_m4 = identities["sample_eigenvalues"]["mat_alpha_4"]
+    basin_sens["finite_time_basin_sensitivity"]["justification"] = (
+        f"Because the tracker spiral eigenvalues have strictly negative real part "
+        f"(alpha=4: rad trace={ev_r4['trace']}, max Re(lambda)={float(ev_r4['max_real_part']):.6f}; "
+        f"mat trace={ev_m4['trace']}, max Re(lambda)={float(ev_m4['max_real_part']):.6f}), "
+        f"perturbations decay exponentially in N = ln(a) with oscillatory phase; "
+        f"d ln(1+z_eq)/d ln rho_Qi vanishes only in the asymptotic attractor limit N_eq - N_i -> inf "
+        f"and remains small but nonzero at finite N_i = -18."
+    )
+
+    # Check ZWS99 p. 4 claim strictly on the TESTED cases (no unverified extrapolation to all 0 < alpha < 1!):
+    tested_ge_0p99_all_ge_m08 = all(r["w_Q0"] >= -0.8 for r in w_bound_scan if r["alpha"] >= 0.99 and r["Omega_m0"] >= 0.2)
+    tested_le_0p5_all_lt_m08 = all(r["w_Q0"] < -0.8 for r in w_bound_scan if r["alpha"] <= 0.5 and r["Omega_m0"] >= 0.2)
+    tested_zws_exp_all_ge_m08 = all(r["w_Q0"] >= -0.8 for r in zws_exp_scan)
     zws_exp_om04 = next(r for r in zws_exp_scan if r["Omega_m0"] == 0.4)
+    a099_om02 = next(r for r in w_bound_scan if abs(r["alpha"] - 0.99) < 1e-12 and r["Omega_m0"] == 0.2)
+    floor_log10 = math.log10(basin_sens["alpha4_base"]["Omega_Q0"] / (9.0e-5 * math.exp(72.0) + 0.3 * math.exp(54.0)))
+    just_above_floor_not_converged = any(
+        (r["ok"] and r["rel_diff_OmegaQ0"] > 0.01)
+        for r in basin_sens["basin_rhoQi_scan"]
+        if floor_log10 < r["log10_rhoQi_over_rhoBi"] <= -24
+    )
 
     result = {
-        "theorem": "Theorem 1: ZWS99 tracker quintessence identities, stability, overshoot, sensitivity, and w_Q lower bound",
+        "theorem": "Theorem 1: ZWS99 tracker quintessence identities, stability, overshoot, finite-time sensitivity, and tested w_Q lower-bound cases",
         "source": "astro-ph/9807002v2 (PRL 82, 896-899, 1999)",
         "symbolic_identities": identities,
         "overshoot_coefficients": overshoot_coeff,
         "w_bound_ipl_scan": w_bound_scan,
         "w_bound_zws_exp_scan": zws_exp_scan,
-        "zws99_w_ge_m08_for_alpha_ge_1": ipl_ge1_all_ge_m08,
-        "zws99_w_ge_m08_violated_for_alpha_lt_1": ipl_lt1_violates_m08,
+        "w_m08_crossover_alpha_by_Om0": w_m08_crossover,
+        "tested_ipl_ge_0p99_all_ge_m08": tested_ge_0p99_all_ge_m08,
+        "tested_ipl_le_0p5_all_lt_m08": tested_le_0p5_all_lt_m08,
+        "tested_zws_exp_all_ge_m08": tested_zws_exp_all_ge_m08,
+        "w_bound_scope_note": "Strictly limited to the tested potentials, alpha in {0.1, 0.25, 0.5, 0.99, 1, 2, 4, 6}, Omega_m0 in {0.2, 0.3, 0.4}, Omega_r0 = 9e-5, N_i = -18. At Omega_m0 = 0.2, alpha = 0.99 satisfies w_Q0 > -0.8, so the violation does not extend to all 0 < alpha < 1.",
         "zws99_fig1_om04_w_compare": {
             "computed_w_Q0": zws_exp_om04["w_Q0"],
             "printed_fig1_caption_w_Q": -0.65,
@@ -685,18 +779,24 @@ def main() -> None:
             for r in basin_sens["basin_rhoQi_scan"]
             if r["log10_rhoQi_over_rhoBi"] <= -40
         ),
-        "basin_lower_floor_log10_ratio": math.log10(basin_sens["alpha4_base"]["Omega_Q0"] / (9.0e-5 * math.exp(72.0) + 0.3 * math.exp(54.0))),
-        "overshoot_note": "Tracker basin at z_i=e^18-1 spans rho_Q0 <= rho_Q(z_i) <= rho_B(z_i) (~27 orders of magnitude at z_i=e^18-1; ~100 orders at GUT/reheating). Below rho_Q0 (log10 <= -40), Q starts at Q >> M_Pl and stays frozen with negligible Omega_Q0. Above rho_B (log10 = +1), kinetic overshoot can suppress Omega_Q0.",
+        "basin_lower_floor_condition_type": "necessary_not_sufficient",
+        "basin_lower_floor_proof_note": "For any canonical scalar field, w_Q >= -1 implies d rho_Q / dt = -3 H (1 + w_Q) rho_Q <= 0, so rho_Q(z_0) <= rho_Q(z_i). Hence rho_Q(z_i) >= rho_Q0 is strictly necessary to reach rho_Q0 today, but NOT sufficient: frozen states slightly above rho_Q0 can remain frozen past z=0, and kinetically dominated starts can overshoot below rho_Q0.",
+        "just_above_floor_has_unconverged_states": just_above_floor_not_converged,
+        "basin_lower_floor_log10_ratio": floor_log10,
+        "overshoot_note": "At z_i = e^18 - 1, rho_Q(z_i) >= rho_Q0 (log10 >= -27.378) is a necessary condition; frozen starts stay within 1% of target Omega_Q0 across the bisected interior window recorded in finite_time_basin_sensitivity, while states slightly above the floor lag frozen and log10 = +1 overshoots to Omega_Q0 = 0.2000.",
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    ft = basin_sens["finite_time_basin_sensitivity"]
     print(f"Wrote {OUT}")
-    print("  eq2_res:", identities["eq2_exact_residual"], "eq3_res:", identities["eq3_exact_residual"])
+    print("  eq2_res:", identities["eq2_exact_residual"], "eq3_res:", identities["eq3_exact_residual"], "tr_res:", identities["jacobian_trace_minus_expected"], "det_res:", identities["jacobian_det_minus_expected"])
     print("  rad_coeff_Mp:", overshoot_coeff["rad_coeff_Mp_arb"][:16])
-    print("  ipl alpha>=1 all >= -0.8:", ipl_ge1_all_ge_m08, "| alpha<1 violates -0.8:", ipl_lt1_violates_m08)
+    print(f"  tested alpha>=0.99 all >= -0.8: {tested_ge_0p99_all_ge_m08} (alpha=0.99,Om=0.2 w_Q0={a099_om02['w_Q0']:.6f}) | alpha<=0.5 all < -0.8: {tested_le_0p5_all_lt_m08}")
+    print("  w=-0.8 crossover alpha_c:", {k: round(v["alpha_c"], 6) for k, v in w_m08_crossover.items()})
     print("  zws_exp Om=0.4 w_Q0:", round(zws_exp_om04["w_Q0"], 6), "Om=0.2 w_Q0:", round(zws_exp_scan[0]["w_Q0"], 6))
-    print("  basin [-20..-1] converged:", result["all_basin_in_window_converged"], "| frozen <= -40:", result["basin_below_rhoQ0_stays_frozen"])
+    print(f"  basin [-20..-1] converged: {result['all_basin_in_window_converged']} | frozen <= -40: {result['basin_below_rhoQ0_stays_frozen']} | just_above_floor_unconv: {just_above_floor_not_converged}")
+    print(f"  1% Omega_Q0 edges: lo=({ft['edge_lower_1pct_OmegaQ0']['log10_rhoQi_over_rhoBi']:.3f}, z_eq={ft['edge_lower_1pct_OmegaQ0']['z_eq']:.5f}), hi=({ft['edge_upper_1pct_OmegaQ0']['log10_rhoQi_over_rhoBi']:.3f}, z_eq={ft['edge_upper_1pct_OmegaQ0']['z_eq']:.5f}), base z_eq={ft['tracker_base_z_eq']:.5f}")
     for sc in basin_sens["parameter_sensitivity_checks"]:
         print(f"  sens alpha={sc['alpha']}: fd={sc['dln_1pzeq_dlnM_fd']:.8f} analytic={sc['dln_1pzeq_dlnM_analytic']:.8f} rel={sc['rel_err']:.2e}")
 

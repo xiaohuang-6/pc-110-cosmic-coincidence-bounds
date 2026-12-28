@@ -19,7 +19,7 @@
     },
     {
       "check_passed": true,
-      "evidence_value": "True q(a) = (1 + 3*Omega_DE(a)*w_eff(a))/2 != f_DE(a) (CP26 Eq. (42) duplicates Eq. (40))",
+      "evidence_value": "True q(a) = (1 + Omega_r(a) + 3*Omega_DE(a)*w_eff(a))/2 != f_DE(a) (CP26 Eq. (42) duplicates Eq. (40))",
       "id": "C3",
       "issue": "Deceleration parameter q(z) duplicates Eq. (40) f_DE(z) = exp[3 int (1+w_eff)/(1+z') dz'] instead of q(a) = (1 + 3*Omega_DE*w_eff)/2.",
       "location": "Eq. (42) (p. 9)",
@@ -53,8 +53,8 @@
       "check_passed": true,
       "evidence_value": "BAO+CC+QSO z_*=2.70575217, BAO+CC z_*=2.78030025",
       "id": "C7",
-      "issue": "For Q_1 with w < 0 and alpha < 0, rho_de(z) crosses zero and turns negative at finite redshift. SG26's own Table 3 BAO+CC+QSO central value (Om=0.225, w=-0.779, alpha=-0.0991) turns negative at z_* = 2.708 (BAO+CC at z_* = 2.864).",
-      "location": "Eq. (9) (p. 4) & Table 3 Q_1 fits (p. 9)",
+      "issue": "SG26 Table 3 Q_1 central fits (fit-specific evaluations, separate from the general positivity domain 0 <= alpha <= -w(1-Omega_m) in arXiv:2509.04496v3 Table II, p. 8) violate positivity and turn rho_de(z) < 0 at finite redshift: BAO+CC+QSO (Om=0.225, w=-0.779, alpha=-0.0991) crosses zero at z_* = 2.70575 and BAO+CC (Om=0.230, w=-0.788, alpha=-0.091) crosses zero at z_* = 2.78030.",
+      "location": "Eq. (9) (p. 4) & Table 3 Q_1 fits (p. 9) [fit-specific check using general positivity bound from arXiv:2509.04496v3 Table II]",
       "source": "arXiv:2609.04234v2"
     },
     {
@@ -67,9 +67,9 @@
     },
     {
       "check_passed": true,
-      "evidence_value": "alpha>=1_all_ge_m08=True, alpha<1_violates=True",
+      "evidence_value": "tested_ge_0p99_all_ge_m08=True, tested_le_0p5_all_lt_m08=True, alpha_c(0.2)=0.926735",
       "id": "C9",
-      "issue": "Holds for inverse power-law alpha >= 1 (and ZWS99 exp(M_p/Q)-1), but is violated by pure inverse power-law potentials with 0 < alpha < 1 (e.g. alpha = 0.1, 0.25, 0.5 at Omega_m = 0.2), which smoothly approach LambdaCDM (w_Q -> -1) as alpha -> 0+.",
+      "issue": "Strictly for the tested cases (Omega_m0 in {0.2, 0.3, 0.4}, Omega_r0 = 9e-5, N_i = -18): holds for tested alpha in {0.99, 1, 2, 4, 6} and ZWS99 exp(M_p/Q)-1, and fails for tested alpha in {0.1, 0.25, 0.5}. At Omega_m0 = 0.2, the w_Q0 = -0.8 crossover lies at alpha_c = 0.92673 < 1, so the violation does not extend to all 0 < alpha < 1.",
       "location": "p. 4 ('w_Q < -0.8 impossible for Omega_m >= 0.2')",
       "source": "astro-ph/9807002v2"
     },
@@ -87,7 +87,7 @@
     "checked_by_calculation_passed": 10,
     "desi_table1_field_diffs": 3,
     "manual_reading_only": 8,
-    "sources_audited": 7
+    "sources_audited": 8
   },
   "desi_dr1_vs_sg26_table1_diffs": [
     {
@@ -127,7 +127,7 @@
     },
     {
       "id": "M3",
-      "issue": "Bottom-row vertical dash-dotted line legend reads 'r_s = 5 kpc' while caption and text (p. 13) state r_s = 4 kpc; plot legend writes J_h ~ (nabla phi)^2 and J_h ~ phi^2 (meaning J_h^2 powers ^4, ^2, wait: phi_S^2 ~ rho so J_h ~ phi^2 gives J_h^2 ~ rho^2, while (nabla phi)^2 gives J_h^2 ~ (nabla phi)^4 \u2014 consistent for J_h itself!).",
+      "issue": "Bottom-row vertical dash-dotted line legend reads 'r_s = 5 kpc' while caption and text (p. 13) state r_s = 4 kpc; plot legend writes J_h ~ (nabla phi)^2 and J_h ~ phi^2 (so J_h^2 scales as (nabla phi)^4 and phi^4 ~ rho^2, consistent with J_h itself).",
       "location": "Fig. 4 (p. 14)",
       "source": "arXiv:2603.23473v1"
     },
@@ -303,6 +303,23 @@
       "v1_to_v2_changes": "N/A",
       "versions_inspected": [
         "INSPIRE metadata only (paywalled)"
+      ]
+    },
+    {
+      "arxiv_id": "2509.04496",
+      "id": "S8",
+      "pc110_card_url": "https://arxiv.org/abs/2509.04496",
+      "printed_equations_cited": [
+        "Table I (undefined/imaginary conditions)",
+        "Table II (positivity bounds, PDF p. 8)",
+        "Table III (acceleration / Big Rip)",
+        "Table IV (coincidence problem)"
+      ],
+      "published_access": "Elsevier DOI HTTP 200 redirect verified; full TeX source and printed PDF page 8 (Table II, tab:Com_PEC) inspected directly.",
+      "published_version": "Phys. Dark Univ. 50, 102121 (2025), doi:10.1016/j.dark.2025.102121",
+      "v1_to_v2_changes": "Prior-art reference for general linear-IDE positivity bounds (distinct from SG26 Table 3 fit-specific evaluations).",
+      "versions_inspected": [
+        "v3 (2025-10-17)"
       ]
     }
   ],

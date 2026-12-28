@@ -1,4 +1,42 @@
 {
+  "Q1_recombination_with_radiation": {
+    "Omega_b0": 0.0493,
+    "Omega_m0": 0.3153,
+    "Omega_r0": 9.2e-05,
+    "note": "In the two-fluid model (DM+DE only), Omega_de(a->0) = alpha/|w|. At z_rec = 1090 with radiation (rho_r/rho_m ~ 0.32), Omega_de(z_rec) is strictly smaller than the dark-sector fraction alpha/|w| (and slightly shifted further when uncoupled baryons are separated from CDM).",
+    "rows": [
+      {
+        "Omega_de_two_fluid_asym_alpha_over_abs_w": "0.005",
+        "Omega_de_two_fluid_at_z1090": "0.00500000183447",
+        "Omega_de_with_rad_and_sep_baryons_at_z1090": "0.00308299919568",
+        "Omega_de_with_radiation_at_z1090": "0.00369881054891",
+        "alpha": 0.005
+      },
+      {
+        "Omega_de_two_fluid_asym_alpha_over_abs_w": "0.01",
+        "Omega_de_two_fluid_at_z1090": "0.0100000020123",
+        "Omega_de_with_rad_and_sep_baryons_at_z1090": "0.0059272827956",
+        "Omega_de_with_radiation_at_z1090": "0.00720077655964",
+        "alpha": 0.01
+      },
+      {
+        "Omega_de_two_fluid_asym_alpha_over_abs_w": "0.05",
+        "Omega_de_two_fluid_at_z1090": "0.050000004205",
+        "Omega_de_with_rad_and_sep_baryons_at_z1090": "0.0197913425463",
+        "Omega_de_with_radiation_at_z1090": "0.0268305587274",
+        "alpha": 0.05
+      },
+      {
+        "Omega_de_two_fluid_asym_alpha_over_abs_w": "0.1",
+        "Omega_de_two_fluid_at_z1090": "0.100000010479",
+        "Omega_de_with_rad_and_sep_baryons_at_z1090": "0.0194968368947",
+        "Omega_de_with_radiation_at_z1090": "0.0299757469146",
+        "alpha": 0.1
+      }
+    ],
+    "w": -1.0,
+    "z_rec": 1090
+  },
   "fit_evaluations": {
     "Q1_fits": [
       {
@@ -69,12 +107,14 @@
         "beta_plus_w": "-1.002",
         "c_early": "0.29997205588822355289",
         "c_late": "0.089027944111776447106",
+        "early_ratio_behavior": "a^(-3.006)",
         "eternally_accelerating": true,
         "globally_positive": true,
         "label": "SG26 Table 3 BAO+CC",
         "q_inf": "-1.003",
         "r_0": "0.63666121112929623568",
         "r_inf_attractor": "0.14570858283433133733",
+        "regime": "interior_attractor",
         "upper_bound_beta_pos": "0.446572",
         "w": -1.148
       },
@@ -84,14 +124,33 @@
         "beta_plus_w": "-0.993",
         "c_early": "0.3048459214501510574",
         "c_late": "0.1111540785498489426",
+        "early_ratio_behavior": "a^(-2.979)",
         "eternally_accelerating": true,
         "globally_positive": true,
         "label": "SG26 Table 3 BAO+CC+QSO",
         "q_inf": "-0.9895",
         "r_0": "0.71232876712328767123",
         "r_inf_attractor": "0.19033232628398791541",
+        "regime": "interior_attractor",
         "upper_bound_beta_pos": "0.491712",
         "w": -1.182
+      },
+      {
+        "Omega_m": 0.3,
+        "beta": 0.3,
+        "beta_plus_w": "-0.7",
+        "c_early": "0.0",
+        "c_late": "0.3",
+        "early_ratio_behavior": "constant r_2(a) = Omega_m/(1-Omega_m) for all a > 0",
+        "eternally_accelerating": true,
+        "globally_positive": true,
+        "label": "Exact positive boundary (Om=0.3, w=-1, beta=0.3)",
+        "q_inf": "-0.55",
+        "r_0": "0.42857142857142857143",
+        "r_inf_attractor": "0.42857142857142857143",
+        "regime": "constant_ratio_boundary",
+        "upper_bound_beta_pos": "0.3",
+        "w": -1.0
       },
       {
         "Omega_m": 0.3,
@@ -99,12 +158,14 @@
         "beta_plus_w": "-0.803",
         "c_early": "0.12826899128268991283",
         "c_late": "0.17173100871731008717",
+        "early_ratio_behavior": "a^(-2.409)",
         "eternally_accelerating": true,
         "globally_positive": true,
         "label": "Li24 cited by SG26 (w=-1, beta=0.197, Om=0.3)",
         "q_inf": "-0.7045",
         "r_0": "0.42857142857142857143",
         "r_inf_attractor": "0.24533001245330012453",
+        "regime": "interior_attractor",
         "upper_bound_beta_pos": "0.3",
         "w": -1.0
       },
@@ -114,12 +175,14 @@
         "beta_plus_w": "-0.68",
         "c_early": "-0.029411764705882352941",
         "c_late": "0.32941176470588235294",
+        "early_ratio_behavior": null,
         "eternally_accelerating": true,
         "globally_positive": false,
         "label": "Giare24 cited by SG26 (w=-1, beta=0.32, Om=0.3)",
         "q_inf": "-0.52",
         "r_0": "0.42857142857142857143",
         "r_inf_attractor": null,
+        "regime": "non_positive",
         "upper_bound_beta_pos": "0.3",
         "w": -1.0
       }
@@ -132,8 +195,9 @@
         "globally_positive": true,
         "label": "SG26 Table 3 BAO+CC",
         "q_inf": "-1.0765",
+        "regime": "xi_gt_0_DE_late",
         "w": -1.051,
-        "window_factor_vs_lcdm": "1.0309278350515463918",
+        "window_factor_vs_lcdm_xi_gt_0": "1.0309278350515463918",
         "xi": 2.91,
         "xi_plus_3w": "-0.243"
       },
@@ -144,33 +208,79 @@
         "globally_positive": true,
         "label": "SG26 Table 3 BAO+CC+QSO",
         "q_inf": "-1.0315",
+        "regime": "xi_gt_0_DE_late",
         "w": -1.021,
-        "window_factor_vs_lcdm": "1.0084033613445378151",
+        "window_factor_vs_lcdm_xi_gt_0": "1.0084033613445378151",
         "xi": 2.975,
         "xi_plus_3w": "-0.088"
+      },
+      {
+        "Omega_m": 0.3,
+        "Q_sign_at_central": "positive (DE->DM)",
+        "eternally_accelerating": true,
+        "globally_positive": true,
+        "label": "Illustrative xi=0 boundary (Om=0.3, w=-1, xi=0)",
+        "q_inf": "-0.55",
+        "regime": "xi_eq_0_constant_ratio",
+        "w": -1.0,
+        "window_factor_vs_lcdm_xi_gt_0": null,
+        "xi": 0.0,
+        "xi_plus_3w": "-3.0"
+      },
+      {
+        "Omega_m": 0.3,
+        "Q_sign_at_central": "positive (DE->DM)",
+        "eternally_accelerating": false,
+        "globally_positive": true,
+        "label": "Illustrative xi<0 case (Om=0.3, w=-1, xi=-1)",
+        "q_inf": "0.5",
+        "regime": "xi_lt_0_DM_late",
+        "w": -1.0,
+        "window_factor_vs_lcdm_xi_gt_0": null,
+        "xi": -1.0,
+        "xi_plus_3w": "-4.0"
       }
     ]
   },
-  "source": "arXiv:2609.04234v2 (Res. Astron. Astrophys. 2026, doi:10.1088/1674-4527/aec224)",
+  "prior_positivity_bounds_2509_04496_table2": {
+    "Q1_3H_delta_rhodm": "0 <= delta <= -w / (1 + r_0)  [reduces to 0 <= alpha <= -w*(1 - Omega_m) when Omega_dm0 + Omega_de0 = 1]",
+    "Q2_3H_delta_rhode": "0 <= delta <= -w / (1 + 1/r_0)  [reduces to 0 <= beta <= -w*Omega_m when Omega_dm0 + Omega_de0 = 1]",
+    "Q3_note": "SG26's Q_3 (rho_de ~ rho_m * a^xi) is not among the 8 kernels in arXiv:2509.04496v3 Table II.",
+    "example_r0_0p388_w_m1": {
+      "Q1_upper_calc": "0.7204610951",
+      "Q1_upper_printed_TableII": "0.720",
+      "Q2_upper_calc": "0.2795389049",
+      "Q2_upper_printed_TableII": "0.280",
+      "matches_printed_3dp": true
+    },
+    "separation_note": "General positivity domains are prior results in arXiv:2509.04496v3 Table II; SG26 Table 3 fit-specific evaluations (z_*, r_inf, q_inf, xi+3w, 3/xi) and Table 4/H0 checks are kept separately under fit_evaluations and table4_and_tensions.",
+    "source": "arXiv:2509.04496v3, Table II (PDF p. 8), Phys. Dark Univ. 50, 102121 (2025), doi:10.1016/j.dark.2025.102121"
+  },
+  "sources": [
+    "arXiv:2609.04234v2 (Res. Astron. Astrophys. 2026, doi:10.1088/1674-4527/aec224)",
+    "arXiv:2509.04496v3 (Phys. Dark Univ. 50, 102121, 2025, doi:10.1016/j.dark.2025.102121)"
+  ],
   "symbolic_proofs": {
     "Q1_constant_ratio_boundary": "alpha = -w*(1 - Omega_m) gives r(a) = Omega_m/(1-Omega_m) for all a, w_eff = w*(1-Omega_m)",
     "Q1_early_ratio_for_0_lt_alpha_lt_mW": "(-alpha - w)/alpha",
     "Q1_eq9_residual": "0",
     "Q1_limit_alpha_eq_minus_w": "ap**(-3*w - 3)*(3*Om*w*log(ap) - Om + 1)",
-    "Q1_positivity_iff": "0 <= alpha <= -w*(1 - Omega_m)  (for w < 0, Omega_m in (0,1))",
-    "Q1_trilemma": "For w < 0, no parameter point with alpha < 0 stays positive as a->0; for 0 < alpha <= -w*(1-Omega_m), r(a)->-(alpha+w)/alpha as a->0, so requiring Omega_DE(z_CMB) <= eps forces alpha <= |w|*eps/(1-eps), forcing r(0) >= (1-eps)/eps (restoring the LambdaCDM hierarchy).",
-    "Q2_early_ratio_scaling": "r_2(a) ~ a^(3*(beta + w)) as a -> 0",
+    "Q1_positivity_iff": "0 <= alpha <= -w*(1 - Omega_m)  (for w < 0, Omega_m in (0,1); general bound in arXiv:2509.04496v3 Table II)",
+    "Q1_trilemma": "For w < 0, any alpha < 0 yields rho_de < 0 at finite redshift. For 0 < alpha <= -w*(1-Omega_m), the two-fluid (DM+DE only) asymptotic limit as a->0 is r_m(0) = (|w|-alpha)/alpha and Omega_de^{2-fluid}(0) = alpha/|w|; imposing Omega_de^{2-fluid}(0) <= eps forces alpha <= |w|*eps and r_m(0) >= (1-eps)/eps (restoring the LambdaCDM hierarchy). At finite z_rec = 1090 with radiation (and optionally separate baryons), Omega_de(z_rec) is strictly smaller than the dark-sector fraction alpha/|w|.",
+    "Q1_two_fluid_early_Omega_de": "alpha/|w|",
+    "Q2_constant_ratio_boundary": "beta = -w*Omega_m gives c_early = 0 and constant r_2(a) = Omega_m/(1-Omega_m) for all a > 0, with w_eff = w*(1-Omega_m) and q = (1 + 3*w*(1-Omega_m))/2",
+    "Q2_early_ratio_scaling": "r_2(a) ~ a^(3*(beta + w)) as a -> 0 ONLY for 0 <= beta < -w*Omega_m (constant r_2 = Omega_m/(1-Omega_m) at beta = -w*Omega_m; uncoupled wCDM r_2 ~ a^(3*w) at beta = 0)",
     "Q2_eq10_residual": "0",
     "Q2_eternal_accel_iff": "beta + w < -1/3",
     "Q2_late_attractor_ratio": "-beta/(beta + w)",
     "Q2_limit_beta_eq_minus_w": "(Om - 3*w*(1 - Om)*log(ap))/ap**3",
-    "Q2_positivity_iff": "0 <= beta <= -w*Omega_m  (for w < 0, Omega_m in (0,1))",
+    "Q2_positivity_iff": "0 <= beta <= -w*Omega_m  (for w < 0, Omega_m in (0,1); general bound in arXiv:2509.04496v3 Table II; note beta + w < 0 strictly on this interval)",
     "Q3_eq8_eq11_residual": "0",
-    "Q3_eternal_accel_iff": "w < -1/3  (for xi > 0)",
+    "Q3_eternal_accel_iff": "w < -1/3  (for xi > 0 only; for xi = 0: w*(1-Omega_m) < -1/3; for xi < 0: DM dominates late with q_inf = +1/2)",
     "Q3_exact_ratio": "r_3(a) = (Omega_m / (1 - Omega_m)) * a^(-xi)",
     "Q3_limit_xi_eq_0": "exp(-3*w*(-Om*log(ap) + log(ap)))/ap**3",
-    "Q3_positivity_iff": "All Omega_m in (0,1), all w in R, all xi in R (strictly positive for all a > 0)",
-    "Q3_window_factor_vs_lcdm": "3 / xi  (for xi > 0)"
+    "Q3_positivity_iff": "All Omega_m in (0,1), all w in R, all xi in R (strictly positive for all a > 0; not listed in arXiv:2509.04496v3 Table II)",
+    "Q3_window_factor_vs_lcdm": "3 / xi  (for xi > 0 only; strictly widens iff 0 < xi < 3; xi = 0 constant; xi < 0 reversed width 3/|xi|)"
   },
   "table4_and_tensions": {
     "H0_tension_checks": [
@@ -274,5 +384,5 @@
       }
     ]
   },
-  "theorem": "Theorem 4: Exact IDE solutions, positivity domains, Q1 Trilemma, Q2/Q3 attractors, and SG26 Table 4 / tension arithmetic"
+  "theorem": "Theorem 4: Exact IDE solutions, positivity domains (crediting arXiv:2509.04496v3 Table II), Q1 Trilemma & recombination fraction, Q2/Q3 regime classification, and SG26 Table 3-4 / tension fit-specific checks"
 }

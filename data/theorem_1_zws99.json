@@ -21,69 +21,210 @@
     "basin_rhoQi_scan": [
       {
         "Omega_Q0": 5.574625923405688e-33,
+        "dln_1pzeq_vs_tracker": null,
         "log10_rhoQi_over_rhoBi": -60,
         "ok": true,
         "q_i_Mpl": 377475076.55650425,
         "rel_diff_OmegaQ0": 1.0,
-        "w_Q0": -1.0
+        "w_Q0": -1.0,
+        "within_1pct_OmegaQ0": false,
+        "z_eq": null
       },
       {
         "Omega_Q0": 5.574625923402585e-13,
+        "dln_1pzeq_vs_tracker": null,
         "log10_rhoQi_over_rhoBi": -40,
         "ok": true,
         "q_i_Mpl": 3774.750765565042,
         "rel_diff_OmegaQ0": 0.9999999999992035,
-        "w_Q0": -1.0
+        "w_Q0": -1.0,
+        "within_1pct_OmegaQ0": false,
+        "z_eq": null
+      },
+      {
+        "Omega_Q0": 0.692230502694166,
+        "dln_1pzeq_vs_tracker": -0.2051995351403696,
+        "log10_rhoQi_over_rhoBi": -27,
+        "ok": true,
+        "q_i_Mpl": 2.1226983477711303,
+        "rel_diff_OmegaQ0": 0.010972121137481647,
+        "w_Q0": -0.6034303103954515,
+        "within_1pct_OmegaQ0": false,
+        "z_eq": 0.5160866724088968
+      },
+      {
+        "Omega_Q0": 0.7114524150514832,
+        "dln_1pzeq_vs_tracker": 0.10329734507257815,
+        "log10_rhoQi_over_rhoBi": -26,
+        "ok": true,
+        "q_i_Mpl": 1.193681001864982,
+        "rel_diff_OmegaQ0": 0.016491284668023413,
+        "w_Q0": -0.4558566113590719,
+        "within_1pct_OmegaQ0": false,
+        "z_eq": 1.0639659235448033
+      },
+      {
+        "Omega_Q0": 0.696707417906703,
+        "dln_1pzeq_vs_tracker": -0.013222752551934613,
+        "log10_rhoQi_over_rhoBi": -25,
+        "ok": true,
+        "q_i_Mpl": 0.6712561564432975,
+        "rel_diff_OmegaQ0": 0.004575705580423965,
+        "w_Q0": -0.491086829589401,
+        "within_1pct_OmegaQ0": true,
+        "z_eq": 0.8369548722888802
+      },
+      {
+        "Omega_Q0": 0.7003732409804785,
+        "dln_1pzeq_vs_tracker": -0.0008130939738216769,
+        "log10_rhoQi_over_rhoBi": -24,
+        "ok": true,
+        "q_i_Mpl": 0.37747507655650425,
+        "rel_diff_OmegaQ0": 0.0006618579259956345,
+        "w_Q0": -0.4873667208816225,
+        "within_1pct_OmegaQ0": true,
+        "z_eq": 0.8598928871742593
+      },
+      {
+        "Omega_Q0": 0.6998720161931054,
+        "dln_1pzeq_vs_tracker": -0.0003724641002536,
+        "log10_rhoQi_over_rhoBi": -22,
+        "ok": true,
+        "q_i_Mpl": 0.11936810018649821,
+        "rel_diff_OmegaQ0": 5.426955807159546e-05,
+        "w_Q0": -0.487167441577456,
+        "within_1pct_OmegaQ0": true,
+        "z_eq": 0.8607125921219663
       },
       {
         "Omega_Q0": 0.6999072391964731,
+        "dln_1pzeq_vs_tracker": 8.46776222218626e-06,
         "log10_rhoQi_over_rhoBi": -20,
         "ok": true,
         "q_i_Mpl": 0.03774750765565042,
         "rel_diff_OmegaQ0": 3.944511468739987e-06,
-        "w_Q0": -0.4870436153074187
+        "w_Q0": -0.4870436153074187,
+        "within_1pct_OmegaQ0": true,
+        "z_eq": 0.8614215318555092
+      },
+      {
+        "Omega_Q0": 0.6999100303252143,
+        "dln_1pzeq_vs_tracker": 1.0547728535037493e-07,
+        "log10_rhoQi_over_rhoBi": -15,
+        "ok": true,
+        "q_i_Mpl": 0.0021226983477711306,
+        "rel_diff_OmegaQ0": 4.332802652778745e-08,
+        "w_Q0": -0.48704668256473127,
+        "within_1pct_OmegaQ0": true,
+        "z_eq": 0.8614059661833546
       },
       {
         "Omega_Q0": 0.6999099998006523,
+        "dln_1pzeq_vs_tracker": -1.2992126263711157e-09,
         "log10_rhoQi_over_rhoBi": -10,
         "ok": true,
         "q_i_Mpl": 0.0001193681001864982,
         "rel_diff_OmegaQ0": 2.840978727435717e-10,
-        "w_Q0": -0.48704671518767223
+        "w_Q0": -0.48704671518767223,
+        "within_1pct_OmegaQ0": true,
+        "z_eq": 0.8614057674289548
       },
       {
         "Omega_Q0": 0.6999080024770539,
+        "dln_1pzeq_vs_tracker": -1.670600070247108e-05,
         "log10_rhoQi_over_rhoBi": -4,
         "ok": true,
         "q_i_Mpl": 3.774750765565042e-06,
         "rel_diff_OmegaQ0": 2.8539704266908737e-06,
-        "w_Q0": -0.4870520940040883
+        "w_Q0": -0.4870520940040883,
+        "within_1pct_OmegaQ0": true,
+        "z_eq": 0.8613746734609669
       },
       {
         "Omega_Q0": 0.6965539802987628,
+        "dln_1pzeq_vs_tracker": -0.0021033238781118513,
         "log10_rhoQi_over_rhoBi": -1,
         "ok": true,
         "q_i_Mpl": 6.712561564432975e-07,
         "rel_diff_OmegaQ0": 0.004794930349237509,
-        "w_Q0": -0.48738131683903346
+        "w_Q0": -0.48738131683903346,
+        "within_1pct_OmegaQ0": true,
+        "z_eq": 0.8574947451624004
+      },
+      {
+        "Omega_Q0": 0.7169722143320932,
+        "dln_1pzeq_vs_tracker": 0.10130048309968231,
+        "log10_rhoQi_over_rhoBi": -0.5,
+        "ok": true,
+        "q_i_Mpl": 5.033711046955899e-07,
+        "rel_diff_OmegaQ0": 0.02437772618280969,
+        "w_Q0": -0.4543225080112552,
+        "within_1pct_OmegaQ0": false,
+        "z_eq": 1.0598485807295166
+      },
+      {
+        "Omega_Q0": 0.7217270250696979,
+        "dln_1pzeq_vs_tracker": -0.015668495253070902,
+        "log10_rhoQi_over_rhoBi": -0.25,
+        "ok": true,
+        "q_i_Mpl": 4.359014180767251e-07,
+        "rel_diff_OmegaQ0": 0.031171186395705736,
+        "w_Q0": -0.4962510306312754,
+        "within_1pct_OmegaQ0": false,
+        "z_eq": 0.8324676428587319
       },
       {
         "Omega_Q0": 0.6879333240301932,
+        "dln_1pzeq_vs_tracker": -0.22167833694380457,
         "log10_rhoQi_over_rhoBi": 0,
         "ok": true,
         "q_i_Mpl": 3.774750765565042e-07,
         "rel_diff_OmegaQ0": 0.017111737179509656,
-        "w_Q0": -0.613939030537041
+        "w_Q0": -0.613939030537041,
+        "within_1pct_OmegaQ0": false,
+        "z_eq": 0.49130810191128327
       },
       {
         "Omega_Q0": 0.20001696709249542,
+        "dln_1pzeq_vs_tracker": null,
         "log10_rhoQi_over_rhoBi": 1,
         "ok": true,
         "q_i_Mpl": 2.1226983477711304e-07,
         "rel_diff_OmegaQ0": 0.7142247330476209,
-        "w_Q0": -0.9755682709016695
+        "w_Q0": -0.9755682709016695,
+        "within_1pct_OmegaQ0": false,
+        "z_eq": null
       }
     ],
+    "finite_time_basin_sensitivity": {
+      "N_i": -18.0,
+      "edge_lower_1pct_OmegaQ0": {
+        "Omega_Q0": 0.7069090999994012,
+        "log10_rhoQi_over_rhoBi": -25.85946126215913,
+        "rel_diff_OmegaQ0": 0.00999999999987291,
+        "w_Q0": -0.4608192648638386,
+        "z_eq": 1.035439604747256
+      },
+      "edge_upper_1pct_OmegaQ0": {
+        "Omega_Q0": 0.7069090999994769,
+        "log10_rhoQi_over_rhoBi": -0.6654932858727989,
+        "rel_diff_OmegaQ0": 0.00999999999998109,
+        "w_Q0": -0.46081926559097974,
+        "z_eq": 1.035439598716834
+      },
+      "fixed_log_c": 4.623916995129548,
+      "justification": "Because the tracker spiral eigenvalues have strictly negative real part (alpha=4: rad trace=-7/3, max Re(lambda)=-1.166667; mat trace=-5/2, max Re(lambda)=-1.250000), perturbations decay exponentially in N = ln(a) with oscillatory phase; d ln(1+z_eq)/d ln rho_Qi vanishes only in the asymptotic attractor limit N_eq - N_i -> inf and remains small but nonzero at finite N_i = -18.",
+      "max_abs_dln1pzeq_among_1pct_frozen_starts": 0.08937982505400721,
+      "max_abs_dln1pzeq_deep_interior_m20_to_m4": 1.670600070247108e-05,
+      "max_abs_dln1pzeq_m20_to_m1": 0.0021033238781118513,
+      "slope_m10_to_m4": -1.2091266131467644e-06,
+      "slope_m20_to_m10": -3.678066648038761e-07,
+      "slope_m4_to_m1": -0.00030206887666652324,
+      "tracker_base_Omega_Q0": 0.6999099999994952,
+      "tracker_base_z_eq": 0.8614057698473168,
+      "z_eq_max_among_1pct_frozen_starts": 1.035439604747256,
+      "z_eq_min_among_1pct_frozen_starts": 0.8369548722888802
+    },
     "overshoot_backreacted_exact": "sqrt(6) * asinh(sqrt(rho_ki / rho_ri)) * M_Pl",
     "overshoot_rk4_checks": [
       {
@@ -132,7 +273,10 @@
     ]
   },
   "basin_below_rhoQ0_stays_frozen": true,
+  "basin_lower_floor_condition_type": "necessary_not_sufficient",
   "basin_lower_floor_log10_ratio": -27.378425055005607,
+  "basin_lower_floor_proof_note": "For any canonical scalar field, w_Q >= -1 implies d rho_Q / dt = -3 H (1 + w_Q) rho_Q <= 0, so rho_Q(z_0) <= rho_Q(z_i). Hence rho_Q(z_i) >= rho_Q0 is strictly necessary to reach rho_Q0 today, but NOT sufficient: frozen states slightly above rho_Q0 can remain frozen past z=0, and kinetically dominated starts can overshoot below rho_Q0.",
+  "just_above_floor_has_unconverged_states": true,
   "overshoot_coefficients": {
     "general_wB_integral_note": "2 / (3*(1 - w_B)) for w_B < 1",
     "mat_coeff_Mp_arb": "[0.3257350079352799477242564152255646697173 +/- 4.30e-41]",
@@ -143,21 +287,21 @@
     "rad_coeff_Mpl_arb": "[2.449489742783178098197284074705891391966 +/- 5.26e-41]",
     "rad_rel_diff_from_0p5": "[0.022794976194160156827 +/- 2.31e-22]"
   },
-  "overshoot_note": "Tracker basin at z_i=e^18-1 spans rho_Q0 <= rho_Q(z_i) <= rho_B(z_i) (~27 orders of magnitude at z_i=e^18-1; ~100 orders at GUT/reheating). Below rho_Q0 (log10 <= -40), Q starts at Q >> M_Pl and stays frozen with negligible Omega_Q0. Above rho_B (log10 = +1), kinetic overshoot can suppress Omega_Q0.",
+  "overshoot_note": "At z_i = e^18 - 1, rho_Q(z_i) >= rho_Q0 (log10 >= -27.378) is a necessary condition; frozen starts stay within 1% of target Omega_Q0 across the bisected interior window recorded in finite_time_basin_sensitivity, while states slightly above the floor lag frozen and log10 = +1 overshoots to Omega_Q0 = 0.2000.",
   "source": "astro-ph/9807002v2 (PRL 82, 896-899, 1999)",
   "symbolic_identities": {
     "autonomous_fixed_point_u": "sqrt(6)*alpha*(wB + 1)/(2*(alpha + 2))",
     "autonomous_fixed_point_v2": "3*alpha*(wB + 1)*(2*wB - (alpha + 2)*(wB - 1) + 2)/(2*(alpha + 2)**2)",
     "autonomous_wQ_residual": "0",
     "dln_zeq1_dln_M_exact": "alpha/3 + 4/3",
-    "dln_zeq1_dln_rhoQi_in_basin": "0",
+    "dln_zeq1_dln_rhoQi_asymptotic_limit": "0 (attractor limit N_eq - N_i -> inf, since max Re(lambda_J) < 0 for all alpha > 0, w_B in (-1, 1))",
     "eq2_exact_residual": "0",
     "eq3_exact_residual": "0",
     "exp_M_in_rhoQ_tracker": "2*(alpha + 4)/(alpha + 2)",
     "jacobian_det_exact": "-9*(wB + 1)*(alpha*wB - alpha - 4)/(2*(alpha + 2))",
-    "jacobian_det_minus_expected": "9*((alpha + 2)*(-alpha*wB**2 + alpha + 4*wB + 4) - (wB + 1)*(-alpha*wB + alpha + 4))/(2*(alpha + 2)**2)",
+    "jacobian_det_minus_expected": "0",
     "jacobian_trace_exact": "3*(alpha*wB - alpha - 2*wB - 6)/(2*(alpha + 2))",
-    "jacobian_trace_minus_expected": "3*(-wB - 1)/(alpha + 2)",
+    "jacobian_trace_minus_expected": "0",
     "one_minus_wQ_factored": "-(alpha*wB - alpha - 4)/(alpha + 2)",
     "rad_wQ_sign_change_alpha": 6,
     "rhoQ_growth_exponent_mat_dlnOmega_dlnA": "6/(alpha + 2)",
@@ -296,7 +440,10 @@
     "wQ_mat_general": "-2/(alpha + 2)",
     "wQ_rad_general": "(alpha - 6)/(3*(alpha + 2))"
   },
-  "theorem": "Theorem 1: ZWS99 tracker quintessence identities, stability, overshoot, sensitivity, and w_Q lower bound",
+  "tested_ipl_ge_0p99_all_ge_m08": true,
+  "tested_ipl_le_0p5_all_lt_m08": true,
+  "tested_zws_exp_all_ge_m08": true,
+  "theorem": "Theorem 1: ZWS99 tracker quintessence identities, stability, overshoot, finite-time sensitivity, and tested w_Q lower-bound cases",
   "w_bound_ipl_scan": [
     {
       "Omega_m0": 0.2,
@@ -396,6 +543,39 @@
       "w_Q_mat_approx": -0.8,
       "w_Q_rad_approx": -0.7333333333333333,
       "z_eq": 0.17415166442719965
+    },
+    {
+      "Omega_m0": 0.2,
+      "alpha": 0.99,
+      "below_minus_0p8": false,
+      "log_c": 0.9800362823880278,
+      "model": "ipl_alpha_0.99",
+      "w_Q0": -0.790273560590615,
+      "w_Q_mat_approx": -0.6688963210702341,
+      "w_Q_rad_approx": -0.5585284280936454,
+      "z_eq": 0.8411626957865457
+    },
+    {
+      "Omega_m0": 0.3,
+      "alpha": 0.99,
+      "below_minus_0p8": false,
+      "log_c": 0.6920370842854027,
+      "model": "ipl_alpha_0.99",
+      "w_Q0": -0.7642064174708371,
+      "w_Q_mat_approx": -0.6688963210702341,
+      "w_Q_rad_approx": -0.5585284280936454,
+      "z_eq": 0.46105821947977366
+    },
+    {
+      "Omega_m0": 0.4,
+      "alpha": 0.99,
+      "below_minus_0p8": false,
+      "log_c": 0.3936525598401204,
+      "model": "ipl_alpha_0.99",
+      "w_Q0": -0.743827019057153,
+      "w_Q_mat_approx": -0.6688963210702341,
+      "w_Q_rad_approx": -0.5585284280936454,
+      "z_eq": 0.20173996986389509
     },
     {
       "Omega_m0": 0.2,
@@ -530,6 +710,7 @@
       "z_eq": 0.4647667415310299
     }
   ],
+  "w_bound_scope_note": "Strictly limited to the tested potentials, alpha in {0.1, 0.25, 0.5, 0.99, 1, 2, 4, 6}, Omega_m0 in {0.2, 0.3, 0.4}, Omega_r0 = 9e-5, N_i = -18. At Omega_m0 = 0.2, alpha = 0.99 satisfies w_Q0 > -0.8, so the violation does not extend to all 0 < alpha < 1.",
   "w_bound_zws_exp_scan": [
     {
       "Omega_m0": 0.2,
@@ -562,11 +743,23 @@
       "z_eq": 0.24150712984901945
     }
   ],
+  "w_m08_crossover_alpha_by_Om0": {
+    "0.2": {
+      "alpha_c": 0.9267347219756843,
+      "w_Q0_at_alpha_c": -0.8000000000000018
+    },
+    "0.3": {
+      "alpha_c": 0.7879953530704924,
+      "w_Q0_at_alpha_c": -0.8000000000000008
+    },
+    "0.4": {
+      "alpha_c": 0.7033556940563344,
+      "w_Q0_at_alpha_c": -0.8000000000000027
+    }
+  },
   "zws99_fig1_om04_w_compare": {
     "computed_w_Q0": -0.6412741639752617,
     "note": "Exact agreement depends on h/Omega_r0/initial conditions; ZWS99 used h=0.65.",
     "printed_fig1_caption_w_Q": -0.65
-  },
-  "zws99_w_ge_m08_for_alpha_ge_1": true,
-  "zws99_w_ge_m08_violated_for_alpha_lt_1": true
+  }
 }
