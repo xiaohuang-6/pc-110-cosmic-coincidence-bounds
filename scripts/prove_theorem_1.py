@@ -9,9 +9,8 @@ Proves and certifies (SymPy 1.14 + 80-dps mpmath + 85-dps python-flint Arb):
 3. Exact kinetic-overshoot stopping displacement in radiation and matter domination:
    Delta Q = sqrt(3/(4*pi)) * sqrt(rho_Q_i/rho_B_i) * M_p  (~0.4886025 M_p),
    explaining ZWS99's quoted 0.5 coefficient, plus full ODE overshoot verification.
-4. Residual parameter sensitivity: d ln(1+z_eq) / d ln M = (alpha + 4)/3,
-   contrasted with the asymptotic attractor limit lim_{N_eq-N_i->inf} d ln(1+z_eq) / d ln rho_Q(z_i) = 0
-   (and explicit finite-time residuals at fixed M and N_i = -18, plus the necessary lower floor rho_Q(z_i) >= rho_Q0).
+4. Residual parameter sensitivity: d ln(1+z_eq) / d ln M = (alpha + 4)/3 along the matter-dominated tracker,
+   contrasted with sampled fixed-scale initial-condition residuals at alpha = 4, N_i = -18 (plus the necessary lower floor rho_Q(z_i) >= rho_Q0).
 5. Direct ODE test of ZWS99's p. 4 claim ("w_Q < -0.8 impossible for Omega_m >= 0.2")
    strictly for the tested cases alpha in {0.1, 0.25, 0.5, 0.99, 1, 2, 4, 6} and V(Q) = M^4 [exp(M_p/Q) - 1],
    plus bisection locating the w_Q0 = -0.8 crossover alpha_c(Omega_m0) < 1.
@@ -162,7 +161,7 @@ def verify_tracker_identities() -> dict:
         "rhoQ_growth_exponent_rad_dlnOmega_dlnA": str(gamma_rad),
         "rhoQ_growth_exponent_mat_dlnOmega_dlnA": str(gamma_mat),
         "dln_zeq1_dln_M_exact": str(dlnzeq_dlnM),
-        "dln_zeq1_dln_rhoQi_asymptotic_limit": "0 (attractor limit N_eq - N_i -> inf, since max Re(lambda_J) < 0 for all alpha > 0, w_B in (-1, 1))",
+        "local_const_wB_attractor_scope": "Local linearized stability holds around (u_*, v_*) in constant-w_B domination with Omega_Q << 1 (max Re(lambda_J) < 0 for all alpha > 0, w_B in (-1, 1)); this does NOT constitute a global nonlinear bound on d ln(1+z_eq)/d ln rho_Qi through equality, so section 1.3 reports sampled fixed-scale residuals.",
         "exp_M_in_rhoQ_tracker": str(exp_M_rho_expected),
         "autonomous_fixed_point_u": str(u_star),
         "autonomous_fixed_point_v2": str(sp.simplify(v2_star)),
@@ -592,7 +591,7 @@ def test_basin_and_sensitivity(omega_m0: float = 0.3, omega_r0: float = 9.0e-5) 
         "max_abs_dln1pzeq_among_1pct_frozen_starts": max(abs(math.log(1.0 + z) - math.log(1.0 + base["z_eq"])) for z in z_eq_vals_1pct),
         "max_abs_dln1pzeq_deep_interior_m20_to_m4": max(abs(r["dln_1pzeq_vs_tracker"]) for r in (r_m20, r_m10, r_m4)),
         "max_abs_dln1pzeq_m20_to_m1": max(abs(r["dln_1pzeq_vs_tracker"]) for r in (r_m20, r_m10, r_m4, r_m1)),
-        "justification": "Because the tracker eigenvalues have strictly negative real part (alpha=4: Re(lambda_rad)=-1.0, Re(lambda_mat)=-0.75), perturbations decay exponentially in N = ln(a); d ln(1+z_eq)/d ln rho_Qi vanishes only in the asymptotic attractor limit N_eq - N_i -> inf and remains small but nonzero at finite N_i = -18.",
+        "justification": "Local constant-w_B linearized stability guarantees exponential decay near the tracker fixed point, not a global nonlinear bound through equality; results here are strictly the sampled fixed-scale residuals at alpha=4, N_i=-18.",
     }
 
     # Test kinetic overshoot stopping distance directly (V = 0, radiation dom, rho_Qi/rho_Bi = 1e-4, 1e-2, 0.1)
@@ -730,12 +729,11 @@ def main() -> None:
     ev_r4 = identities["sample_eigenvalues"]["rad_alpha_4"]
     ev_m4 = identities["sample_eigenvalues"]["mat_alpha_4"]
     basin_sens["finite_time_basin_sensitivity"]["justification"] = (
-        f"Because the tracker spiral eigenvalues have strictly negative real part "
+        f"Local constant-w_B linearized stability around (u_*, v_*) with Omega_Q << 1 yields negative-real-part spiral eigenvalues "
         f"(alpha=4: rad trace={ev_r4['trace']}, max Re(lambda)={float(ev_r4['max_real_part']):.6f}; "
         f"mat trace={ev_m4['trace']}, max Re(lambda)={float(ev_m4['max_real_part']):.6f}), "
-        f"perturbations decay exponentially in N = ln(a) with oscillatory phase; "
-        f"d ln(1+z_eq)/d ln rho_Qi vanishes only in the asymptotic attractor limit N_eq - N_i -> inf "
-        f"and remains small but nonzero at finite N_i = -18."
+        f"but does not control global nonlinear sensitivity through equality at fixed M; "
+        f"section 1.3 therefore reports strictly the sampled fixed-scale residuals at N_i = -18."
     )
 
     # Check ZWS99 p. 4 claim strictly on the TESTED cases (no unverified extrapolation to all 0 < alpha < 1!):

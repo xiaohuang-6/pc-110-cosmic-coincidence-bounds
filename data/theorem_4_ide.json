@@ -3,38 +3,71 @@
     "Omega_b0": 0.0493,
     "Omega_m0": 0.3153,
     "Omega_r0": 9.2e-05,
-    "note": "In the two-fluid model (DM+DE only), Omega_de(a->0) = alpha/|w|. At z_rec = 1090 with radiation (rho_r/rho_m ~ 0.32), Omega_de(z_rec) is strictly smaller than the dark-sector fraction alpha/|w| (and slightly shifted further when uncoupled baryons are separated from CDM).",
+    "counterexample_at_Om0_0p3_check": "0.000583051062081",
+    "counterexample_w_m0p4_alpha_0p0001": {
+      "C1_over_C2": "8681.99204567",
+      "Omega_de_two_fluid_asym_alpha_over_abs_w": "0.00025",
+      "Omega_de_two_fluid_at_z1090": "0.000741832372326",
+      "Omega_de_with_rad_and_sep_baryons_at_z1090": "0.000532731640628",
+      "Omega_de_with_radiation_at_z1090": "0.000562468216395",
+      "alpha": 0.0001,
+      "domain_ineq_holds": false,
+      "rad_lt_two_fluid_asym": false,
+      "rad_rhs_threshold": "1406.94884696",
+      "w": -0.4
+    },
+    "exact_domain_iff": "C1/C2 < (Omega_r/Omega_m)*(1+z_rec)^(1-3*w)  [rad+sep baryons: C1_c/C2_c < (Omega_r/Omega_c)*(1+z_rec)^(1-3*w) + (Omega_b/Omega_c)*(1+z_rec)^(-3*w)]",
+    "note": "Omega_de^{with rad}(z_rec) < alpha/|w| is NOT unconditional: it holds iff C1/C2 < (Or/Om)*(1+z_rec)^(1-3*w). It holds for all four tested w=-1 rows, and fails at w=-0.4, alpha=0.0001 where the decaying transient C1*a^(-3(1+w)) still exceeds the radiation dilution factor.",
     "rows": [
       {
+        "C1_over_C2": "431.086875991",
         "Omega_de_two_fluid_asym_alpha_over_abs_w": "0.005",
         "Omega_de_two_fluid_at_z1090": "0.00500000183447",
         "Omega_de_with_rad_and_sep_baryons_at_z1090": "0.00308299919568",
         "Omega_de_with_radiation_at_z1090": "0.00369881054891",
-        "alpha": 0.005
+        "alpha": 0.005,
+        "domain_ineq_holds": true,
+        "rad_lt_two_fluid_asym": true,
+        "rad_rhs_threshold": "413392753.011",
+        "w": -1.0
       },
       {
+        "C1_over_C2": "213.957792578",
         "Omega_de_two_fluid_asym_alpha_over_abs_w": "0.01",
         "Omega_de_two_fluid_at_z1090": "0.0100000020123",
         "Omega_de_with_rad_and_sep_baryons_at_z1090": "0.0059272827956",
         "Omega_de_with_radiation_at_z1090": "0.00720077655964",
-        "alpha": 0.01
+        "alpha": 0.01,
+        "domain_ineq_holds": true,
+        "rad_lt_two_fluid_asym": true,
+        "rad_rhs_threshold": "413392753.011",
+        "w": -1.0
       },
       {
+        "C1_over_C2": "40.2545258484",
         "Omega_de_two_fluid_asym_alpha_over_abs_w": "0.05",
         "Omega_de_two_fluid_at_z1090": "0.050000004205",
         "Omega_de_with_rad_and_sep_baryons_at_z1090": "0.0197913425463",
         "Omega_de_with_radiation_at_z1090": "0.0268305587274",
-        "alpha": 0.05
+        "alpha": 0.05,
+        "domain_ineq_holds": true,
+        "rad_lt_two_fluid_asym": true,
+        "rad_rhs_threshold": "413392753.011",
+        "w": -1.0
       },
       {
+        "C1_over_C2": "18.5416175071",
         "Omega_de_two_fluid_asym_alpha_over_abs_w": "0.1",
         "Omega_de_two_fluid_at_z1090": "0.100000010479",
         "Omega_de_with_rad_and_sep_baryons_at_z1090": "0.0194968368947",
         "Omega_de_with_radiation_at_z1090": "0.0299757469146",
-        "alpha": 0.1
+        "alpha": 0.1,
+        "domain_ineq_holds": true,
+        "rad_lt_two_fluid_asym": true,
+        "rad_rhs_threshold": "413392753.011",
+        "w": -1.0
       }
     ],
-    "w": -1.0,
     "z_rec": 1090
   },
   "fit_evaluations": {
@@ -266,7 +299,8 @@
     "Q1_eq9_residual": "0",
     "Q1_limit_alpha_eq_minus_w": "ap**(-3*w - 3)*(3*Om*w*log(ap) - Om + 1)",
     "Q1_positivity_iff": "0 <= alpha <= -w*(1 - Omega_m)  (for w < 0, Omega_m in (0,1); general bound in arXiv:2509.04496v3 Table II)",
-    "Q1_trilemma": "For w < 0, any alpha < 0 yields rho_de < 0 at finite redshift. For 0 < alpha <= -w*(1-Omega_m), the two-fluid (DM+DE only) asymptotic limit as a->0 is r_m(0) = (|w|-alpha)/alpha and Omega_de^{2-fluid}(0) = alpha/|w|; imposing Omega_de^{2-fluid}(0) <= eps forces alpha <= |w|*eps and r_m(0) >= (1-eps)/eps (restoring the LambdaCDM hierarchy). At finite z_rec = 1090 with radiation (and optionally separate baryons), Omega_de(z_rec) is strictly smaller than the dark-sector fraction alpha/|w|.",
+    "Q1_rad_lt_2f_exact_iff": "C1/C2 < (Omega_r/Omega_m)*(1+z)^(1 - 3*w)  [with separate uncoupled baryons: C1_c/C2_c < (Omega_r/Omega_c)*(1+z)^(1-3*w) + (Omega_b/Omega_c)*(1+z)^(-3*w)]",
+    "Q1_trilemma": "For w < 0, any alpha < 0 yields rho_de < 0 at finite redshift. For 0 < alpha <= -w*(1-Omega_m), the two-fluid (DM+DE only) asymptotic limit as a->0 is r_m(0) = (|w|-alpha)/alpha and Omega_de^{2-fluid}(0) = alpha/|w|; imposing Omega_de^{2-fluid}(0) <= eps forces alpha <= |w|*eps and r_m(0) >= (1-eps)/eps (restoring the LambdaCDM hierarchy). At finite z with radiation, Omega_de^{with rad}(z) < alpha/|w| holds IFF C1/C2 < (Omega_r/Omega_m)*(1+z)^(1-3w) (equivalently tau(z) < R_rad(z)); when the decaying transient dominates (e.g. w=-0.4, alpha=0.0001 at z_rec=1090), Omega_de^{with rad}(z_rec) > alpha/|w|.",
     "Q1_two_fluid_early_Omega_de": "alpha/|w|",
     "Q2_constant_ratio_boundary": "beta = -w*Omega_m gives c_early = 0 and constant r_2(a) = Omega_m/(1-Omega_m) for all a > 0, with w_eff = w*(1-Omega_m) and q = (1 + 3*w*(1-Omega_m))/2",
     "Q2_early_ratio_scaling": "r_2(a) ~ a^(3*(beta + w)) as a -> 0 ONLY for 0 <= beta < -w*Omega_m (constant r_2 = Omega_m/(1-Omega_m) at beta = -w*Omega_m; uncoupled wCDM r_2 ~ a^(3*w) at beta = 0)",

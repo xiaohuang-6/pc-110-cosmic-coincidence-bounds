@@ -3,10 +3,10 @@
   "checked_by_calculation": [
     {
       "check_passed": true,
-      "evidence_value": "p_chi=0.5: q_asym_exact=-0.5, w_eff(a=1000)=-0.666668, cp26_range_all_eternal=True",
+      "evidence_value": "p_chi=0.5: q_asym_exact=-0.5, temporary_phantom_crossing=True, w_eff(a=1000)=-0.666668, assumptions=3, cp26_range_all_eternal=True",
       "id": "C1",
-      "issue": "Claims minimal LPDE features a 'transient acceleration epoch' (and f_V peaking/declining); exact quadratic reduction (Theorem 2) proves w_eff(inf) = -1/2 - p_chi/3 and q(inf) = -1/4 - p_chi/2, so acceleration is eternal for ALL fixed p_chi > -1/2 (incl. benchmark p_chi = 1/2 -> q(inf) = -0.5).",
-      "location": "Abstract (p. 1) & Sec. V (p. 10)",
+      "issue": "Abstract (p. 1) states minimal LPDE naturally features a 'transient acceleration epoch'. Conditioned on three future assumptions \u2014 (i) continued fixed-power pumping (rho_{chi,h} ~ a^(2*p_chi) with constant p_chi), (ii) positive limiting collapse fraction f_inf in (0, 1], and (iii) vanishing logarithmic slope gamma_coll -> 0 \u2014 Theorem 2 proves w_eff(inf) = -1/2 - p_chi/3 and q(inf) = -1/4 - p_chi/2 for p_chi > -3/2, implying eventual (persistent) acceleration for all fixed p_chi > -1/2 (incl. benchmark p_chi = 1/2 -> q(inf) = -0.5; finite-time Big Rip for p_chi > 3/2). This is distinct from temporary phantom behavior (w_eff < -1 crossing to > -1 for p_chi < 3/2), which IS transient and matches Sec. V (p. 10)'s phrasing 'transient deviation of w_eff(z) from -1'.",
+      "location": "Abstract (p. 1); cf. Sec. V (p. 10) phantom-deviation phrasing",
       "source": "arXiv:2603.23473v1"
     },
     {
@@ -27,9 +27,9 @@
     },
     {
       "check_passed": true,
-      "evidence_value": "c200=5: G_consistent=10.0 vs G_B15_lit=0.00186292; R_perc/R200=10.36339",
+      "evidence_value": "c200=5: G_matched_eqB12=10.0, G_ext_rchi_fixed_eta=463.576512, G_B15_lit=0.00186292; R_unit_summed_vol/R200=10.36348",
       "id": "C4",
-      "issue": "Eq. (B13) mixes r_s^3 with F_chi(x) after Eq. (B10) normalizes rho_chi inside R_200 via c_chi = R_200/r_chi. Consistent R_200 normalization yields G(R_200) = 2*eta (= 10), not 2*eta*(c_chi/c_200)^3 (~1.25e-3). An extended uniform halo of radius 20*R_200 gives f_{V,chi} = 20^3*f_V(0) >> 1 (overlapping/percolated).",
+      "issue": "Eq. (B13) mixes r_s^3 with F_chi(x) after Eq. (B10) writes the mean inside c_chi = R_200/r_chi, whereas prose after Eq. (B11) states rho_{chi,h} is averaged up to r_chi > R_200. Conditional on matched R_200 averages (fixing r_s^3 -> r_chi^3) AND Eq. (B12) vacuum-like factor 2, G(R_200) = 2*eta (= 10 for eta=5), not 2*eta*(c_chi/c_200)^3 (~1.25e-3). Under the extended r_chi average after Eq. (B11) with fixed mean eta*rho_{m,h}, G(R_200) = 2*eta*(F_chi(c_chi)/c_chi^3)/F_chi(1) (>= 2*eta for decreasing psi); diluting a fixed halo budget V_200*eta*rho_{m,h} to 20*R_200 gives f_{V,chi}(0) = 20^3*f_V(0) = 7.188 (unit summed-volume radius R_{Vsum=1}/R_200 = f_V(0)^(-1/3) = 10.363, not a proved continuum percolation threshold unless connectivity and smoothness are established).",
       "location": "Eqs. (B10)-(B16) (pp. 12-13)",
       "source": "arXiv:2603.23473v1"
     },

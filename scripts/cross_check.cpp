@@ -243,6 +243,14 @@ int main() {
     ld rr_rec = or_r1 * powl(a_rec, -4.0L);
     ld q1_rec_rad_frac = rde_rec / (rr_rec + rm_rec + rde_rec);
 
+    // Theorem 4 Rev-2: Q_1 counterexample (w=-0.4, alpha=0.0001, Om=0.3153, Or=9.2e-5, z=1090)
+    ld al_cx = 0.0001L, w_cx = -0.4L;
+    ld C2_cx = -al_cx * om_r1 / (al_cx + w_cx);
+    ld C1_cx = (1.0L - om_r1 - or_r1) - C2_cx;
+    ld rde_cx = C1_cx * powl(a_rec, -3.0L * (1.0L + w_cx)) + C2_cx * powl(a_rec, -3.0L * (1.0L - al_cx));
+    ld rm_cx = om_r1 * powl(a_rec, -3.0L * (1.0L - al_cx));
+    ld q1_rec_rad_cx = rde_cx / (rr_rec + rm_cx + rde_cx);
+
     ld om0 = 0.3153L, or0 = 9.2e-5L, od0 = 1.0L - om0 - or0;
     ld t0 = simpson_lcdm_time(om0, or0, -25.0L, 0.0L);
     ld N_01 = logl(od0 / (om0 * 0.1L)) / (-3.0L);
@@ -275,6 +283,7 @@ int main() {
     out << "  \"t4_q2_bf_r_inf\": " << q2_rinf << ",\n";
     out << "  \"t4_q2_boundary_max_ratio_diff\": " << q2_bnd_max_diff << ",\n";
     out << "  \"t4_q1_rec_rad_frac_a005\": " << q1_rec_rad_frac << ",\n";
+    out << "  \"t4_q1_rec_rad_cx_wm04_a0001\": " << q1_rec_rad_cx << ",\n";
     out << "  \"t5_lcdm_H0_t0\": " << t0 << ",\n";
     out << "  \"t5_lcdm_dt_over_t0_0p1_10\": " << dt_wide << ",\n";
     out << "  \"t5_weinberg_nl_d1e4\": " << wb_1e4 << ",\n";

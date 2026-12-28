@@ -83,6 +83,13 @@ def symbolic_ide_proofs() -> dict:
     assert sp.simplify(alpha_bound - abs_w * eps_sym) == 0
     # At boundary alpha = abs_w * eps_sym: r_1(0) = (1 - eps_sym)/eps_sym
     assert sp.simplify((abs_w - alpha_bound) / alpha_bound - (1 - eps_sym) / eps_sym) == 0
+    # Exact domain for Omega_de^{with rad}(z) < alpha/|w| (0 < alpha < |w|):
+    # tau(a) = (C1/C2)*a^(-3*(alpha+w)) < R_rad(a) = (Or/Om)*a^(-1-3*alpha)
+    # <=> C1/C2 < (Or/Om)*(1+z)^(1-3*w) (factor (1+z)^(3*alpha) cancels identically!).
+    Or_s, Om_s, C1_s, C2_s, z_s = sp.symbols("Or_s Om_s C1_s C2_s z_s", positive=True)
+    tau_expr = (C1_s / C2_s) * (1 + z_s) ** (3 * (alpha + w))
+    Rrad_expr = (Or_s / Om_s) * (1 + z_s) ** (1 + 3 * alpha)
+    assert sp.simplify(tau_expr / Rrad_expr - (C1_s / C2_s) / ((Or_s / Om_s) * (1 + z_s) ** (1 - 3 * w))) == 0
 
     # --- Q_2 = 3 beta H rho_de ---
     rde2 = (1 - Om) * ap ** (-3 * (1 + beta + w))
@@ -145,7 +152,8 @@ def symbolic_ide_proofs() -> dict:
         "Q1_two_fluid_early_Omega_de": "alpha/|w|",
         "Q1_positivity_iff": "0 <= alpha <= -w*(1 - Omega_m)  (for w < 0, Omega_m in (0,1); general bound in arXiv:2509.04496v3 Table II)",
         "Q1_constant_ratio_boundary": "alpha = -w*(1 - Omega_m) gives r(a) = Omega_m/(1-Omega_m) for all a, w_eff = w*(1-Omega_m)",
-        "Q1_trilemma": "For w < 0, any alpha < 0 yields rho_de < 0 at finite redshift. For 0 < alpha <= -w*(1-Omega_m), the two-fluid (DM+DE only) asymptotic limit as a->0 is r_m(0) = (|w|-alpha)/alpha and Omega_de^{2-fluid}(0) = alpha/|w|; imposing Omega_de^{2-fluid}(0) <= eps forces alpha <= |w|*eps and r_m(0) >= (1-eps)/eps (restoring the LambdaCDM hierarchy). At finite z_rec = 1090 with radiation (and optionally separate baryons), Omega_de(z_rec) is strictly smaller than the dark-sector fraction alpha/|w|.",
+        "Q1_trilemma": "For w < 0, any alpha < 0 yields rho_de < 0 at finite redshift. For 0 < alpha <= -w*(1-Omega_m), the two-fluid (DM+DE only) asymptotic limit as a->0 is r_m(0) = (|w|-alpha)/alpha and Omega_de^{2-fluid}(0) = alpha/|w|; imposing Omega_de^{2-fluid}(0) <= eps forces alpha <= |w|*eps and r_m(0) >= (1-eps)/eps (restoring the LambdaCDM hierarchy). At finite z with radiation, Omega_de^{with rad}(z) < alpha/|w| holds IFF C1/C2 < (Omega_r/Omega_m)*(1+z)^(1-3w) (equivalently tau(z) < R_rad(z)); when the decaying transient dominates (e.g. w=-0.4, alpha=0.0001 at z_rec=1090), Omega_de^{with rad}(z_rec) > alpha/|w|.",
+        "Q1_rad_lt_2f_exact_iff": "C1/C2 < (Omega_r/Omega_m)*(1+z)^(1 - 3*w)  [with separate uncoupled baryons: C1_c/C2_c < (Omega_r/Omega_c)*(1+z)^(1-3*w) + (Omega_b/Omega_c)*(1+z)^(-3*w)]",
         "Q2_eq10_residual": "0",
         "Q2_limit_beta_eq_minus_w": str(rm2_lim_expected),
         "Q2_late_attractor_ratio": str(r2_late),
@@ -187,16 +195,18 @@ def prior_bounds_2509_04496_table2() -> dict:
 
 
 def q1_recombination_comparison() -> dict:
-    """Distinguish Q_1 two-fluid early fraction alpha/|w| from finite-redshift recombination fraction with radiation (and separate baryons)."""
+    """Distinguish Q_1 two-fluid early fraction alpha/|w| from finite-redshift recombination fraction with radiation
+    and prove/verify the exact domain Omega_de^{with rad}(z_rec) < alpha/|w| <=> C1/C2 < (Or/Om)*(1+z_rec)^(1-3*w).
+    """
     z_rec = mp.mpf("1090")
     a_rec = 1 / (1 + z_rec)
     Om0 = mp.mpf("0.3153")
     Ob0 = mp.mpf("0.0493")
     Oc0 = Om0 - Ob0
     Or0 = mp.mpf("9.2e-5")
-    w = mp.mpf("-1")
-    rows = []
-    for alpha_s in ["0.005", "0.01", "0.05", "0.1"]:
+
+    def eval_case(w_s: str, alpha_s: str) -> dict:
+        w = mp.mpf(w_s)
         al = mp.mpf(alpha_s)
         ode_2f_asym = al / abs(w)
         # Exact two-fluid (no rad, no sep baryons) at z_rec:
@@ -211,6 +221,12 @@ def q1_recombination_comparison() -> dict:
         C1_r = Ode0_r - C2_m
         rde_r = C1_r * a_rec ** (-3 * (1 + w)) + C2_m * a_rec ** (-3 * (1 - al))
         ode_rad_zrec = rde_r / (rr + rm_m + rde_r)
+        # Exact necessary & sufficient domain check: C1_r/C2_m < (Or0/Om0)*(1+z_rec)^(1-3*w)
+        lhs = C1_r / C2_m
+        rhs = (Or0 / Om0) * (1 + z_rec) ** (1 - 3 * w)
+        domain_holds = bool(lhs < rhs)
+        actual_lt = bool(ode_rad_zrec < ode_2f_asym)
+        assert domain_holds == actual_lt, f"Domain equivalence failed at w={w_s}, alpha={alpha_s}: {lhs} vs {rhs}"
         # Radiation + uncoupled baryons (only CDM Oc0 interacts):
         rc = Oc0 * a_rec ** (-3 * (1 - al))
         rb = Ob0 * a_rec ** (-3)
@@ -218,22 +234,41 @@ def q1_recombination_comparison() -> dict:
         C1_c = Ode0_r - C2_c
         rde_c = C1_c * a_rec ** (-3 * (1 + w)) + C2_c * a_rec ** (-3 * (1 - al))
         ode_rad_bary_zrec = rde_c / (rr + rb + rc + rde_c)
-        assert ode_rad_zrec < ode_2f_zrec
-        rows.append({
+        lhs_b = C1_c / C2_c
+        rhs_b = (Or0 / Oc0) * (1 + z_rec) ** (1 - 3 * w) + (Ob0 / Oc0) * (1 + z_rec) ** (-3 * w)
+        assert bool(lhs_b < rhs_b) == bool(ode_rad_bary_zrec < ode_2f_asym)
+        return {
+            "w": float(w),
             "alpha": float(al),
             "Omega_de_two_fluid_asym_alpha_over_abs_w": mp.nstr(ode_2f_asym, 12),
             "Omega_de_two_fluid_at_z1090": mp.nstr(ode_2f_zrec, 12),
             "Omega_de_with_radiation_at_z1090": mp.nstr(ode_rad_zrec, 12),
             "Omega_de_with_rad_and_sep_baryons_at_z1090": mp.nstr(ode_rad_bary_zrec, 12),
-        })
+            "C1_over_C2": mp.nstr(lhs, 12),
+            "rad_rhs_threshold": mp.nstr(rhs, 12),
+            "rad_lt_two_fluid_asym": actual_lt,
+            "domain_ineq_holds": domain_holds,
+        }
+
+    rows = [eval_case("-1", a) for a in ["0.005", "0.01", "0.05", "0.1"]]
+    counterexample = eval_case("-0.4", "0.0001")
+    assert counterexample["rad_lt_two_fluid_asym"] is False and counterexample["domain_ineq_holds"] is False
+    # Also evaluate counterexample at Om0 = 0.3 for reference against the reviewer's exact check
+    w_cx, al_cx, om_cx = mp.mpf("-0.4"), mp.mpf("0.0001"), mp.mpf("0.3")
+    C2_cx = -al_cx * om_cx / (al_cx + w_cx)
+    C1_cx = (1 - om_cx - Or0) - C2_cx
+    rde_cx = C1_cx * a_rec ** (-3 * (1 + w_cx)) + C2_cx * a_rec ** (-3 * (1 - al_cx))
+    ode_cx_om03 = rde_cx / (Or0 * a_rec ** (-4) + om_cx * a_rec ** (-3 * (1 - al_cx)) + rde_cx)
     return {
         "z_rec": 1090,
         "Omega_m0": float(Om0),
         "Omega_b0": float(Ob0),
         "Omega_r0": float(Or0),
-        "w": float(w),
+        "exact_domain_iff": "C1/C2 < (Omega_r/Omega_m)*(1+z_rec)^(1-3*w)  [rad+sep baryons: C1_c/C2_c < (Omega_r/Omega_c)*(1+z_rec)^(1-3*w) + (Omega_b/Omega_c)*(1+z_rec)^(-3*w)]",
         "rows": rows,
-        "note": "In the two-fluid model (DM+DE only), Omega_de(a->0) = alpha/|w|. At z_rec = 1090 with radiation (rho_r/rho_m ~ 0.32), Omega_de(z_rec) is strictly smaller than the dark-sector fraction alpha/|w| (and slightly shifted further when uncoupled baryons are separated from CDM).",
+        "counterexample_w_m0p4_alpha_0p0001": counterexample,
+        "counterexample_at_Om0_0p3_check": mp.nstr(ode_cx_om03, 12),
+        "note": "Omega_de^{with rad}(z_rec) < alpha/|w| is NOT unconditional: it holds iff C1/C2 < (Or/Om)*(1+z_rec)^(1-3*w). It holds for all four tested w=-1 rows, and fails at w=-0.4, alpha=0.0001 where the decaying transient C1*a^(-3(1+w)) still exceeds the radiation dilution factor.",
     }
 
 
@@ -461,7 +496,9 @@ def main() -> None:
         print(f"  tension {tr['pair']}: calc={tr['tension_using_upper_sigma']} vs printed={tr['printed_sigma']} match={tr['matches_printed_at_0p01']}")
     print("  2509.04496 Table II match:", prior_bounds["example_r0_0p388_w_m1"]["matches_printed_3dp"])
     for qr in q1_rec["rows"]:
-        print(f"  Q1 rec alpha={qr['alpha']}: 2f_asym={qr['Omega_de_two_fluid_asym_alpha_over_abs_w'][:8]}, with_rad={qr['Omega_de_with_radiation_at_z1090'][:8]}, rad+bary={qr['Omega_de_with_rad_and_sep_baryons_at_z1090'][:8]}")
+        print(f"  Q1 rec w={qr['w']} alpha={qr['alpha']}: 2f_asym={qr['Omega_de_two_fluid_asym_alpha_over_abs_w'][:8]}, with_rad={qr['Omega_de_with_radiation_at_z1090'][:8]}, rad+bary={qr['Omega_de_with_rad_and_sep_baryons_at_z1090'][:8]}, lt={qr['rad_lt_two_fluid_asym']}")
+    cx = q1_rec["counterexample_w_m0p4_alpha_0p0001"]
+    print(f"  Q1 rec counterexample w=-0.4 alpha=0.0001: 2f_asym={cx['Omega_de_two_fluid_asym_alpha_over_abs_w'][:10]}, with_rad(Om=0.3153)={cx['Omega_de_with_radiation_at_z1090'][:10]}, with_rad(Om=0.3)={q1_rec['counterexample_at_Om0_0p3_check'][:10]}, lt={cx['rad_lt_two_fluid_asym']}")
 
 
 if __name__ == "__main__":

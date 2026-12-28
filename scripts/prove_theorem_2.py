@@ -311,14 +311,24 @@ def solve_lpde_self_consistent(
     log10_Mmin: float = 8.0,
     log10_Mmax: float = 18.0,
     eps: float = 0.5,
+    n_past: int = 401,
+    n_fut: int = 801,
+    a_max: float = 1000.0,
 ) -> dict:
-    """Solve full coupled LPDE fixed point (with linear growth feedback D(a)!) and compare with fixed-fcoll quadratic."""
+    """Solve full coupled LPDE fixed point (with linear growth feedback D(a)!) and compare with fixed-fcoll quadratic.
+
+    Constructs N_grid with N = 0.0 (a = 1.0) as an EXACT node, and odd n_fut for composite Simpson integration.
+    """
+    assert n_past >= 101 and n_fut >= 201 and (n_fut % 2 == 1)
     mask = (M_grid >= 10.0**log10_Mmin) & (M_grid <= 10.0**log10_Mmax)
     sig_sub = sig_grid[mask]
 
-    # Grid from z = 30 (a = 1/31) to a = 1000 for full asymptotic check,
-    # keeping anchor at z = 0 (a = 1).
-    N_grid = np.linspace(math.log(1.0 / 31.0), math.log(1000.0), 800)
+    # Grid from z = 30 (a = 1/31) to a = a_max with exact node at N = 0 (a = 1).
+    N_past = np.linspace(math.log(1.0 / 31.0), 0.0, n_past)
+    N_fut = np.linspace(0.0, math.log(a_max), n_fut)
+    N_grid = np.concatenate([N_past, N_fut[1:]])
+    idx_z0 = n_past - 1
+    assert N_grid[idx_z0] == 0.0
     a_grid = np.exp(N_grid)
     z_grid = 1.0 / a_grid - 1.0
     E02_grid = OR0 * (a_grid ** (-4.0)) + OM0 * (a_grid ** (-3.0))
@@ -406,17 +416,21 @@ def solve_lpde_self_consistent(
             "w_eff_rad_at_zstar": at_z(z_star, w_eff_exact),
         }
 
-    # Big Rip finite future proper time check for p_chi > 3/2 (from a=1 to a=inf)
+    # Big Rip finite proper time integrated from EXACT a = 1 (N = 0.0 node) using composite Simpson,
+    # plus the strictly ASYMPTOTIC power-law tail from a_max to inf for p_chi > 3/2.
+    t_num_from_a1_H0 = None
+    t_tail_asym_H0 = None
     t_rip_H0 = None
     if p_chi > 1.5:
-        fut = N_grid >= 0.0
-        # Numerical integral from a=1 to a=1000 plus exact analytic tail from a=1000 to inf
-        inv_E_fut = 1.0 / np.sqrt(E2_final[fut])
-        t_num_1_to_1000 = float(np.trapezoid(inv_E_fut, N_grid[fut]))
+        N_f = N_grid[idx_z0:]
+        assert N_f[0] == 0.0 and len(N_f) % 2 == 1
+        inv_E_fut = 1.0 / np.sqrt(E2_final[idx_z0:])
+        h_f = N_f[1] - N_f[0]
+        t_num_from_a1_H0 = float((h_f / 3.0) * (inv_E_fut[0] + inv_E_fut[-1] + 4.0 * np.sum(inv_E_fut[1:-1:2]) + 2.0 * np.sum(inv_E_fut[2:-2:2])))
         C_inf = ODE0 * (fc_final[-1] / fc0)
         s_rip = p_chi - 1.5
-        t_tail = 2.0 * (a_grid[-1] ** (-0.5 * s_rip)) / (s_rip * (C_inf ** 0.25))
-        t_rip_H0 = t_num_1_to_1000 + t_tail
+        t_tail_asym_H0 = float(2.0 * (a_grid[-1] ** (-0.5 * s_rip)) / (s_rip * (C_inf ** 0.25)))
+        t_rip_H0 = t_num_from_a1_H0 + t_tail_asym_H0
 
     # Coincidence redshift z_eq (Omega_DE = Omega_m)
     r_arr = Om_d / Om_m
@@ -484,7 +498,11 @@ def solve_lpde_self_consistent(
         "eventual_acceleration_under_assumptions": bool(q_asym_exact < 0.0 and q_asym_num < 0.0),
         "eternally_accelerating": bool(q_asym_exact < 0.0 and q_asym_num < 0.0),
         "big_rip_finite_proper_time": bool(p_chi > 1.5),
+        "big_rip_a_max": a_max if p_chi > 1.5 else None,
+        "t_num_from_exact_a1_to_amax_H0": t_num_from_a1_H0,
+        "t_tail_asymptotic_from_amax_H0": t_tail_asym_H0,
         "t_rip_from_a1_H0": t_rip_H0,
+        "temporary_phantom_crossing": bool(z_star is not None),
         "w_eff_exact_vs_fd_max_diff_z0_3": float(np.max(np.abs(w_eff_exact[(z_grid >= 0) & (z_grid <= 3)] - w_eff_fd[(z_grid >= 0) & (z_grid <= 3)]))),
         "convergence_history_tail": history[-5:],
         "grid_for_t5": {
@@ -506,6 +524,24 @@ def main() -> None:
     for p_chi in [-1.0, -0.5, 0.0, 0.2, 1.0 / 3.0, 0.5, 2.0 / 3.0, 1.0, 1.5, 2.0]:
         res = solve_lpde_self_consistent(p_chi, M_grid, sig_grid, log10_Mmin=8.0, log10_Mmax=18.0, eps=0.5)
         p_scan.append(res)
+
+    # Refinement study for p_chi = 2.0 Big Rip remaining time from exact a = 1 (grid & a_max convergence)
+    p2_refinement = []
+    for npa, nfu, amax in [(401, 801, 1000.0), (801, 1601, 1000.0), (801, 1601, 10000.0), (1601, 3201, 10000.0)]:
+        rr = solve_lpde_self_consistent(2.0, M_grid, sig_grid, log10_Mmin=8.0, log10_Mmax=18.0, eps=0.5, n_past=npa, n_fut=nfu, a_max=amax)
+        p2_refinement.append({
+            "n_past": npa,
+            "n_fut": nfu,
+            "a_max": amax,
+            "t_num_from_exact_a1_to_amax_H0": rr["t_num_from_exact_a1_to_amax_H0"],
+            "t_tail_asymptotic_from_amax_H0": rr["t_tail_asymptotic_from_amax_H0"],
+            "t_rip_from_a1_H0": rr["t_rip_from_a1_H0"],
+            "gamma_coll_at_amax": rr["gamma_coll_at_a1000"],
+        })
+    p2_finest = p2_refinement[-1]
+    p2_prev = p2_refinement[-2]
+    p2_grid_diff = abs(p2_finest["t_rip_from_a1_H0"] - p2_prev["t_rip_from_a1_H0"])
+    p2_amax_diff = abs(p2_refinement[2]["t_rip_from_a1_H0"] - p2_refinement[1]["t_rip_from_a1_H0"])
 
     # Also test M_min sensitivity for p_chi = 0.5
     mmin_scan = []
@@ -558,6 +594,13 @@ def main() -> None:
         "symbolic_proofs": sym,
         "sheth_tormen_eq30_audit": st_audit,
         "p_chi_scan": p_scan,
+        "big_rip_p2_refinement": {
+            "runs": p2_refinement,
+            "finest_t_rip_from_a1_H0": p2_finest["t_rip_from_a1_H0"],
+            "grid_refinement_abs_diff": p2_grid_diff,
+            "amax_1000_to_10000_abs_diff": p2_amax_diff,
+            "tail_note": "t_tail_asymptotic_from_amax_H0 uses the leading asymptotic power law E(a) ~ (Omega_DE0*f_inf/f_0)^(1/4) a^((p_chi-3/2)/2) beyond a_max, neglecting subleading matter and residual f_coll drift.",
+        },
         "M_min_scan_p05": mmin_scan,
         "contraction_checks_z0": {"eps_upper_bound_z0": eps_limit_z0, "runs": contraction_checks},
         "cp26_range_all_eternally_accelerating": cp26_range_all_eternal,
@@ -588,6 +631,7 @@ def main() -> None:
         zsn = f"{r['z_phantom_crossing_no_rad']:.5f}" if r["z_phantom_crossing_no_rad"] is not None else "None"
         tr = f", H0*t_rip={r['t_rip_from_a1_H0']:.5f}" if r["t_rip_from_a1_H0"] is not None else ""
         print(f"    p={r['p_chi']:+.4f}: w0={r['w_eff_z0']:+.5f}, z*_rad={zs}, z*_norad={zsn}, gamma(a1000)={r['gamma_coll_at_a1000']:+.2e}{tr}")
+    print(f"  p=2.0 Big Rip refinement: finest={p2_finest['t_rip_from_a1_H0']:.6f}, grid_diff={p2_grid_diff:.2e}, amax_diff={p2_amax_diff:.2e}")
     print(f"  contraction eps_max={eps_limit_z0:.5f}: converged={[c['converged'] for c in contraction_checks]}")
 
 

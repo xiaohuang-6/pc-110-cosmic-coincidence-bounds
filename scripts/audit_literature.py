@@ -191,10 +191,10 @@ def main() -> None:
         {
             "id": "C1",
             "source": "arXiv:2603.23473v1",
-            "location": "Abstract (p. 1) & Sec. V (p. 10)",
-            "issue": "Claims minimal LPDE features a 'transient acceleration epoch' (and f_V peaking/declining); exact quadratic reduction (Theorem 2) proves w_eff(inf) = -1/2 - p_chi/3 and q(inf) = -1/4 - p_chi/2, so acceleration is eternal for ALL fixed p_chi > -1/2 (incl. benchmark p_chi = 1/2 -> q(inf) = -0.5).",
-            "evidence_value": f"p_chi=0.5: q_asym_exact={p05['q_asym_exact']}, w_eff(a=1000)={p05['w_eff_at_a1000']:.6f}, cp26_range_all_eternal={t2['cp26_range_all_eternally_accelerating']}",
-            "check_passed": bool(t2["cp26_range_all_eternally_accelerating"] and p05["q_asym_exact"] == -0.5),
+            "location": "Abstract (p. 1); cf. Sec. V (p. 10) phantom-deviation phrasing",
+            "issue": "Abstract (p. 1) states minimal LPDE naturally features a 'transient acceleration epoch'. Conditioned on three future assumptions — (i) continued fixed-power pumping (rho_{chi,h} ~ a^(2*p_chi) with constant p_chi), (ii) positive limiting collapse fraction f_inf in (0, 1], and (iii) vanishing logarithmic slope gamma_coll -> 0 — Theorem 2 proves w_eff(inf) = -1/2 - p_chi/3 and q(inf) = -1/4 - p_chi/2 for p_chi > -3/2, implying eventual (persistent) acceleration for all fixed p_chi > -1/2 (incl. benchmark p_chi = 1/2 -> q(inf) = -0.5; finite-time Big Rip for p_chi > 3/2). This is distinct from temporary phantom behavior (w_eff < -1 crossing to > -1 for p_chi < 3/2), which IS transient and matches Sec. V (p. 10)'s phrasing 'transient deviation of w_eff(z) from -1'.",
+            "evidence_value": f"p_chi=0.5: q_asym_exact={p05['q_asym_exact']}, temporary_phantom_crossing={p05['temporary_phantom_crossing']}, w_eff(a=1000)={p05['w_eff_at_a1000']:.6f}, assumptions={len(t2['symbolic_proofs']['asymptotic_assumptions'])}, cp26_range_all_eternal={t2['cp26_range_all_eternally_accelerating']}",
+            "check_passed": bool(t2["cp26_range_all_eternally_accelerating"] and p05["q_asym_exact"] == -0.5 and len(t2["symbolic_proofs"]["asymptotic_assumptions"]) == 3),
         },
         {
             "id": "C2",
@@ -216,9 +216,9 @@ def main() -> None:
             "id": "C4",
             "source": "arXiv:2603.23473v1",
             "location": "Eqs. (B10)-(B16) (pp. 12-13)",
-            "issue": "Eq. (B13) mixes r_s^3 with F_chi(x) after Eq. (B10) normalizes rho_chi inside R_200 via c_chi = R_200/r_chi. Consistent R_200 normalization yields G(R_200) = 2*eta (= 10), not 2*eta*(c_chi/c_200)^3 (~1.25e-3). An extended uniform halo of radius 20*R_200 gives f_{V,chi} = 20^3*f_V(0) >> 1 (overlapping/percolated).",
-            "evidence_value": f"c200=5: G_consistent={c200_5['G_R200_consistent_R200_norm']} vs G_B15_lit={c200_5['G_R200_B15_literal'][:10]}; R_perc/R200={t3['einasto_gauss_percolation']['R_percolation_over_R200'][:8]}",
-            "check_passed": bool(float(c200_5["G_R200_consistent_R200_norm"]) == 10.0 and float(t3["einasto_gauss_percolation"]["overlap_table"][-1]["f_V_chi_unclipped"]) > 1.0),
+            "issue": "Eq. (B13) mixes r_s^3 with F_chi(x) after Eq. (B10) writes the mean inside c_chi = R_200/r_chi, whereas prose after Eq. (B11) states rho_{chi,h} is averaged up to r_chi > R_200. Conditional on matched R_200 averages (fixing r_s^3 -> r_chi^3) AND Eq. (B12) vacuum-like factor 2, G(R_200) = 2*eta (= 10 for eta=5), not 2*eta*(c_chi/c_200)^3 (~1.25e-3). Under the extended r_chi average after Eq. (B11) with fixed mean eta*rho_{m,h}, G(R_200) = 2*eta*(F_chi(c_chi)/c_chi^3)/F_chi(1) (>= 2*eta for decreasing psi); diluting a fixed halo budget V_200*eta*rho_{m,h} to 20*R_200 gives f_{V,chi}(0) = 20^3*f_V(0) = 7.188 (unit summed-volume radius R_{Vsum=1}/R_200 = f_V(0)^(-1/3) = 10.363, not a proved continuum percolation threshold unless connectivity and smoothness are established).",
+            "evidence_value": f"c200=5: G_matched_eqB12={c200_5['G_R200_consistent_R200_norm']}, G_ext_rchi_fixed_eta={c200_5['G_R200_extended_rchi_fixed_eta'][:10]}, G_B15_lit={c200_5['G_R200_B15_literal'][:10]}; R_unit_summed_vol/R200={t3['einasto_gauss_percolation']['R_unit_summed_volume_over_R200'][:8]}",
+            "check_passed": bool(float(c200_5["G_R200_consistent_R200_norm"]) == 10.0 and float(c200_5["G_R200_extended_rchi_fixed_eta"]) >= 10.0 and float(t3["einasto_gauss_percolation"]["overlap_table"][-1]["f_V_chi_unclipped"]) > 1.0),
         },
         {
             "id": "C5",

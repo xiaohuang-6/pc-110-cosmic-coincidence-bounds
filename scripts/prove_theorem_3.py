@@ -194,8 +194,14 @@ def einasto_and_gauss_audit() -> dict:
     crit_alpha = sp.solve(sp.Eq(power_at_0, -1), al_sym)[0]
     assert crit_alpha == sp.Rational(1, 4)
 
-    # Evaluate amplitude-dominated profile under BOTH (a) consistent R_200 normalization,
-    # (b) CP26 Eq. (B15) literal formula, and (c) extended uniform halo R_{h,chi} = 20 R_{200}
+    # Evaluate amplitude-dominated profile under ALL interpretations of Eqs. (B10)-(B16):
+    # (a) Matched R_200 averages (both rho_{chi,h} and rho_{m,h} averaged inside R_200, fixing r_s^3 -> r_chi^3 in Eq. (B13))
+    #     AND Eq. (B12) vacuum-like factor 2: G(R_200) = 2*eta exact.
+    # (b1) Extended average described after Eq. (B11) (rho_{chi,h} = eta*rho_{m,h} averaged up to r_chi > R_200):
+    #      N = eta*rho_{m,h} / (3*F_chi(1)), so G(R_200) = 2*eta * (F_chi(c_chi)/c_chi^3) / F_chi(1) (NOT suppressed!).
+    # (b2) Fixed halo budget E_{chi,h} = V_200*eta*rho_{m,h} diluted over extended radius r_chi > R_200 (or uniform R_{h,chi} = 20*R_200).
+    # (c) Literal CP26 Eq. (B15) formula (mixing r_s^3 with F_chi).
+    Fa_1 = F_amp(mp.mpf(1))
     cases = []
     for c200, rs_kpc in [(5, 20), (20, 4)]:
         c200_m = mp.mpf(c200)
@@ -203,15 +209,20 @@ def einasto_and_gauss_audit() -> dict:
         FE_c200 = F_E(c200_m)
         Fa_cchi = F_amp(cchi_m)
         Fa_c200 = F_amp(c200_m)
+        rchi_over_R200 = mp.mpf(1) / cchi_m
 
         # Literal CP26 Eq. (B15) at x = c200:
         G_B15_literal = 2 * eta * (cchi_m / c200_m) ** 3 * (FE_c200 / Fa_cchi) * (Fa_c200 / FE_c200)
-        # Consistent Gauss-law normalization inside R_200: rho_chi(r) = N * psi(r / r_chi)
-        # M_chi(<R_200) = 4*pi*r_chi^3 * N * F_chi(c_chi) = eta * M_DM(<R_200) => G(R_200) = 2 * eta EXACT!
+        # (a) Matched R_200 averages + Eq. (B12):
         G_consistent_R200 = 2 * eta
+        # (b1) Extended average up to r_chi (sentence after Eq. (B11)), fixed mean eta*rho_{m,h}:
+        # M_chi(<R_200) = 4*pi*r_chi^3 * (eta*rho_{m,h}/(3*F_chi(1))) * F_chi(c_chi) = eta*M_DM(<R_200)*(F_chi(c_chi)/c_chi^3)/F_chi(1)
+        G_ext_rchi_fixed_eta = 2 * eta * (Fa_cchi / (cchi_m**3)) / Fa_1
+        # (b2) Fixed halo budget V_200*eta*rho_{m,h} diluted inside r_chi (= V_200 * (r_chi/R_200)^3):
+        G_ext_rchi_fixed_budget = G_ext_rchi_fixed_eta * (cchi_m**3)
         # Consistent profile with x = r / r_s, rho_chi(r) = N * psi(r / r_chi): evaluate at r = r_s (x = 1, r/r_chi = 1/20)
         G_consistent_at_rs = 2 * eta * (F_amp(mp.mpf(1) / 20) / Fa_cchi) * (FE_c200 / F_E(mp.mpf(1)))
-        # Notice also for rho_E^2(r/r_s) (same scale radius r_s!), at x=1 vs c200:
+        # Same scale radius r_s, at x=1 vs c200:
         G_samescale_rs = 2 * eta * (F_amp(mp.mpf(1)) / Fa_c200) * (FE_c200 / F_E(mp.mpf(1)))
         # Extended homogeneous LPDE halo of radius R_{h,chi} = (c_200/c_chi)*R_200 = 20*R_200:
         R200_kpc = c200 * rs_kpc
@@ -224,16 +235,19 @@ def einasto_and_gauss_audit() -> dict:
             "r_s_kpc": rs_kpc,
             "R_200_kpc": R200_kpc,
             "r_chi_kpc": 20 * rs_kpc,
+            "r_chi_over_R200": float(rchi_over_R200),
             "R_chi_if_20xR200_kpc": R_chi_literal_kpc,
             "G_R200_B15_literal": mp.nstr(G_B15_literal, 15),
             "G_R200_B16_scaling": mp.nstr(2 * eta * (mp.mpf(1) / 20) ** 3, 15),
             "G_R200_consistent_R200_norm": mp.nstr(G_consistent_R200, 15),
+            "G_R200_extended_rchi_fixed_eta": mp.nstr(G_ext_rchi_fixed_eta, 15),
+            "G_R200_extended_rchi_fixed_budget": mp.nstr(G_ext_rchi_fixed_budget, 15),
             "G_rs_consistent_broad_amp": mp.nstr(G_consistent_at_rs, 15),
             "G_rs_samescale_amp": mp.nstr(G_samescale_rs, 15),
             "G_R200_extended_uniform_20R200": mp.nstr(G_ext_R200, 15),
         })
 
-    # Percolation / overlap analysis using representative f_V(0) = 9.5e-4 (and also Theorem 2's f_V(0))
+    # Unit summed-volume radius analysis using Theorem 2's f_V(0)
     t2_path = ROOT / "data" / "theorem_2_lpde_bg.json"
     if t2_path.exists():
         t2 = json.loads(t2_path.read_text())
@@ -254,7 +268,7 @@ def einasto_and_gauss_audit() -> dict:
             "f_V_chi_unclipped": mp.nstr(fV_chi, 15),
             "poisson_covered_fraction": mp.nstr(poisson_covered, 15),
             "G_R200_isolated_uniform": mp.nstr(G_ext, 15),
-            "isolated_non_overlapping": bool(fV_chi < 1),
+            "summed_volume_le_unity": bool(fV_chi <= 1),
         })
 
     return {
@@ -263,10 +277,12 @@ def einasto_and_gauss_audit() -> dict:
         "eq_B20_alpha_0p15_exponent": float(2 + 4 * (0.15 - 1.0)),
         "eq_B20_alpha_0p15_diverges_at_origin": True,
         "eq_B20_note": "For Einasto alpha=0.15 (CP26 Fig. 4), u^2 * u^(4*(alpha-1)) = u^(-1.4), so F_chi(x) diverges at r=0 unless regulated by a core/cutoff (e.g. Compton wavelength lambda_chi or r_min).",
+        "G_R200_2eta_condition": "Conditional on matched R_200 averaging for both rho_{chi,h} and rho_{m,h} (fixing r_s^3 -> r_chi^3 in Eq. (B13)) AND Eq. (B12) vacuum-like factor 2 (G = 2*|M_chi/M_DM|). Under the extended average up to r_chi > R_200 described after Eq. (B11), fixed mean eta*rho_{m,h} yields G(R_200) = 2*eta*(F_chi(c_chi)/c_chi^3)/F_chi(1) (>= 2*eta for decreasing psi), while a fixed halo energy budget diluted over r_chi multiplies by (R_200/r_chi)^3.",
         "gauss_law_cases": cases,
         "f_V0_used": mp.nstr(fV0, 15),
         "f_V0_source": fV_source,
-        "R_percolation_over_R200": mp.nstr(fV0 ** (-mp.mpf(1) / 3), 15),
+        "R_unit_summed_volume_over_R200": mp.nstr(fV0 ** (-mp.mpf(1) / 3), 15),
+        "unit_summed_volume_note": "R_{V_sum=1}/R_200 = f_V(0)^(-1/3) is strictly the radius where the unclipped summed halo volume equals the cosmic volume (Poisson covered fraction 1 - e^-1 = 0.6321), NOT a proved continuum percolation threshold (which depends on spatial clustering, connectivity, and profile smoothness).",
         "overlap_table": overlap_table,
     }
 
@@ -285,9 +301,9 @@ def main() -> None:
     print(f"Wrote {OUT}")
     print(f"  Yukawa asymptotics: E_grad/E_ref -> {yuk['E_grad_asym_coeff']} * (lambda_chi/R), E_tot/E_ref -> {yuk['E_tot_asym_coeff']} * (lambda_chi/R)")
     print(f"  Eq. (B20) critical alpha = {ein['eq_B20_integrability_critical_alpha']}; at alpha=0.15 exponent = {ein['eq_B20_alpha_0p15_exponent']} (diverges at r=0!)")
-    print(f"  R_perc/R200 = {ein['R_percolation_over_R200'][:8]}; at ratio=20, f_V_chi={ein['overlap_table'][-1]['f_V_chi_unclipped'][:8]}")
+    print(f"  R_unit_summed_vol/R200 = {ein['R_unit_summed_volume_over_R200'][:8]}; at ratio=20, f_V_chi={ein['overlap_table'][-1]['f_V_chi_unclipped'][:8]}")
     for c in ein["gauss_law_cases"]:
-        print(f"  c200={c['c200']}: G_B15_lit={c['G_R200_B15_literal'][:10]} vs G_consistent_R200={c['G_R200_consistent_R200_norm'][:6]} vs G_ext_20R200={c['G_R200_extended_uniform_20R200'][:8]}")
+        print(f"  c200={c['c200']}: G_B15_lit={c['G_R200_B15_literal'][:10]} | matched={c['G_R200_consistent_R200_norm'][:6]} | ext_fixed_eta={c['G_R200_extended_rchi_fixed_eta'][:10]} | ext_fixed_budget={c['G_R200_extended_rchi_fixed_budget'][:10]} | ext_20R200={c['G_R200_extended_uniform_20R200'][:8]}")
 
 
 if __name__ == "__main__":
